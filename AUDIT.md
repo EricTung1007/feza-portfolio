@@ -81,3 +81,39 @@ The individual source images are independent documents, not a simulated deployed
 ### Verification scope
 
 Browser regression test rewritten for the replacement hero while preserving the original comparison, case, search, stamps and image-loading tests. Six viewport sizes, reduced-motion keyboard and boundary checks, source identity and visibility, normal-motion scroll reversal, toggle interruption, drag reversal, same-hash reopening, resize/language preservation and touch controls are included. The workflow captures first-view, field, intermediate and full-page screenshots. CI results are reported in the PR, not presumed from test definitions. Local browser execution was blocked by DNS/network access to GitHub in the container; connector source review is not visual verification. Real Safari/iOS, physical touch, intermediate animation aesthetics, recruitment impact and first-impression/recall testing remain unverified. No claim of WCAG conformance, approval by Feza, or measured audience shock/recall. Further approved original evidence is still needed for the incomplete cases.
+
+
+## Fifth pass: The Space Between / 間 (2026-12-08)
+
+### Why the fourth pass was insufficient
+
+The user observed that the fourth pass mostly exchanged the folding installation for an interface-to-field reveal. That criticism exposes a systemic defect: the main interaction was an isolated hero, while the hierarchy, document structure, navigation and rest of the design still followed the previous template. A successful CI run did not establish a distinctive design identity. This fifth pass intentionally supersedes that layout and hero, preserving all previous audit entries as history.
+
+### New experiential intention
+
+Feza's documented trajectory includes Chinese literature, visual design, product ownership, AI, public interfaces, physical interaction and user research. The proposed editorial identity is **The Space Between / 間**: her work connects two contexts that have to operate together. This is a design interpretation, not a quote, a declared personal philosophy, or an approved brand identity. Rather than an interactive sculpture on top of a conventional portfolio, the entire site is a relationship index and a set of connected workspaces.
+
+- The opening composition is the work itself: five asymmetric, immediately actionable regions with the airport deployment photograph, qualified UrMart result, physical work image and deliberately schematic system/research marks. No slider, scroll trap, introductory reveal, mandatory animation, or unrelated object. The title establishes the theme; project evidence remains the dominant visual content. Each connection identifies its own two endpoints. The primary route is the portfolio, not a gate to it.
+- The 間 mark is a reference to the editorial theme and literature-to-design trajectory. It functions as the home link. Plum ink, warm paper, orange interaction feedback and a restrained set of case-specific accents replace the preceding palette. Relationship lines, endpoints, typographic contrast and the index's asymmetric composition recur in the navigation, case headers, and record navigation. The mark is not a persistent 3D object, so no object docking is implied.
+- A persistent desktop navigation rail contains major destinations and, within a case, the actual work index. Its relationship thread reflects the currently previewed connection or active record. Mobile uses a compact sticky navigation bar, with direct adjacent-case links and the index available throughout. The entire site no longer scrolls through all projects as one linear sequence. Each project is a mounted but selectively displayed workspace with its own URL fragment, reading space, source material, and appropriate case layout.
+- Project identity and relation endpoints match from the index into the case. In browsers supporting same-document view transitions, the title and relationship line interpolate from their actual rendered geometries to the next view and back. A second route request cancels the prior visual transition; stale callbacks are guarded. Unsupported browsers and reduced-motion users receive an immediate route change with the same information. Direct entry, browser history, and keyboard activation are primary paths.
+- The existing Decision Lab is an independent, directly accessible workspace, linked from the relevant L'AiR record. Its original three design drafts, comparison geometry, annotations, version choice and split controls are preserved. Each record retains its real project information, source limitations, commerce context, physical/system/research interactions, experiment state, and original links. Opening a case reveals its documented content immediately; the same DOM retains its disclosure and selections when navigating away and returning. No invented footage, performance data, stakeholder evidence or production simulation.
+
+### Route and feedback coverage
+
+| Action | Response / invariant |
+| --- | --- |
+| Index hover / keyboard focus | Corresponding region, endpoint line, rail thread and explanatory sentence respond; ordinary navigation is immediately available. |
+| Index → case / case → index | Shared project title and relation move between measured positions when supported; the rail remains the same DOM node. Reduced motion and unsupported browsers use a purposeful hard cut. |
+| Case → another case / adjacent navigation | The destination is directly available, with current page, relationship thread, title and next/previous links updated from the same route. |
+| Direct URL / browser back and forward | Resolve the real mounted workspace; restore previous scroll position on history navigation where available; maintain independent case/experiment state. |
+| Rapid navigation / reduced motion change | Skip prior transition and invalidate outdated callbacks; do not create duplicate workspaces or reset unrelated selections. |
+| Case disclosure / repeated current link | Initial record opens; subsequent visits preserve disclosure state. Explicit activation of the same case link reopens a closed record. |
+| Language / viewport changes | Translate static and dynamic labels; preserve active route and selected states; preserve visible reading anchor where available. Mobile has direct access without depending on hover. |
+| Design comparison / metric / workflow / experiments | Retain existing source-aligned comparison, overlay, keyboard, reset, select, failure/empty, stamp and clipboard feedback. |
+
+### Verification
+
+Replaced the accumulated stylesheet and linear layout with a single new stylesheet and hash-routed workspace implementation. Retained case data and original image files. The new JavaScript was parsed using the V8 Function constructor without executing it; no syntax error and no duplicate static IDs were found in the implementation check. Updated browser audit for six viewports, all five records, keyboard entry, reduced motion, direct links, history, disclosure preservation, comparator and independent case state, bilingual rendering, touch navigation, and original experiments. CI screenshots include index and individual cases. Normal-motion transition completion and persistent rail identity are tested; perceptual mid-transition quality and exhaustive interruption combinations require further runtime review.
+
+The local container has Chromium and Playwright but cannot resolve raw.githubusercontent.com, so the actual private working branch could not be rendered there. CI is the available execution path. Do not claim visual success, universal feedback coverage, first-impression shock, recall or hiring outcomes until actual visual and user evidence supports it. The project-specific visual direction and initial portfolio structure are proposed creative decisions within the user's redesign request. All historical audit material is preserved verbatim.
