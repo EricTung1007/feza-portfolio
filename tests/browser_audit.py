@@ -20,6 +20,7 @@ with sync_playwright() as p:
         page.goto(url)
         expect(page.locator("h1")).to_contain_text("Designed for")
         expect(page.locator(".work-card")).to_have_count(5)
+        assert page.locator(".field-photo img").evaluate_all("(images) => images.every(i => i.complete && i.naturalWidth > 0)"), "field photographs did not load"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "initial overflow")
         page.locator('[data-place="b"]').click()
         route = page.locator("#route").get_attribute("d")
@@ -39,6 +40,7 @@ with sync_playwright() as p:
                 assert page.locator(".screenbody").evaluate("(e) => getComputedStyle(e).flexDirection") == "row", (width, "landscape arrangement")
         page.locator("#inspect").click()
         expect(page.locator("#annotation")).to_be_visible()
+        expect(page.locator("#device")).to_have_attribute("data-inspect","true")
         page.locator("#language").click()
         expect(page.locator("html")).to_have_attribute("lang","zh-Hant")
         expect(page.locator("#route-name")).to_have_text("服務台")
@@ -49,10 +51,22 @@ with sync_playwright() as p:
         expect(page.locator("#route-name")).to_have_text("Information desk")
         page.locator("#inspect").click()
         expect(page.locator("#annotation")).to_be_hidden()
+        # Reduced motion completes travel without dropping its meaningful state.
+        page.locator("#walk").click()
+        expect(page.locator("#journey-progress")).to_have_js_property("value",100)
+        expect(page.locator("#journey-receipt")).to_be_visible()
+        expect(page.locator("#traveller")).to_have_attribute("cx","155")
+        expect(page.locator("#traveller")).to_have_attribute("cy","32")
+        page.locator("#reset-journey").click()
+        expect(page.locator("#ticket-count")).to_have_text("01 / 03")
+        expect(page.locator("#journey-receipt")).to_be_hidden()
+        expect(page.locator("#traveller")).to_have_attribute("cx","95")
+        expect(page.locator("#traveller")).to_have_attribute("cy","136")
         for case in ["lair","urmart","space","physical","research"]:
             card=page.locator(f'a[data-case="{case}"]')
             card.click()
             expect(page.locator("#case-detail")).to_be_visible()
+            assert page.locator("#case-detail").evaluate("(e) => e.previousElementSibling.dataset.file") == case
             page.locator('[data-depth="1"]').click()
             if case != "lair":
                 expect(page.locator(".case-diagram")).to_be_visible()
@@ -66,8 +80,13 @@ with sync_playwright() as p:
             card.click()
             expect(page.locator('[data-depth="2"]')).to_have_attribute("aria-pressed","true")
             page.locator("#case-close").click()
+        expect(page.locator("#archive-count")).to_have_text("05 / 05 files opened")
         page.locator("#duck-filter").select_option("empty")
         expect(page.locator("#duck-result")).to_contain_text("nearby districts")
+        page.locator("#duck-alternate").click()
+        expect(page.locator("#duck-detail")).to_contain_text("Datong / Tuesday / evening")
+        page.locator("#duck-alternate").click()
+        expect(page.locator("#duck-detail")).to_contain_text("Zhongshan / Tuesday / evening")
         for _ in range(8):
             page.locator("#stamp-add").click()
         expect(page.locator(".stamp")).to_have_count(8)
@@ -112,6 +131,29 @@ with sync_playwright() as p:
     expect(page.locator('[data-place="c"]')).to_have_attribute("aria-pressed","true")
     page.wait_for_timeout(650)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Normal motion: the traveller is singular; the path follows its live position.
+    page.locator("#reset-journey").click()
+    page.locator("#walk").click()
+    page.wait_for_function("document.getElementById('journey-progress').value > 3")
+    page.locator('button[data-mode="portrait"]').click()
+    page.locator('button[data-mode="landscape"]').click()
+    page.locator('button[data-mode="mobile"]').click()
+    page.locator("#walk").click()
+    expect(page.locator("#walk")).to_have_text("Continue")
+    pos = page.locator("#traveller").evaluate("(e) => [e.getAttribute('cx'), e.getAttribute('cy')]")
+    page.wait_for_timeout(150)
+    assert page.locator("#traveller").evaluate("(e) => [e.getAttribute('cx'), e.getAttribute('cy')]") == pos
+    page.locator('[data-place="a"]').click()
+    assert page.locator("#traveller").evaluate("(e) => [e.getAttribute('cx'), e.getAttribute('cy')]") == pos
+    new_start = page.locator("#route").evaluate("(e) => {const p=e.getPointAtLength(0);return [p.x,p.y]}")
+    assert abs(new_start[0] - float(pos[0])) < .02 and abs(new_start[1] - float(pos[1])) < .02
+    page.locator("#language").click()
+    assert page.locator("#traveller").evaluate("(e) => [e.getAttribute('cx'), e.getAttribute('cy')]") == pos
+    page.locator("#language").click()
+    page.locator("#walk").click()
+    page.wait_for_function("document.getElementById('journey-progress').value === 100", timeout=15000)
+    expect(page.locator("#journey-receipt")).to_be_visible()
+    page.locator("#lab").screenshot(path="artifacts/completed-journey.png")
     browser.close()
 server.shutdown()
 print("Browser regression checks passed.")
