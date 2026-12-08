@@ -83,7 +83,13 @@ with sync_playwright() as p:
         no_overflow(page)
         page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph")).to_have_text("間")
+        if width <= 760:
+            expect(page.locator("#gap-decision")).to_be_hidden()
+            assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
+            page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision")).to_be_visible()
+        if width > 760 and height > 500:
+            assert page.evaluate("""() => {const a=document.querySelector('#hero-title .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return Math.abs(a.left-b.left)<2 && Math.abs(a.width-b.width)<2}""")
         if width <= 760:
             assert page.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1'), (width,height)
             assert page.locator('.source-hotspot').first.evaluate('(e)=>e.getBoundingClientRect().width>=44 && parseFloat(getComputedStyle(e,"::before").width)<=22')
@@ -123,6 +129,7 @@ with sync_playwright() as p:
         page.locator(".gap-tabs button[data-case=space]").click()
         expect(page.locator(".stage")).to_have_attribute("data-case","space")
         expect(page.locator("#gap-decision")).to_be_hidden()
+        assert page.locator('.relation-edge[d^="M"]').count()==2
         page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision strong")).to_contain_text("hand-off")
         page.locator(".gap-pane").last.locator(".gap-action").click()
@@ -171,6 +178,7 @@ with sync_playwright() as p:
         expect(page.locator("#case-count")).to_contain_text("05 / 05")
         expect(page.locator("#chapter-map a[data-opened=true]")).to_have_count(5)
         open_case(page,"lair")
+        page.locator("#case-lair .source-archive summary").click()
         page.locator("#case-lair .evidence-switch button").nth(1).click()
         expect(page.locator("#case-lair .case-photo img")).to_have_attribute("src",asset("kiosk-v4b.jpg"))
         expect(page.locator("#inspect-floor")).to_be_visible()
