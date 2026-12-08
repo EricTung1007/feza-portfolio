@@ -1,6 +1,6 @@
 # Feza Cheng — Between Worlds
 
-An expressive bilingual portfolio concept: a kinetic spatial installation built around the documented L'AiR interface and public deployment, followed by individually composed case studies.
+An expressive bilingual portfolio concept. The Anatomy of a Decision is a five-layer, interactive design specimen built from the original L'AiR interface and deployment images and interpretive sheets representing commerce, systems, physical interaction, and research. The layers lead to the corresponding real case records; the specimen retains its state during docking and return.
 
 Open index.html or run python3 -m http.server 8000. No runtime dependencies, analytics or external scripts. The actual original project images remain intact; the installation and schematic interactions are interpretive, not a reproduction of production behavior.
 
