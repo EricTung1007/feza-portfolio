@@ -35,3 +35,17 @@ No additional ornamental feedback is applied to native link, select or disclosur
 - Browser regression suite in tests/browser_audit.py covers viewport widths 320, 390, 844 and 1440; six directed device transitions, retained DOM identity and destination, bilingual state continuity, five case paths, hash return, stamp boundaries, result states and reduced motion. It also exercises an interrupted transition with resizing.
 - Browser execution results must be read from Actions. The authoring connector has no rendering/browser-control capability; visual intermediate-frame quality, real iOS Safari, assistive technology and full WCAG conformance are not verified.
 - Source materials are the two résumé PDFs supplied in conversation. Production assets, research records, detailed original case studies and measurement denominators are not available here. The resulting archive is a working first edition, not a fully substantiated replacement of the existing portfolio.
+
+
+## Second audit — 2026-12-08
+
+Observed defects: the 320px and 390px landscape study stacked the map above the controls, clipping the destinations inside a nested scroll region; portrait and mobile studies also had avoidable internal overflow. The route label implied actual geolocation even though the map is illustrative. Navigation had no current-section feedback and the first implementation of that feedback did not highlight Contact at the bottom of a tall viewport.
+
+Corrections: landscape always uses adjacent map and destination panels, with bounded narrow-screen proportions; taller compact-device stage exposes all controls; the route label explicitly identifies the demo starting point; navigation reports the active section including the footer. No additional animations were necessary for these actions.
+
+Verification evidence:
+- Previous Actions runs 48010596192 and 48011416401: browser tests passed; Pages provisioning failed.
+- Inspected actual screenshots downloaded from Actions and rendered the exact deployment HTML in local Chromium. Reproduced internal clipping at 320/390px.
+- Revised local file git blob SHA 862a407fd52a846a0b68ff309196a4f520458c44 matches the final website commit's blob. 28 targeted assertions passed: 24 combinations of four viewports, two languages and three device forms, and four bottom-of-page navigation checks. Both horizontal and vertical internal overflow were checked. Revised 390px landscape screenshot visually inspected; all destinations and map visible together.
+- CI now asserts internal device overflow, landscape orientation and footer navigation feedback, and records screenshots from the top of the page and the landscape exhibit. Normal-motion intermediate-frame quality and real Safari/assistive-technology coverage remain unverified.
+- The public repository API returned has_pages=false. The default Actions token cannot create a Pages site; repository Pages settings must be enabled by an authorized admin. Workflow now provides an explicit provisioning error and, following deployment, checks the actual public page body. A passing browser audit is not a successful deployment.
