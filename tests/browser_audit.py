@@ -87,6 +87,8 @@ with sync_playwright() as p:
         expect(page.locator("details.metric").first).to_have_attribute("open","")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,"final overflow")
         assert not errors, errors
+        page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+        expect(page.locator('nav a[href="#contact"]')).to_have_attribute("aria-current","location")
         page.evaluate("window.scrollTo(0, 0)")
         page.screenshot(path=f"artifacts/viewport-{width}x{height}.png", full_page=True)
         page.screenshot(path=f"artifacts/initial-{width}x{height}.png")
