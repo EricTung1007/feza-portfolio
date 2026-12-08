@@ -1,0 +1,107 @@
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+import http.server
+import threading
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(Path(__file__).resolve().parents[1]), **kwargs)
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    for width, height in [(1440, 900), (390, 844), (320, 700), (844, 390)]:
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        expect(page.locator("h1")).to_contain_text("Designed for")
+        expect(page.locator(".work-card")).to_have_count(5)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "initial overflow")
+        page.locator('[data-place="b"]').click()
+        route = page.locator("#route").get_attribute("d")
+        # All six directed device transitions; selected destination and the exact same DOM element survive.
+        page.evaluate("window.originalDevice = document.getElementById('device')")
+        for start, end in [("portrait","landscape"),("landscape","mobile"),("mobile","portrait"),
+                           ("portrait","mobile"),("mobile","landscape"),("landscape","portrait")]:
+            page.locator(f'button[data-mode="{start}"]').click()
+            page.locator(f'button[data-mode="{end}"]').click()
+            expect(page.locator("#device")).to_have_attribute("data-mode",end)
+            expect(page.locator('[data-place="b"]')).to_have_attribute("aria-pressed","true")
+            expect(page.locator("#route")).to_have_attribute("d",route)
+            assert page.evaluate("window.originalDevice === document.getElementById('device')")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,end)
+        page.locator("#inspect").click()
+        expect(page.locator("#annotation")).to_be_visible()
+        page.locator("#language").click()
+        expect(page.locator("html")).to_have_attribute("lang","zh-Hant")
+        expect(page.locator("#route-name")).to_have_text("服務台")
+        expect(page.locator("#annotation")).to_be_visible()
+        expect(page.locator("#route")).to_have_attribute("d",route)
+        page.locator("#language").click()
+        expect(page.locator("#route-name")).to_have_text("Information desk")
+        page.locator("#inspect").click()
+        expect(page.locator("#annotation")).to_be_hidden()
+        for case in ["lair","urmart","space","physical","research"]:
+            card=page.locator(f'a[data-case="{case}"]')
+            card.click()
+            expect(page.locator("#case-detail")).to_be_visible()
+            page.locator('[data-depth="1"]').click()
+            if case != "lair":
+                expect(page.locator(".case-diagram")).to_be_visible()
+            page.locator('[data-depth="2"]').click()
+            page.locator("#language").click()
+            expect(page.locator('[data-depth="2"]')).to_have_attribute("aria-pressed","true")
+            page.locator("#language").click()
+            page.locator("#case-close").click()
+            expect(page.locator("#case-detail")).to_be_hidden()
+            expect(card).to_be_focused()
+            card.click()
+            expect(page.locator('[data-depth="2"]')).to_have_attribute("aria-pressed","true")
+            page.locator("#case-close").click()
+        page.locator("#duck-filter").select_option("empty")
+        expect(page.locator("#duck-result")).to_contain_text("nearby districts")
+        for _ in range(8):
+            page.locator("#stamp-add").click()
+        expect(page.locator(".stamp")).to_have_count(8)
+        page.locator("#stamp-add").click()
+        expect(page.locator("#stamp-status")).to_contain_text("Card full")
+        page.locator("#stamp-undo").click()
+        expect(page.locator(".stamp")).to_have_count(7)
+        page.locator("#language").click()
+        expect(page.locator(".stamp")).to_have_count(7)
+        expect(page.locator("#duck-filter")).to_have_value("empty")
+        page.locator("#language").click()
+        page.locator("#stamp-reset").click()
+        expect(page.locator(".stamp")).to_have_count(0)
+        page.locator("#stamp-undo").click()
+        expect(page.locator("#stamp-status")).to_contain_text("No stamp")
+        page.locator("details.metric").first.locator("summary").click()
+        expect(page.locator("details.metric").first).to_have_attribute("open","")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,"final overflow")
+        assert not errors, errors
+        page.screenshot(path=f"artifacts/viewport-{width}x{height}.png", full_page=True)
+        page.close()
+    page=browser.new_page(viewport={"width":1280,"height":800})
+    page.goto(url+"#case-space")
+    expect(page.locator("#case-title")).to_have_text("L'AiR SPACE")
+    page.locator('[data-depth="1"]').click()
+    page.locator("#case-close").click()
+    page.go_back()
+    expect(page.locator("#case-title")).to_have_text("L'AiR SPACE")
+    expect(page.locator('[data-depth="1"]')).to_have_attribute("aria-pressed","true")
+    page.locator('[data-place="c"]').click()
+    page.locator('button[data-mode="landscape"]').click()
+    page.wait_for_timeout(120)
+    page.locator('button[data-mode="mobile"]').click()
+    page.set_viewport_size({"width":390,"height":844})
+    expect(page.locator("#device")).to_have_attribute("data-mode","mobile")
+    expect(page.locator('[data-place="c"]')).to_have_attribute("aria-pressed","true")
+    page.wait_for_timeout(650)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    browser.close()
+server.shutdown()
+print("Browser regression checks passed.")
