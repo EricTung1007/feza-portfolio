@@ -10,6 +10,12 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
 Path("artifacts").mkdir(exist_ok=True)
+# The audit artifact includes a reproducible offline copy of exactly the tested source.
+import zipfile
+with zipfile.ZipFile("artifacts/tested-source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+    root = Path(__file__).resolve().parents[1]
+    for name in ["index.html","airport.webp","kiosk-v1.jpg","kiosk-v4a.jpg","kiosk-v4b.jpg","docduck-brand.jpg","exhibition.jpeg","urmart.jpeg","quit.jpeg","tests/browser_audit.py"]:
+        archive.write(root / name, name)
 cases = ["lair", "urmart", "space", "physical", "research"]
 
 def route(page, target):
@@ -75,6 +81,8 @@ with sync_playwright() as p:
         expect(page.locator(".case:visible")).to_have_count(0)
         expect(page.locator(".rail-nav a[aria-current=page]")).to_have_attribute("href","#work")
         no_overflow(page)
+        page.evaluate("scrollTo(0,0)")
+        page.wait_for_function("scrollY === 0")
         page.screenshot(path=f"artifacts/space-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph svg")).to_have_count(1)
         expect(page.locator("link[rel=icon]")).to_have_attribute("type","image/svg+xml")
@@ -98,6 +106,8 @@ with sync_playwright() as p:
         expect(page.locator("#case-space .evidence-signal>div").nth(2)).to_have_attribute("data-active","true")
         expect(page.locator("#case-space .evidence-signal svg path[data-active=true]")).to_have_count(1)
         expect(page.locator("#case-space .evidence-signal svg path").first).to_have_attribute("d", __import__("re").compile(r"^M "))
+        expect(page.locator("#case-space .evidence-signal button")).to_have_count(3)
+        assert page.evaluate("document.querySelector('#case-space .flow') === document.querySelector('#case-space .evidence-signal')")
         expect(page.locator("#case-space .case-relation")).not_to_have_attribute("data-responding","true")
         page.locator("#case-space .margin-discovery button").click()
         expect(page.locator("#margin-case-space")).to_be_visible()
@@ -117,6 +127,8 @@ with sync_playwright() as p:
         open_case(page,"lair")
         page.locator("#case-lair .evidence-switch button").nth(1).click()
         expect(page.locator("#case-lair .case-photo img")).to_have_attribute("src","kiosk-v4b.jpg")
+        expect(page.locator("#inspect-floor")).to_be_visible()
+        expect(page.locator("#inspect-map")).to_be_visible()
         page.locator("#inspect-guide").click()
         expect(page.locator("body")).to_have_attribute("data-route","study")
         expect(page.locator("#comparison")).to_have_attribute("data-note","guide")
