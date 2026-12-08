@@ -46,3 +46,38 @@ Verification added: assert unique object identity before/during/after docking, i
 - Acceptance: first-view screenshots at the existing six viewports, layer count, spread increase, keyboard preview and release, record index consistency, normal-motion mobile navigation and return, existing drag/reversal/dock/resize/language checks. New tests are included but must be run before claiming success. Actual visual review, Safari, physical touchscreen and hiring impact remain unverified.
 
 The existing document title remains "Between Worlds" as the site edition; "The Anatomy of a Decision" is the visible exhibition title.
+
+
+## Fourth pass: Beyond the Screen (2026-12-08)
+
+This pass supersedes the third pass's creative direction, not its historical audit. It responds to the explicit request for a distinctive, memorable first encounter, stronger correspondence between elements, and the full design review based on EricTung's Design Skills (design-intention, attention-to-detail, portfolio-animation-craft; portable rules only).
+
+### Intention and correspondence
+
+A visitor first encounters the actual interface at large scale. On exploration, the design draft recedes and the documented physical environment appears. This is an editorial interpretation of Feza's cross-context product work, not a statement attributed to her. It is not an exact spatial registration or a before/after deployment comparison. The two source images remain distinct, labeled and intact; the scene changes its framing and emphasis as a single continuous reveal. The first view is complete without waiting for animation, and selected work remains immediately accessible. The giant name and five unrelated plates no longer compete with the central visual. No invented case data, screenshots or new assets.
+
+- Dark forest ink, warm paper, luminous chartreuse for current actions/active states, and vermilion for evidence annotations establish a common language. Boundary corner marks correspond to the source frame and reveal; active labels/links reflect the current source. The persistent nav mark is a static nested-frame symbol, not a miniature copy of the artwork or a claim of physical docking. The same identity is maintained in the scene DOM, with intentional separation between navigation and the scene.
+- The Decision Lab remains the direct inspection mode: original pair/overlay controls, split reset, and annotation geometry; pointer exploration of supported source regions previews corresponding marks in both drafts and their documented note, activation selects a region, and note controls provide keyboard/touch alternatives. Repeated visits preserve the selected comparison. The annotation overlay is not a fabricated revision history.
+- Case chapters use the actual relationship between contexts, with different layouts and emphasis. L'AiR connects the draft to the field record; UrMart adds selectable article/store/outcome context and retains qualified metrics; SPACE exposes documented venue/curator/exhibitor workflow elements with no assumed permissions; physical and research selections reveal documented input/task/spectator and observation/coding/insight context. DocDuck and the reversible stamp experiment remain. The actual source images and all original case text and links are retained, with obsolete five-layer wording updated.
+- Replace the explored/completion implication with records opened. Direct navigation also reopens a record when its hash is unchanged. The active case link and footer record marks reflect actual state. Bilingual labels, range, source navigation, case details, experiments and contact remain available without optional interaction. No gamified reading claim.
+- Remove the accumulated hero-specific CSS and obsolete hinge runtime; retain baseline case/comparator styles and the new focused rules. The scene has independent desktop, portrait and short-landscape geometry, no external runtime dependency.
+
+### Transition and feedback contract
+
+| Input / transition | Intended response and invariant |
+| --- | --- |
+| Initial desktop view / scroll reveal / reverse | Same draft and field elements; scene stays in its sticky reading area while scroll progress controls scale, crossfade, frame and label. Reverse scroll restores the draft until direct manipulation takes ownership. |
+| Range, pointer drag, toggle / reversal / interruption | Shared continuous reveal value, direct geometry and percentage feedback; explicit input cancels an in-flight toggle and proceeds from its current value. Release/cancel retains live state; vertical gesture remains a scroll. |
+| Mobile portrait and short landscape | Direct scene manipulation, toggle and keyboard range retain the entire reveal without forced sticky scrolling. The different scroll behavior is intentional to keep small-screen content and controls accessible. |
+| Navigation / return / resize / language | Direct links remain available; manually selected reveal and original comparison state persist in the same DOM; language changes translate dynamic scene and case context. Scroll-driven reveal may follow the returned scroll position when not manually owned. |
+| Compare source / note / hover / click / focus | Actual corresponding source regions are emphasized; selected note is retained after transient preview. Existing source changes remain deliberate hard cuts between distinct documents. Keyboard/touch note controls retain access. |
+| Case links / repeated links / disclosure | Direct record opens, even if the same hash is already selected. Active case and opened-record indicators are factual. Disclosure changes immediately with accessible expanded state. |
+| Commerce path / metric / physical / system / research | Selected element and documented explanation respond together; no fake system progress or invented production flow. |
+| Experiments / copy / external links | Existing immediate result, undo, empty, capacity, error and native navigation feedback preserved. |
+| Reduced motion | No sticky scroll sequence or decorative transition; explicit control changes the visible record immediately while preserving the same evidence and state. |
+
+The individual source images are independent documents, not a simulated deployed product; crossfade is an intentional editorial transition, not a claim of identical scene geometry. Native links do not add a mandatory exit animation because immediate access to the work is the primary task. No fabricated progress or surprise count.
+
+### Verification scope
+
+Browser regression test rewritten for the replacement hero while preserving the original comparison, case, search, stamps and image-loading tests. Six viewport sizes, reduced-motion keyboard and boundary checks, source identity and visibility, normal-motion scroll reversal, toggle interruption, drag reversal, same-hash reopening, resize/language preservation and touch controls are included. The workflow captures first-view, field, intermediate and full-page screenshots. CI results are reported in the PR, not presumed from test definitions. Local browser execution was blocked by DNS/network access to GitHub in the container; connector source review is not visual verification. Real Safari/iOS, physical touch, intermediate animation aesthetics, recruitment impact and first-impression/recall testing remain unverified. No claim of WCAG conformance, approval by Feza, or measured audience shock/recall. Further approved original evidence is still needed for the incomplete cases.
