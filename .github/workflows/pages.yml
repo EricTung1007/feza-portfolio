@@ -54,4 +54,4 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           curl --fail --silent --show-error --location --retry 8 --retry-delay 5 --retry-all-errors "$PAGE_URL" -o /tmp/published.html
-          grep -F 'Designed for' /tmp/published.html
+          grep -F 'Fieldwork' /tmp/published.html

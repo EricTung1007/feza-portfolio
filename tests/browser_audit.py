@@ -18,10 +18,25 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
-        expect(page.locator("h1")).to_contain_text("Designed for")
+        expect(page.locator("h1")).to_contain_text("Fieldwork")
         expect(page.locator(".work-card")).to_have_count(5)
         assert page.locator(".field-photo img").evaluate_all("(images) => images.every(i => i.complete && i.naturalWidth > 0)"), "field photographs did not load"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "initial overflow")
+        # The full-page map is a real, optional navigation surface.
+        expect(page.locator(".atlas-station")).to_have_count(6)
+        page.locator('[data-station="urmart"]').click()
+        expect(page.locator("#atlas-name")).to_have_text("UrMart")
+        expect(page.locator("#atlas-marker")).to_have_attribute("cx","500")
+        expect(page.locator("#atlas-marker")).to_have_attribute("cy","105")
+        page.locator("#atlas-open").click()
+        expect(page.locator("#case-title")).to_have_text("UrMart")
+        expect(page.locator('[data-station="urmart"]')).to_have_attribute("data-visited","true")
+        expect(page.locator("#atlas-count")).to_have_text("01 / 06")
+        page.locator("#case-close").click()
+        page.locator('[data-station="experiments"]').click()
+        expect(page.locator("#atlas-open")).to_have_attribute("href","#experiments")
+        page.locator('[data-station="lair"]').click()
+        expect(page.locator("#atlas-related")).to_have_attribute("href","#lab")
         page.locator('[data-place="b"]').click()
         route = page.locator("#route").get_attribute("d")
         # All six directed device transitions; selected destination and the exact same DOM element survive.
@@ -131,6 +146,14 @@ with sync_playwright() as p:
     expect(page.locator('[data-place="c"]')).to_have_attribute("aria-pressed","true")
     page.wait_for_timeout(650)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Interrupt the full-page map motion and assert that it starts from the live marker.
+    page.locator('[data-station="physical"]').click()
+    page.wait_for_timeout(100)
+    page.locator('[data-station="research"]').click()
+    page.wait_for_timeout(100)
+    page.locator('[data-station="urmart"]').click()
+    page.wait_for_function("document.getElementById('atlas-marker').getAttribute('cx') === '500' && document.getElementById('atlas-marker').getAttribute('cy') === '105'",timeout=4000)
+    expect(page.locator("#atlas-name")).to_have_text("UrMart")
     # Normal motion: the traveller is singular; the path follows its live position.
     page.locator("#reset-journey").click()
     page.locator("#walk").click()
