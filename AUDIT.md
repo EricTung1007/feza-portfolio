@@ -1,69 +1,40 @@
-# Design audit — Living Product Archive
+# Feza portfolio: design intention and animation craft audit
 
-## Intention
-Recruiters should see the designer's real responsibilities and documented outcomes immediately; design leads can explore the interaction principles and evidence without losing context. The central exhibit is one illustrative venue guide, with one DOM node, one selected destination and three form factors. The archive is a new concept, not Feza's existing portfolio.
+Reviewed the published Fieldwork build (GitHub Actions run 48018577360), the supplied portfolio-animation-craft/SKILL.md, and the current EricTung-s-Design-Skills repository (design-intention and attention-to-detail). The new working copy is a separate concept preview, not a claim that Feza has adopted the art direction.
 
-## Design decisions
-- Editorial paper/ink palette and section numbering: derived from the provided résumé's visual identity; real product claims remain separate from examples.
-- Persistent guide: drawn from the documented exhibit/map linkage and kiosk-to-mobile hand-off. Switching formats changes geometry, not the selected route.
-- Reading depths: overview, experience and behind the design, with explicit missing source evidence; no fictional research or measured results.
-- Native disclosure for outcomes: the reported numbers remain directly visible and their provenance is available on demand.
-- Personal product demonstrations: DocDuck illustrates result states without real medical data; I Quit! illustrates stamp interactions with bounded, reversible state.
-- No tracking; no fabricated progress, live AI, actual doctor data, confidential screens, phone number or raw résumé publication. Contact email and original portfolio link are from the supplied résumé.
+## Original design: failed creative acceptance
+- Substitution: the six-node map could represent virtually any portfolio. The route reflected the site's navigation rather than actual product-design evidence.
+- Hierarchy: the artificial map occupied the cover, while real work and iteration material were secondary. The map did not make Feza's design judgment legible.
+- Material: the grid, surface texture and labels were mostly visual motifs rather than a working document. Extra widgets had separate interaction grammars.
+- Continuity: marker motion was internally consistent but the visitor was not actually performing a task related to the design work. Correct implementation did not establish an appropriate experiential intention.
+- Verdict: functional audit passed, design-intention audit failed. This is an evaluation by the assistant, not measured recruitment or audience feedback.
 
-## Feedback and state audit
-| Interaction | Feedback / invariant |
+## Revised intention: The Working Copy
+Let the visitor inspect a designer's actual decisions by handling dated drafts, comparing changes, tracing a particular changed element, and following the work into its real environment. The main object is a pair of original design proofs, with a red editorial annotation layer. The composition and language derive from Feza's literature/visual-design background and the original documented kiosk iterations; this is a proposed interpretation, not a personal philosophy attributed to Feza.
+
+### Decisions and feedback
+| Choice | Reason / function / feedback |
 | --- | --- |
-| Section navigation / return | Native anchor scrolling and focus indication |
-| Device switch | Pressed state and geometry transition; one persistent node, same selection/route |
-| Destination | Selected button and marker, route and live text update together |
-| Inspect toggle | Expanded state, visible annotation, no reset |
-| Case open / close / back | Case heading focus, expanded state, hash, return to originating link |
-| Reading depth | Pressed state, changed content, per-case depth retained |
-| Language | Document language and text update, current device, selection, inspect, case depth, stamps and filter retained |
-| Outcome disclosure | Native expanded state and source context |
-| DocDuck | Selected state and explanatory live status |
-| Stamp / undo / clear / invalid action | Ink mark or removal; count and specific status for empty/full conditions |
-| Contact links / print | Native browser behavior; copy reports success or explicit fallback |
-| Reduced motion | Disable transitions and animation; final state and textual feedback remain |
+| Oversized working-copy masthead with red insertion | Establish the editorial revision theme; this is a static expressive mark, not a fake control. |
+| Two complete actual screenshots by default | Visitors see the guide in both positions. A first prototype that only showed a clipped wipe hid both guides, so it failed this intent. |
+| Red ink rectangles and connector | Derived from the image bounds and approximate documented regions, adapting to viewport and stacked mobile geometry. Selecting a note selects the correct two drafts, changes labels, and draws the connector. |
+| Optional overlay | Inspect one draft against the other using the same two source image nodes. Native range supports pointer, Home, End and arrow keys. Progress text follows actual visible split. |
+| Reset rule | One RAF clock drives the split, clipped images and status. Pointerdown, keydown, mode, note or version changes interrupt it. Reduced motion uses immediate state. |
+| Real field photo | Grounds the draft in an observed deployment; clicking it opens the related field case. |
+| Five work records | Direct reading bypasses the experiment. Expanded state and actual opened count are preserved during language switches. |
+| DocDuck example | Original brand asset, explicit synthetic result states, reversible alternative district; no medical availability claims. |
+| Stamp card | Small interpretation of I Quit! with real count, undo, clear and capacity feedback. |
+| Language, contact, navigation | Language retains selected drafts, split, disclosures and experiments. Copy reports success or failure. Browser anchors and native links give direct feedback; no redundant motion. |
 
-No additional ornamental feedback is applied to native link, select or disclosure actions because their direct navigation, selection or expansion is already perceptible. The SVGs are explanatory illustrations, not interactive controls.
+### Transition contract and justified hard cuts
+- Different source drafts are separate artifacts, not one picture that should morph into another. Replacing the selected source is a deliberate immediate content change with actual label and selection updates. No invented pixel morph is used.
+- Pair ↔ overlay changes reading geometry immediately while preserving source selection and split. This avoids stretching source screenshots or animating a false physical paper transformation. The optional overlay itself is continuously manipulable.
+- A change in viewport redraws the annotation from measured image geometry; no invented motion is added to device rotation. Red ink can draw on a new annotation selection; reduced motion eliminates this animation.
+- Source image selection and outline coordinates are approximate annotations derived from the documented layouts, not original annotation marks made by Feza and not a pixel-level difference calculation.
+- The unrelated navigational map, fictive route ticket, and separate mock kiosk journey are deliberately removed from this alternative concept. Core portfolio reading, source links, bilingual content, measured outcomes and two personal-project demonstrations remain available.
 
-## Verification
-- Source-level audit: JavaScript syntax compilation, static ID uniqueness, direct DOM ID reference coverage and translation-key coverage passed before and after revision.
-- Corrected during review: per-case reading depth memory, translated section labels, mobile anchor offset, repeated case diagrams with isolated SVG marker IDs, and a no-JavaScript route to the original portfolio.
-- Browser regression suite in tests/browser_audit.py covers viewport widths 320, 390, 844 and 1440; six directed device transitions, retained DOM identity and destination, bilingual state continuity, five case paths, hash return, stamp boundaries, result states and reduced motion. It also exercises an interrupted transition with resizing.
-- Browser execution results must be read from Actions. The authoring connector has no rendering/browser-control capability; visual intermediate-frame quality, real iOS Safari, assistive technology and full WCAG conformance are not verified.
-- Source materials are the two résumé PDFs supplied in conversation. Production assets, research records, detailed original case studies and measurement denominators are not available here. The resulting archive is a working first edition, not a fully substantiated replacement of the existing portfolio.
-
-
-## Second audit — 2026-12-08
-
-Observed defects: the 320px and 390px landscape study stacked the map above the controls, clipping the destinations inside a nested scroll region; portrait and mobile studies also had avoidable internal overflow. The route label implied actual geolocation even though the map is illustrative. Navigation had no current-section feedback and the first implementation of that feedback did not highlight Contact at the bottom of a tall viewport.
-
-Corrections: landscape always uses adjacent map and destination panels, with bounded narrow-screen proportions; taller compact-device stage exposes all controls; the route label explicitly identifies the demo starting point; navigation reports the active section including the footer. No additional animations were necessary for these actions.
-
-Verification evidence:
-- Previous Actions runs 48010596192 and 48011416401: browser tests passed; Pages provisioning failed.
-- Inspected actual screenshots downloaded from Actions and rendered the exact deployment HTML in local Chromium. Reproduced internal clipping at 320/390px.
-- Revised local file git blob SHA 862a407fd52a846a0b68ff309196a4f520458c44 matches the final website commit's blob. 28 targeted assertions passed: 24 combinations of four viewports, two languages and three device forms, and four bottom-of-page navigation checks. Both horizontal and vertical internal overflow were checked. Revised 390px landscape screenshot visually inspected; all destinations and map visible together.
-- CI now asserts internal device overflow, landscape orientation and footer navigation feedback, and records screenshots from the top of the page and the landscape exhibit. Normal-motion intermediate-frame quality and real Safari/assistive-technology coverage remain unverified.
-- The public repository API returned has_pages=false. The default Actions token cannot create a Pages site; repository Pages settings must be enabled by an authorized admin. Workflow now provides an explicit provisioning error and, following deployment, checks the actual public page body. A passing browser audit is not a successful deployment.
-
-
-## Third design pass: FIELDWORK
-The previous work passed functional tests but failed the substitution test: it was a generic portfolio with an isolated device widget and repetitive schematic cards. The new direction is a field notebook for design in real public contexts. A traveller is a persistent entity, a route ticket records actual format hand-offs, field files open where their index entry lives, and an opened-file index reports actual exploration. Real field images and DocDuck character art come only from assets referenced by the original portfolio's public-facing case markup. Original case links give access to evidence without reproducing gated or confidential content. No claims about hiring outcomes or user reactions.
-- Route selection re-plans from the traveller's current position; device switch, language, pause and inspect preserve location and route. Reduced-motion activation moves directly to the destination with a text outcome. Explicit restart is the only automatic return to the starting point.
-- The file panel opens adjacent to its source file; repeated selection toggles it, case-specific reading depth and opened-file marks survive navigation and language switches.
-- DocDuck offers a synthetic alternative district without silently altering the original query; no clinical information is presented.
-- Visual hierarchy is a field-photo contact sheet, schematic workbench, ticket, and numbered file index. Decorative graphics do not block content or masquerade as controls.
-- Source checks: inline JS syntax, unique static IDs, referenced IDs and translation keys passed. Browser and deployment results are recorded in Actions; do not treat this note as runtime verification.
-
-
-## Fourth design pass — FIELDWORK as navigation, not a widget
-The third pass still resembled a familiar split hero and generic list. This is a structural change: a full-width cartographic exhibition is the entry, with six actual destinations, a live route and a preview that leads to the corresponding field file. The visitor can bypass the map. The L'AiR hand-off study is in its own field study rather than competing with the work index. The visual language uses a paper cover, dark ink map, high-contrast station signals, real public case photographs and original interface iteration film.
-- Persistent map marker follows the connected route, re-planning from its live location when interrupted. Selection updates content immediately, so animation never gates reading. Reduced motion jumps to the same destination. Completed station position, route, visited status, and selected destination are distinct signals.
-- Opening a file from the map returns to the map on close with focus and selected station retained; opening from the index returns to its source row. The original case remains linked.
-- Three authentic kiosk layout frames (ver1 2025-07-15 and ver4 alternatives 2025-07-31) are taken from the publicly referenced original case. The film track is a persistent strip with bounded previous/next controls, direct frame selection, and captions in both languages. It makes the actual design changes visible rather than inventing them.
-- Inspected actual CI desktop and mobile screenshots of the initial map version (run 48017859645). Found desktop preview below fold and a static "you are here" hub that contradicted marker state. Reduced map height, refined type spacing, changed hub to ENTRY, and added an actual-position marker on the destination. Captured clean first-visit screenshots in the suite rather than only end-of-test screenshots.
-- Previous map build passed browser checks (run 48017859645); the updated version adds film navigation, map-origin focus restoration, source image loading, and language-state regressions. Current run result and actual deployment are tracked by Actions. Full visual intermediate-frame, Safari device, and user validation remain unverified.
+## Verification and remaining limitations
+- Chromium, 1440×900, 390×844, 320×700, 844×390, 1920×1080 and 768×1024: 81 grouped checks passed, comprising 13 per viewport and 3 normal-motion interruption tests. Covered horizontal reflow, actual source image loading, selected note/source pair and trace, keyboard boundaries, Chinese/English state, five case disclosures, alternative results, eight-stamp bounds and reversal, page errors, normal-motion drag, reset interruption, and rapid note change with resize.
+- Visually inspected desktop, mobile and overlay screenshots. Reproduced and fixed narrow-layout overflow, hidden-guide default composition, overlay collapsing under flex layout, and opaque overlay background. Actual source images remain visible in the final overlay.
+- The page was rendered from the self-contained HTML with Playwright set_content because the local browser blocked file:// and loopback navigation. Tests exercise the DOM and assets of that exact embedded file; deployment and browser URL navigation were not tested for this concept.
+- No real iPhone/Safari, assistive technology or full WCAG conformance audit; not every possible overlapping event or intermediate animation frame was examined. The visual identity and hiring effectiveness have not been validated by Feza or recruiters. Resume-extracted images are lower resolution. This audit describes the original local preview. The subsequent publication was explicitly requested; the exact verified HTML and eight source images are committed, with an updated CI smoke test.
