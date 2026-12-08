@@ -84,6 +84,14 @@ with sync_playwright() as p:
         page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph")).to_have_text("間")
         expect(page.locator("#gap-decision")).to_be_visible()
+        if width <= 760:
+            assert page.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1'), (width,height)
+            assert page.locator('.source-hotspot').first.evaluate('(e)=>e.getBoundingClientRect().width>=44 && parseFloat(getComputedStyle(e,"::before").width)<=22')
+            assert page.locator('#work .mobile-introduction').count()==1
+        if height <= 500 and width > 760:
+            assert page.locator('.gap-visual').first.bounding_box()['y'] < height
+            assert page.locator('.gap-visual').last.bounding_box()['y'] < height
+            expect(page.locator('.evidence-enlarge').first).to_be_visible()
         page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision")).to_be_hidden()
         page.locator(".gap-handle").focus()
@@ -347,6 +355,27 @@ with sync_playwright() as p:
     touch('touchMove', [(x+55,y)])
     touch('touchEnd', [])
     assert mobile.locator('.viewer-image').evaluate('(e)=>e.style.transform') != before
+    # The same source, selection, zoom and feasible focal point survive orientation changes.
+    image_src = mobile.locator('.viewer-image').get_attribute('src')
+    zoom = mobile.locator('.evidence-viewer').get_attribute('data-zoom')
+    mobile.evaluate("window.originalViewer = document.querySelector('.evidence-viewer')")
+    def focal():
+        return mobile.evaluate("""()=>{const v=document.querySelector('.viewer-viewport').getBoundingClientRect(),i=document.querySelector('.viewer-image').getBoundingClientRect();return [(v.x+v.width/2-i.x)/i.width,(v.y+v.height/2-i.y)/i.height]}""")
+    before_focal = focal()
+    mobile.set_viewport_size({'width':844,'height':390})
+    expect(mobile.locator('.evidence-viewer')).to_be_visible()
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom',zoom)
+    expect(mobile.locator('.viewer-image')).to_have_attribute('src',image_src)
+    assert mobile.evaluate("window.originalViewer === document.querySelector('.evidence-viewer')")
+    assert mobile.locator('.viewer-traces').evaluate('(e)=>e.getBoundingClientRect().bottom<=innerHeight')
+    mobile.set_viewport_size({'width':390,'height':844})
+    expect(mobile.locator('.evidence-viewer')).to_be_visible()
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom',zoom)
+    expect(mobile.locator('.viewer-image')).to_have_attribute('src',image_src)
+    mobile.wait_for_function("document.querySelector('.viewer-viewport').getBoundingClientRect().height > 400")
+    mobile.wait_for_timeout(100)
+    after_focal = focal()
+    assert max(abs(a-b) for a,b in zip(before_focal,after_focal)) < .025, (before_focal,after_focal)
     mobile.locator('[data-zoom="reset"]').tap()
     expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom','1.000')
     touch_cdp.detach()
@@ -369,6 +398,19 @@ with sync_playwright() as p:
     expect(mobile.locator("#duck-district")).to_have_text("Datong")
     assert not mobile_errors, mobile_errors
     mobile.close()
+    for w,h in [(430,932),(932,430),(844,390)]:
+        phone=browser.new_page(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,reduced_motion='reduce')
+        load(phone)
+        expect(phone.locator('.evidence-enlarge').first).to_be_visible()
+        assert phone.locator('.gap-visual').first.bounding_box()['y'] < h
+        if w>760: assert phone.locator('.gap-visual').last.bounding_box()['y'] < h
+        if w<=760: assert phone.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1')
+        phone.locator('.evidence-enlarge').first.tap()
+        expect(phone.locator('.evidence-viewer')).to_be_visible()
+        phone.locator('[data-viewer-close]').tap()
+        expect(phone.locator('.evidence-viewer')).to_be_hidden()
+        no_overflow(phone)
+        phone.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
