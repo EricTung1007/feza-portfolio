@@ -1,3 +1,4 @@
+import re
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import http.server, threading, os, base64, mimetypes
@@ -91,7 +92,7 @@ with sync_playwright() as p:
         expect(page.locator("#gap-decision strong")).to_contain_text("Link the guide")
         page.screenshot(path=f"artifacts/gap-open-{width}x{height}.png",full_page=True)
         if width <= 760:
-            assert page.evaluate("""() => {const a=document.querySelectorAll('.gap-visual');return a[0].getBoundingClientRect().top===a[1].getBoundingClientRect().top && a[1].getBoundingClientRect().bottom<=innerHeight}""")
+            assert page.evaluate("""() => {const a=document.querySelectorAll('.gap-visual');const n=document.querySelector('.gap-seam').getBoundingClientRect(),x=a[0].getBoundingClientRect(),y=a[1].getBoundingClientRect();return x.bottom<=n.top && n.bottom<=y.top && x.width===y.width}""")
         page.locator('[data-annotation="floor"]').click()
         expect(page.locator('.gap-pane').first.locator('img')).to_have_attribute('src',asset('kiosk-v4a.jpg'))
         expect(page.locator('.gap-pane').last.locator('img').first).to_have_attribute('src',asset('kiosk-v4b.jpg'))
@@ -324,6 +325,40 @@ with sync_playwright() as p:
     expect(mobile.locator("body")).to_have_attribute("data-route","case-lair")
     mobile.locator('.rail-nav a[href="#work"]').tap()
     expect(mobile.locator("body")).to_have_attribute("data-route","work")
+    mobile.locator('.gap-pane').first.locator('.evidence-enlarge').tap()
+    expect(mobile.locator('.evidence-viewer')).to_be_visible()
+    expect(mobile.locator('.viewer-image')).to_have_attribute('src',asset('kiosk-v4b.jpg'))
+    mobile.locator('[data-zoom="in"]').tap()
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom','1.500')
+    mobile.locator('[data-zoom="reset"]').tap()
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom','1.000')
+    # Drive real Chromium touch events through the input pipeline, not synthetic JS pointer events.
+    viewport = mobile.locator('.viewer-viewport').bounding_box()
+    x, y = viewport['x'] + viewport['width']/2, viewport['y'] + viewport['height']*.2
+    touch_cdp = mobile.context.new_cdp_session(mobile)
+    def touch(kind, points):
+        touch_cdp.send('Input.dispatchTouchEvent', {'type':kind, 'touchPoints':[{'x':a,'y':b,'id':i} for i,(a,b) in enumerate(points)]})
+    touch('touchStart', [(x-35,y),(x+35,y)])
+    touch('touchMove', [(x-75,y),(x+75,y)])
+    touch('touchEnd', [])
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom', re.compile(r'^2\.'))
+    before = mobile.locator('.viewer-image').evaluate('(e)=>e.style.transform')
+    touch('touchStart', [(x,y)])
+    touch('touchMove', [(x+55,y)])
+    touch('touchEnd', [])
+    assert mobile.locator('.viewer-image').evaluate('(e)=>e.style.transform') != before
+    mobile.locator('[data-zoom="reset"]').tap()
+    expect(mobile.locator('.evidence-viewer')).to_have_attribute('data-zoom','1.000')
+    touch_cdp.detach()
+    mobile.locator('[data-viewer-close]').tap()
+    expect(mobile.locator('.evidence-viewer')).to_be_hidden()
+    expect(mobile.locator('.gap-pane').first.locator('.evidence-enlarge')).to_be_focused()
+    mobile.locator('.gap-pane').first.locator('.evidence-enlarge').tap()
+    mobile.locator('.viewer-traces button').nth(2).tap()
+    expect(mobile.locator('.evidence-viewer')).to_be_hidden()
+    expect(mobile.locator('#gap-decision strong')).to_contain_text('map')
+    expect(mobile.locator('.source-mark:visible')).to_have_count(2)
+
     mobile.locator('.connection[data-id="urmart"]').tap()
     expect(mobile.locator("body")).to_have_attribute("data-route","case-urmart")
     mobile.locator("#case-urmart .metric-button").nth(1).tap()
