@@ -1,6 +1,6 @@
 # Feza Cheng / The Space Between (間)
 
-A bilingual portfolio organized around five real design relationships in a Living Feather information graph rather than a standalone animated hero. Its measured shaft and branches respond to selected project links; the mobile layout preserves the same direct entry. The index opens directly into individual hash-addressable case workspaces. The persistent desktop rail and compact mobile navigation connect work, the Decision Lab, experiments, biography and contact. Project state remains mounted across navigation; supported browsers animate corresponding titles and relationships, while reduced-motion users get direct navigation.
+A bilingual portfolio with an evidence-led work index and a persistent interactive feather instrument. Drag the feather, use the accessible range, or focus a project link to preview real case evidence. Open any case directly; the same mounted index, bilingual content, source evidence and case controls remain available. Mobile provides an expandable index and direct links. Reduced motion uses immediate state changes.
 
 The portfolio retains original case drafts and photographs, documented facts, reported metrics and their limitations. Schematic diagrams are illustrative and do not reconstruct production behavior. The creative direction is a proposed interpretation of Feza's work, not an approved brand statement.
 

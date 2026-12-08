@@ -150,3 +150,32 @@ The user authorized a full redesign following the sixth-pass audit. Preserve the
 
 ### Verification
 The HTML inline script passed a V8 Function-constructor syntax parse and static ID uniqueness inspection. Browser regressions now assert branch count, geometry availability, active preview, clear, topology selection, absence of generic pulse, exact guide handoff and return state. Prior browser tests are retained. Actual browser run, screenshots, mobile overflow resolution and perceptual continuity must be checked from CI; local GitHub DNS resolution is unavailable. The existing custom workflow gates deployment on audit, but the separate automatic branch-based Pages deployment was observed to succeed despite failed audit. Changing Pages publishing source to GitHub Actions requires repository settings access; do not claim the gate is enforced merely because the YAML exists. No audience recall, full accessibility compliance, all-transition continuity or Feza brand approval is claimed.
+
+
+## Eighth pass: The Quill / a persistent evidence instrument (2026-12-08)
+
+### Self-audit correction and design intention
+The seventh pass failed browser CI. Its evidence renderer treated the newly added SVG as a fourth data row and threw an exception on ordinary navigation. The previous measured diagram also failed the intended behavioral identity: a static line changing color was insufficient. The user authorized replacing the whole composition. The eighth pass replaces that diagram with a persistent, deliberately operable work index and a single selected evidence stage. It is an editorial instrument derived from the feather identity, not a fictional product or a decorative game. A single bounded continuous coordinate controls the feather's geometry; selected project content, the actual route, preview selection, and reading status have separate truthful states. The creative direction is proposed, not a claim about Feza's approved identity.
+
+### Coverage contract
+| Input or transition | Intended feedback and invariant |
+| --- | --- |
+| Initial entry / home | Real first case visible immediately; five direct case links, no animation gate. The preview is not a claim that a case has been opened. |
+| Hover / focus on case link | Update the selected evidence, title, summary, relationship, opening link, accent and feather target together. Pointer departure restores the pinned choice. |
+| Native range / arrow keys | Select and pin actual case; accessible value names the case; independent explicit link opens it. |
+| Pointer / touch on quill | Continuous position derives from actual drag; spring retargets from the live position and velocity. Snap to nearest record on release; cancel restores prior choice and releases capture. |
+| Mobile index disclosure | Accessible expanded state and direct links; close on actual route change; same mounted instrument across routes. |
+| Open / return | Match shared title/relationship and identical photograph when available. Preserve chosen case state and source image, return to prior case preview. Different evidence is replaced deliberately, not morphed as one object. |
+| Related route / other routes | Persistent quill and chapter selection retain identity; unrelated pages change directly rather than using an arbitrary slide. Rapid route requests skip stale browser snapshots; exact geometry of interrupted browser-native shared snapshots is not claimed. |
+| L'AiR draft / guide handoff | Source caption and selection remain aligned; explicit guide link selects the corresponding V1 / V4 B annotation. Return retains source choice. |
+| SPACE / physical / research | Scope data rows to real divs, measure actual node centers for graph endpoints, highlight actual selected relationships. Schematics remain labeled as illustrative. |
+| Metric / search / stamp / disclosures | Preserve independent state, labels, local selection, actual result, undo and empty/error states. No indiscriminate global pulse. |
+| Language / reduced motion / resize | Preserve selected case and content state. Quill settles immediately under reduced motion; layout and native range remain available. |
+| Passive source image / reading surface | No fake interactive affordance. Navigation and evidence inspection have explicit controls. Native external links have native feedback, not blocking transitions. |
+
+### Verification plan and status
+Previous historical entries remain intact. The script was parsed using V8. The browser suite retains existing six-viewport and project interactions and adds quill identity, keyboard selection, normal-motion drag reversal, source handoff and real measured graph paths, mobile disclosure, and detailed JS error stacks. The root cause of the previous runtime exception is corrected by scoped child selection. CI results, visual artifacts and any remaining failures must be recorded separately, not assumed. Local direct GitHub access is blocked by DNS. GitHub Pages publishing-source setting cannot be changed through the available connector; the automatic branch-based workflow may still publish without the custom audit. This branch is not automatically merged by this work. Audience recall, exact interruption continuity for native snapshots and physical iOS/Safari testing are not established.
+
+
+### Eighth-pass runtime review and correction
+The first PR CI run (48042919151) captured actual desktop and mobile screenshots. The previous seventh-pass exception did not recur in the completed desktop loop. At 390 px, case selection failed when the changing preview stage preceded the list and a hover/focus changed its height. This is a real input-continuity defect, not a test to bypass. The list now precedes the preview in both DOM and visual order; the responsive header uses five equal mobile navigation cells, and the same mounted feather remains visible in the collapsed control. Screenshots are captured from scroll position zero; the unfocused skip link is hidden rather than only positioned outside the viewport. Direct workflow controls replace redundant numbered circles and a separate button strip, so the real button geometry defines the diagram paths. L'AiR now offers three exact annotated draft handoffs; the blog outcome action selects the relevant conversion metric. All previous project assertions remain. The artifact contains the tested source and images to allow local runtime reproduction without direct GitHub DNS. First-impression recall and native iOS motion remain outside the measured scope.

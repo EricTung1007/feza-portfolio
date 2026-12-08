@@ -10,6 +10,12 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
 Path("artifacts").mkdir(exist_ok=True)
+# The audit artifact includes a reproducible offline copy of exactly the tested source.
+import zipfile
+with zipfile.ZipFile("artifacts/tested-source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+    root = Path(__file__).resolve().parents[1]
+    for name in ["index.html","airport.webp","kiosk-v1.jpg","kiosk-v4a.jpg","kiosk-v4b.jpg","docduck-brand.jpg","exhibition.jpeg","urmart.jpeg","quit.jpeg","tests/browser_audit.py"]:
+        archive.write(root / name, name)
 cases = ["lair", "urmart", "space", "physical", "research"]
 
 def route(page, target):
@@ -31,7 +37,7 @@ def personal(page, target):
     expect(page.locator(f"#{target}")).to_be_visible()
 
 def no_overflow(page):
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.viewport_size
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (page.viewport_size, page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => {const r=e.getBoundingClientRect();return r.width && r.right>innerWidth+1 && getComputedStyle(e).position!=='absolute'}).slice(0,10).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])"""))
 
 def images_ready(page):
     for im in page.locator("img:visible").all():
@@ -45,7 +51,7 @@ with sync_playwright() as p:
     for width, height in [(1440,900),(390,844),(320,700),(844,390),(1920,1080),(768,1024)]:
         page = browser.new_page(viewport={"width":width,"height":height}, reduced_motion="reduce")
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
         page.goto(url)
         expect(page).to_have_title("Feza Cheng / The Space Between")
         expect(page.locator("body")).to_have_attribute("data-route", "work")
@@ -53,10 +59,30 @@ with sync_playwright() as p:
         expect(page.locator(".connection")).to_have_count(5)
         expect(page.locator(".feather-map path.branch")).to_have_count(5)
         expect(page.locator(".feather-map .shaft")).to_have_attribute("d", __import__("re").compile(r"^M "))
+        expect(page.locator(".stage")).to_have_attribute("data-case","lair")
+        expect(page.locator(".stage-art img")).to_have_attribute("src","airport.webp")
+        expect(page.locator(".quill-range")).to_have_attribute("aria-valuetext", __import__("re").compile(r"01 / 05"))
+        page.evaluate("window.originalQuill = document.querySelector('.feather-map')")
+        if width <= 760:
+            page.locator(".quill-toggle").click()
+            expect(page.locator(".quill-range")).to_be_visible()
+        page.locator(".quill-range").focus()
+        page.keyboard.press("End")
+        expect(page.locator(".stage")).to_have_attribute("data-case","research")
+        expect(page.locator(".feather-map")).to_have_attribute("data-position","4.0000")
+        expect(page.locator(".quill-open")).to_have_attribute("href","#case-research")
+        page.keyboard.press("Home")
+        expect(page.locator(".stage")).to_have_attribute("data-case","lair")
+        page.locator("#trace-clear").click()
+        if width <= 760:
+            page.locator(".quill-toggle").click()
+            expect(page.locator(".quill-range")).to_be_hidden()
         assert page.evaluate("document.querySelectorAll('.branch-description').length === 5")
         expect(page.locator(".case:visible")).to_have_count(0)
         expect(page.locator(".rail-nav a[aria-current=page]")).to_have_attribute("href","#work")
         no_overflow(page)
+        page.evaluate("scrollTo(0,0)")
+        page.wait_for_function("scrollY === 0")
         page.screenshot(path=f"artifacts/space-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph svg")).to_have_count(1)
         expect(page.locator("link[rel=icon]")).to_have_attribute("type","image/svg+xml")
@@ -73,10 +99,15 @@ with sync_playwright() as p:
         page.keyboard.press("Enter")
         expect(page.locator("body")).to_have_attribute("data-route","case-space")
         expect(page.locator("#case-space .case-toggle")).to_have_attribute("aria-expanded","true")
+        assert page.evaluate("window.originalQuill === document.querySelector('.feather-map')")
+        expect(page.locator(".feather-map path[data-branch=space]")).to_have_attribute("data-current","true")
         page.locator("#case-space .flow button").nth(2).click()
         expect(page.locator("#case-space .flow-info")).to_contain_text("Exhibitor uploads")
         expect(page.locator("#case-space .evidence-signal>div").nth(2)).to_have_attribute("data-active","true")
         expect(page.locator("#case-space .evidence-signal svg path[data-active=true]")).to_have_count(1)
+        expect(page.locator("#case-space .evidence-signal svg path").first).to_have_attribute("d", __import__("re").compile(r"^M "))
+        expect(page.locator("#case-space .evidence-signal button")).to_have_count(3)
+        assert page.evaluate("document.querySelector('#case-space .flow') === document.querySelector('#case-space .evidence-signal')")
         expect(page.locator("#case-space .case-relation")).not_to_have_attribute("data-responding","true")
         page.locator("#case-space .margin-discovery button").click()
         expect(page.locator("#margin-case-space")).to_be_visible()
@@ -96,6 +127,8 @@ with sync_playwright() as p:
         open_case(page,"lair")
         page.locator("#case-lair .evidence-switch button").nth(1).click()
         expect(page.locator("#case-lair .case-photo img")).to_have_attribute("src","kiosk-v4b.jpg")
+        expect(page.locator("#inspect-floor")).to_be_visible()
+        expect(page.locator("#inspect-map")).to_be_visible()
         page.locator("#inspect-guide").click()
         expect(page.locator("body")).to_have_attribute("data-route","study")
         expect(page.locator("#comparison")).to_have_attribute("data-note","guide")
@@ -188,9 +221,22 @@ with sync_playwright() as p:
     # Normal-motion route transitions, state ownership, history and resize.
     page = browser.new_page(viewport={"width":1440,"height":900})
     errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     page.goto(url)
     page.evaluate("window.originalRail = document.querySelector('.rail')")
+    page.evaluate("window.originalQuill = document.querySelector('.feather-map')")
+    art = page.locator(".quill-art")
+    box = art.bounding_box()
+    page.mouse.move(box["x"]+box["width"]/2, box["y"]+box["height"]*.25)
+    page.mouse.down()
+    page.mouse.move(box["x"]+box["width"]/2, box["y"]+box["height"]*.85, steps=5)
+    expect(page.locator(".quill-art")).to_have_attribute("data-dragging","true")
+    page.mouse.move(box["x"]+box["width"]/2, box["y"]+box["height"]*.40, steps=4)
+    page.mouse.up()
+    expect(page.locator(".quill-art")).to_have_attribute("data-dragging","false")
+    page.wait_for_function("Math.abs(Number(document.querySelector('.feather-map').dataset.position)-Number(document.querySelector('.quill-range').value)) < .01")
+    page.locator("#trace-clear").click()
+    page.evaluate("scrollTo(0,0)")
     page.locator('.connection[data-id="lair"]').hover()
     expect(page.locator("#connection-note")).to_contain_text("public environment")
     expect(page.locator("#thread-start")).to_contain_text("SCREEN")
@@ -198,6 +244,8 @@ with sync_playwright() as p:
     expect(page.locator("body")).to_have_attribute("data-route","case-lair")
     page.wait_for_function("!document.querySelector('[data-route-shared]')")
     assert page.evaluate("window.originalRail === document.querySelector('.rail')")
+    assert page.evaluate("window.originalQuill === document.querySelector('.feather-map')")
+    expect(page.locator(".feather-map path[data-branch=lair]")).to_have_attribute("data-current","true")
     page.locator("#case-lair .case-toggle").click()
     expect(page.locator("#case-lair .case-toggle")).to_have_attribute("aria-expanded","false")
     route(page,"work")
@@ -223,7 +271,14 @@ with sync_playwright() as p:
 
     mobile = browser.new_page(viewport={"width":390,"height":844}, has_touch=True, is_mobile=True)
     mobile.goto(url+"#case-research")
+    mobile_errors = []
+    mobile.on("pageerror", lambda e: mobile_errors.append(e.stack or str(e)))
     expect(mobile.locator("body")).to_have_attribute("data-route","case-research")
+    mobile.locator(".quill-toggle").tap()
+    expect(mobile.locator(".quill-range")).to_be_visible()
+    expect(mobile.locator(".quill-open")).to_have_attribute("href","#case-research")
+    mobile.locator(".quill-toggle").tap()
+    expect(mobile.locator(".quill-range")).to_be_hidden()
     mobile.locator("#next-case").tap()
     expect(mobile.locator("body")).to_have_attribute("data-route","case-lair")
     mobile.locator('.rail-nav a[href="#work"]').tap()
@@ -236,6 +291,7 @@ with sync_playwright() as p:
     expect(mobile.locator("body")).to_have_attribute("data-route","docduck")
     mobile.locator("#duck-alternate").tap()
     expect(mobile.locator("#duck-district")).to_have_text("Datong")
+    assert not mobile_errors, mobile_errors
     mobile.close()
     browser.close()
 server.shutdown()
