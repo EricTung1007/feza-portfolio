@@ -1,13 +1,11 @@
-# Feza Cheng / Between Worlds
+# Feza Cheng / The Space Between (間)
 
-Beyond the Screen is an expressive bilingual product design portfolio. A large original L'AiR design draft reveals the documented public environment as the visitor scrolls or directly manipulates the context range. The two original records are presented as an editorial transition, not a precise recreation of the deployed interface. The Decision Lab compares original iterations, and five case records retain their documented scope, measurements, and limitations. Direct navigation remains available throughout.
+A bilingual portfolio organized around five real design relationships rather than a standalone animated hero. The index opens directly into individual hash-addressable case workspaces. The persistent desktop rail and compact mobile navigation connect work, the Decision Lab, experiments, biography and contact. Project state remains mounted across navigation; supported browsers animate corresponding titles and relationships, while reduced-motion users get direct navigation.
 
-Open index.html or run python3 -m http.server 8000. No runtime dependencies, analytics or external scripts.
+The portfolio retains original case drafts and photographs, documented facts, reported metrics and their limitations. Schematic diagrams are illustrative and do not reconstruct production behavior. The creative direction is a proposed interpretation of Feza's work, not an approved brand statement.
 
-## Browser audit
+Open index.html or run python3 -m http.server 8000. No external runtime dependencies or analytics.
 
-Install playwright, run python -m playwright install chromium, create artifacts and run python tests/browser_audit.py. Pull requests run the audit without deploying. Main deploys to GitHub Pages after successful audit. See AUDIT.md for the complete chronological design and verification history.
+## Verification
 
-## Evidence
-
-Existing bilingual case facts, measurement qualifications and original case links remain. Additional authenticated case evidence and approved media are needed for a final hiring portfolio. The proposed art direction is not a claim that Feza has approved it.
+Install playwright, run python -m playwright install chromium, then python tests/browser_audit.py. Pull requests run the browser audit and capture screenshots without deploying. Main deploys after successful audit. AUDIT.md preserves the entire chronological design and verification history.
