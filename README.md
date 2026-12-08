@@ -1,11 +1,11 @@
 # Feza Cheng / The Space Between (間)
 
-A bilingual portfolio with an evidence-led work index and a persistent interactive feather instrument. Drag the feather, use the accessible range, or focus a project link to preview real case evidence. Open any case directly; the same mounted index, bilingual content, source evidence and case controls remain available. Mobile provides an expandable index and direct links. Reduced motion uses immediate state changes.
+A bilingual portfolio of documented design decisions. The opening spread places two distinct, labeled source contexts on either side of a movable seam. Open the seam by clicking, dragging or keyboard activation to reveal Feza's documented decision. On mobile the seam opens vertically. Case headers share each decision's open state; evidence links select the corresponding real case context or original-draft annotation. The work directory offers immediate direct case access, and named preview buttons do not navigate.
 
-The portfolio retains original case drafts and photographs, documented facts, reported metrics and their limitations. Schematic diagrams are illustrative and do not reconstruct production behavior. The creative direction is a proposed interpretation of Feza's work, not an approved brand statement.
+Original work records, images, comparison, metrics with limitations, workflows, research, DocDuck and I Quit! are retained. Relationship schematics are illustrative, not reconstructed production behavior. This is a proposed editorial identity, not a statement attributed to Feza.
 
-Open index.html or run python3 -m http.server 8000. No external runtime dependencies or analytics.
+Run `python3 -m http.server 8000` and open the local site. No external runtime dependencies or analytics.
 
 ## Verification
 
-Install playwright, run python -m playwright install chromium, then python tests/browser_audit.py. Pull requests run the browser audit and capture screenshots without deploying. Main deploys after successful audit. AUDIT.md preserves the entire chronological design and verification history.
+Install Playwright, then run `python -m playwright install chromium` and `python tests/browser_audit.py`. Pull requests run the browser audit; main publishes after the custom audit. Optional `FEZA_OFFLINE=1` tests an in-memory copy using installed system Chromium (not HTTP or deployment verification). AUDIT.md preserves the design history and verification limits.

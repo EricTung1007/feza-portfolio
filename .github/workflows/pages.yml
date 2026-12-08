@@ -28,7 +28,7 @@ jobs:
         with:
           name: browser-audit
           path: artifacts
-      - run: mkdir -p site && cp index.html kiosk-v1.jpg kiosk-v4a.jpg kiosk-v4b.jpg airport.webp docduck-brand.jpg urmart.jpeg exhibition.jpeg quit.jpeg site/ && touch site/.nojekyll
+      - run: mkdir -p site && cp index.html experience.js kiosk-v1.jpg kiosk-v4a.jpg kiosk-v4b.jpg airport.webp docduck-brand.jpg urmart.jpeg exhibition.jpeg quit.jpeg site/ && touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
