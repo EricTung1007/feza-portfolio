@@ -160,6 +160,8 @@ with sync_playwright() as p:
         expect(page.locator("#case-space #gap-decision")).to_be_visible()
         expect(page.locator("#case-space #gap-decision p")).to_contain_text("Exhibitor uploads")
         expect(page.locator("#case-space .flow button").nth(2)).to_have_attribute("aria-pressed","true")
+        expect(page.locator("#case-space .workflow-reference")).to_have_js_property("open", False)
+        page.locator("#case-space .workflow-reference summary").click()
         page.locator("#case-space .flow button").nth(1).click()
         expect(page.locator("#case-space [data-evidence-node=\"1\"]")).to_have_attribute("aria-pressed","true")
         page.locator("#case-space .flow button").nth(2).click()
@@ -207,6 +209,8 @@ with sync_playwright() as p:
         expect(page.locator("#case-urmart .metric-info")).to_contain_text("two-percentage-point")
         expect(page.locator("#case-urmart .metric-visual")).to_contain_text("3%")
         open_case(page,"physical")
+        expect(page.locator("#case-physical .workflow-reference")).to_have_js_property("open", False)
+        page.locator("#case-physical .workflow-reference summary").click()
         page.locator("#case-physical .flow button").nth(2).click()
         expect(page.locator("#case-physical .flow-info")).to_contain_text("spectator display")
         route(page,"study")
@@ -288,7 +292,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     load(page)
     page.evaluate("window.originalRail = document.querySelector('.rail')")
-    page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
+    page.evaluate("window.originalSpread = document.querySelector('.gap-spread');window.originalInstrument=document.querySelector('.evidence-instrument')")
     handle = page.locator(".gap-handle")
     expect(handle).to_have_attribute("aria-expanded","false")
     # Drag the word itself: its visible boundary and the evidence gap must stay aligned.
@@ -320,6 +324,12 @@ with sync_playwright() as p:
     expect(handle).to_have_attribute("aria-expanded","true")
     page.locator(".gap-pane").last.locator(".gap-action").click()
     expect(page.locator("body")).to_have_attribute("data-route","case-lair")
+    assert page.evaluate("window.originalInstrument===document.querySelector('.evidence-instrument') && window.originalInstrument.contains(document.querySelector('.identity-poster')) && window.originalInstrument.contains(document.querySelector('.gap-spread'))")
+    # Native transition captures the full instrument once. Sample an in-flight group
+    # before asserting cleanup; the evidence snapshots must not crossfade over each other.
+    if page.evaluate("typeof document.startViewTransition === 'function'"):
+        sample=page.evaluate("""async()=>{const end=performance.now()+700;while(performance.now()<end){const g=document.getAnimations().find(a=>a.effect?.pseudoElement==='::view-transition-group(evidence-spread)');if(g&&g.effect.getComputedTiming().progress>0&&g.effect.getComputedTiming().progress<1){return {shared:document.querySelector('[data-route-shared]')?.className,opacity:[getComputedStyle(document.documentElement,'::view-transition-old(evidence-spread)').opacity,getComputedStyle(document.documentElement,'::view-transition-new(evidence-spread)').opacity]}}await new Promise(requestAnimationFrame)}return null}""")
+        assert sample and sample['shared']=='evidence-instrument' and sample['opacity']==['0','1'],sample
     page.wait_for_function("!document.querySelector('[data-route-shared]')")
     assert page.evaluate("window.originalRail === document.querySelector('.rail')")
     assert page.evaluate("window.originalSpread === document.querySelector('.gap-spread') && !!window.originalSpread.closest('.case')")
@@ -555,6 +565,13 @@ with sync_playwright() as p:
         no_overflow(page)
         page.set_viewport_size({"width":1440,"height":900})
         expect(page.locator('.poster-grip:visible')).to_be_focused()
+        if case!='lair':
+            page.locator('.gap-pane').first.locator('.gap-action').click()
+            expect(page.locator('[data-evidence-node="0"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#gap-decision')).to_be_visible()
+            page.locator('.gap-pane').last.locator('.gap-action').click()
+            expect(page.locator('[data-evidence-node="2"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#gap-decision')).to_be_visible()
     route(page,"work")
     assert page.evaluate("window.posterIdentity===document.querySelector('#work .identity-poster')")
     expect(page.locator('.poster-grip:visible')).to_have_text('tween.')
