@@ -601,16 +601,20 @@ with sync_playwright() as p:
     expect(page.locator('.poster-grip:visible')).to_have_text('tween.')
     assert not errors,errors
     page.close()
-    # The shared atlas remains usable before opening a disclosure, and branches
-    # correspond to real evidence, not independent decorative effects.
+    # The quiet surface exposes direct case navigation. The one evidence thread
+    # is optional, then exposes the same documented relations and keyboard paths.
     for width,height in [(1440,900),(390,844)]:
         page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         load(page)
-        expect(page.locator(".feather-thread .principle-choices")).to_be_visible()
+        expect(page.locator(".feather-thread .principle-choices")).to_be_hidden()
         expect(page.locator(".atlas-branches")).to_be_hidden()
+        expect(page.locator('.connection[data-id="urmart"]')).to_be_visible()
         page.locator(".gap-handle").click()
+        expect(page.locator(".feather-thread .principle-choices")).to_be_hidden()
+        page.locator(".principle-trace summary").click()
+        expect(page.locator(".feather-thread .principle-choices")).to_be_visible()
         expect(page.locator(".atlas-branches a")).to_have_count(2)
         expect(page.locator(".atlas-branches svg path")).to_have_count(3)
         if width==1440:
@@ -630,6 +634,7 @@ with sync_playwright() as p:
     # Audit actual contrast and context, not only the presence of controls.
     page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
     load(page)
+    page.locator(".principle-trace summary").click()
     page.locator('[data-principle="handoff"]').click()
     expect(page.locator('#gap-decision')).to_be_visible()
     expect(page.locator('.feather-barb[data-branch="handoff"]')).to_have_attribute('data-active','true')
