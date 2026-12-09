@@ -293,3 +293,8 @@ Fixed the SVG attribute syntax regression that prevented the enhanced script fro
 ### V12 follow-up: causal seam-to-thread travel
 
 The complete offline Chromium regression passed on ca81c7c's exact source and test files. Visual review of the remaining seam-to-thread interaction identified an instant viewport jump. The final refinement uses the same spring law and animation frame for disclosure and viewport travel; actual header and document geometry determine the destination, and direct user input cancels automatic travel without cancelling the disclosure itself. The desktop and mobile probe passed the no-instant-jump, distinct frame positions, settlement, reversal, and exact trace return checks. The normal CI must pass on the resulting commit before publishing.
+
+
+### V12 final visual pass: a single path back
+
+Actual Chromium desktop and portrait viewport capture sequences confirmed the seam-to-thread travel, and a separate frame-level wheel-event probe confirmed that direct input relinquishes automatic viewport ownership (no further automatic scroll). The capture exposed redundant rendering of the previous evidence alongside an existing identical related link. Replaced the duplicate card with a contextual Return to label and edge on the original branch. The destination stays a single link and retains exact evidence restoration. Added a one-destination assertion. The targeted desktop/mobile probe passed on the exact final source and test files. The previous ca81c7c and e585bb2 commits passed the normal GitHub Actions audit; the final commit also requires a successful normal audit before deployment. No additional unrelated animation features, unverified case evidence, or new visual motifs were introduced.
