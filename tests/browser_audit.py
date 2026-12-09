@@ -691,6 +691,15 @@ with sync_playwright() as p:
         page.locator('.principle-trace summary').click()
         expect(page.locator('.principle-trace summary')).to_have_attribute('aria-expanded','false')
         expect(page.locator('.principle-trace')).to_have_js_property('open',False)
+        # Following from the seam uses the same spring and does not teleport.
+        page.locator('.decision-principle').scroll_into_view_if_needed()
+        travel=page.evaluate("""async()=>{const b=document.querySelector('.decision-principle'),frame=()=>new Promise(requestAnimationFrame),start=scrollY;b.click();const immediate=scrollY;let positions=[];for(let i=0;i<8;i++){await frame();positions.push(scrollY)}return {start,immediate,positions}}""")
+        assert abs(travel['immediate']-travel['start'])<=2,travel
+        assert len(set(travel['positions']))>1,travel
+        page.wait_for_function("document.querySelector('.thread-body').style.height==='auto' && !document.querySelector('.thread-body').inert")
+        assert page.locator('.principle-trace summary').evaluate("e=>e.getBoundingClientRect().top>=document.querySelector('.rail').getBoundingClientRect().bottom-2")
+        page.locator('.principle-trace summary').click()
+        expect(page.locator('.principle-trace')).to_have_js_property('open',False)
         assert not errors,errors
         page.close()
     browser.close()

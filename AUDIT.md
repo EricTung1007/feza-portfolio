@@ -288,3 +288,8 @@ The candidate is intentionally a draft until the complete regression and actual 
 ### V12 follow-up: reversible evidence traversal
 
 Fixed the SVG attribute syntax regression that prevented the enhanced script from initializing. The initial V12 candidate (with the syntax fix) passed the complete offline Chromium regression. Added a contextual previous-evidence card only after an actual related-evidence traversal, preserving the exact trace when returning to the originating case; unrelated navigation clears it. Disclosures now measure their actual contents and remain inert during motion or closing rather than exposing clipped controls to keyboard or pointer input. The additional desktop (1440×900) and mobile (390×844) Chromium probe passed live frame-boundary reversal, precise map-decision handoff and return, and final close. These tests are included in the regression suite. No claim of cross-browser or audience testing. Full CI must pass on the final commit before release.
+
+
+### V12 follow-up: causal seam-to-thread travel
+
+The complete offline Chromium regression passed on ca81c7c's exact source and test files. Visual review of the remaining seam-to-thread interaction identified an instant viewport jump. The final refinement uses the same spring law and animation frame for disclosure and viewport travel; actual header and document geometry determine the destination, and direct user input cancels automatic travel without cancelling the disclosure itself. The desktop and mobile probe passed the no-instant-jump, distinct frame positions, settlement, reversal, and exact trace return checks. The normal CI must pass on the resulting commit before publishing.
