@@ -521,6 +521,45 @@ with sync_playwright() as p:
     expect(handle).to_have_attribute("aria-expanded","false")
     assert not errors,errors
     page.close()
+    # Shared typographic instrument: the same DOM identity, project-specific words,
+    # source-aligned geometry and responsive focus in both directions.
+    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    load(page)
+    page.evaluate("window.posterIdentity=document.querySelector('.identity-poster');window.posterButton=document.querySelector('.poster-half.poster-grip')")
+    grip=page.locator('.poster-grip:visible')
+    grip.focus()
+    page.set_viewport_size({"width":390,"height":844})
+    expect(page.locator('.poster-grip:visible')).to_be_focused()
+    expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile(r'^tween\.'))
+    page.set_viewport_size({"width":1440,"height":900})
+    expect(page.locator('.poster-grip:visible')).to_be_focused()
+    expected={"lair":("Draft","Field"),"urmart":("Read","Shop"),"space":("Plan","Share"),"physical":("Act","See"),"research":("Hear","Learn")}
+    for case,(left_word,right_word) in expected.items():
+        open_case(page,case)
+        assert page.evaluate("window.posterIdentity===document.querySelector('.identity-poster') && window.posterButton===document.querySelector('.poster-half.poster-grip')")
+        expect(page.locator(f'#case-{case} .poster-left')).to_have_text(left_word)
+        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
+        expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile('^'+right_word))
+        for width,height in [(1440,900),(768,1024)]:
+            page.set_viewport_size({"width":width,"height":height})
+            for _ in range(2):
+                assert page.evaluate("""()=>{const a=document.querySelector('.identity-poster .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return a.height>50&&Math.abs(a.bottom-b.top)<2&&Math.abs(a.left-b.left)<2&&Math.abs(a.width-b.width)<2}"""),(case,width)
+                no_overflow(page)
+                page.locator('.poster-grip:visible').click()
+        page.locator('.poster-grip:visible').focus()
+        page.set_viewport_size({"width":390,"height":844})
+        expect(page.locator('.poster-grip:visible')).to_be_focused()
+        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
+        no_overflow(page)
+        page.set_viewport_size({"width":1440,"height":900})
+        expect(page.locator('.poster-grip:visible')).to_be_focused()
+    route(page,"work")
+    assert page.evaluate("window.posterIdentity===document.querySelector('#work .identity-poster')")
+    expect(page.locator('.poster-grip:visible')).to_have_text('tween.')
+    assert not errors,errors
+    page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
