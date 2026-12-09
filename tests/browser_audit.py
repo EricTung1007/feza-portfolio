@@ -81,6 +81,9 @@ with sync_playwright() as p:
         expect(page.locator(".gap-tabs button")).to_have_count(5)
         page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
         no_overflow(page)
+        assert page.evaluate("document.querySelector('.principle-trace').getBoundingClientRect().top >= document.querySelector('.gap-spread').getBoundingClientRect().bottom")
+        if width > 760 and height > 500:
+            assert page.evaluate("Math.abs(document.querySelector('.between-word').getBoundingClientRect().bottom-document.querySelector('.gap-spread').getBoundingClientRect().top)<2")
         page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph")).to_have_text("間")
         if width <= 760:
@@ -427,8 +430,13 @@ with sync_playwright() as p:
     load(page)
     expect(page.locator(".principle-trace")).to_have_count(1)
     page.evaluate("window.originalPrincipleTrace = document.querySelector('.principle-trace')")
-    page.locator(".principle-trace summary").click()
+    page.locator(".decision-principle").click()
+    expect(page.locator(".principle-trace")).to_have_js_property("open", True)
     page.locator('[data-principle="constraints"]').click()
+    page.locator(".principle-source").click()
+    expect(page.locator('[data-trace="map"]')).to_have_attribute("aria-pressed","true")
+    page.locator(".decision-principle").click()
+    expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
     page.locator('[data-principle-target="study"]').click()
     expect(page.locator("body")).to_have_attribute("data-route","study")
     expect(page.locator("#comparison")).to_have_attribute("data-note","map")
@@ -471,6 +479,27 @@ with sync_playwright() as p:
     assert not errors, errors
     page.close()
 
+    # The asymmetric case stage must track the pointer rather than assume a 50/50 split.
+    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    load(page, "#case-urmart")
+    handle=page.locator(".gap-handle")
+    handle.scroll_into_view_if_needed()
+    box=handle.bounding_box()
+    center=box["x"]+box["width"]/2
+    y=box["y"]+box["height"]/2
+    page.mouse.move(center,y)
+    page.mouse.down()
+    page.mouse.move(center+75,y,steps=8)
+    moved=handle.bounding_box()["x"]+handle.bounding_box()["width"]/2
+    assert abs(moved-center-75)<4,(moved,center)
+    page.mouse.move(center+10,y,steps=4)
+    page.mouse.up()
+    page.wait_for_timeout(500)
+    expect(handle).to_have_attribute("aria-expanded","false")
+    assert not errors,errors
+    page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
