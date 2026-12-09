@@ -72,73 +72,60 @@ with sync_playwright() as p:
         load(page)
         expect(page).to_have_title("Feza Cheng / The Space Between")
         expect(page.locator("body")).to_have_attribute("data-route", "work")
-        expect(page.locator("#hero-title")).to_contain_text("between.")
-        expect(page.locator(".connection")).to_have_count(5)
+        expect(page.locator("#work-heading")).to_have_text("Selected work")
+        expect(page.locator(".connection:visible")).to_have_count(5)
+        expect(page.locator(".case-preview,.evidence-selector,.seam-feather,.poster-grip")).to_have_count(0)
+        expect(page.locator(".evidence-instrument")).to_be_hidden()
+        expect(page.locator(".principle-trace")).to_be_hidden()
+        for link in page.locator('.connection:visible').all():
+            assert link.get_attribute('href').startswith('#case-')
+            assert link.locator('.branch-description').evaluate("e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>80&&r.height>12&&s.clipPath==='none'}")
+            assert link.locator('.tile-top').evaluate("e=>{const a=e.firstElementChild.getBoundingClientRect(),b=e.lastElementChild.getBoundingClientRect();return a.right<=b.left+1}")
+        images_ready(page)
+        no_overflow(page)
+        page.evaluate("scrollTo(0,0)")
+        page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
+        open_case(page,"lair")
+        page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
         expect(page.locator(".stage")).to_have_attribute("data-case","lair")
         expect(page.locator(".stage-art img")).to_have_attribute("src",asset("airport.webp"))
         expect(page.locator(".gap-pane").first.locator("img")).to_have_attribute("src",asset("kiosk-v4b.jpg"))
-        expect(page.locator(".quill")).to_have_count(0)
-        expect(page.locator(".evidence-selector select option")).to_have_count(5)
-        expect(page.locator(".case-preview")).to_have_count(0)
-        page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
-        no_overflow(page)
-        assert page.evaluate("document.querySelector('.principle-trace').getBoundingClientRect().top >= document.querySelector('.gap-spread').getBoundingClientRect().bottom")
-        if width > 760 and height > 500:
-            assert page.evaluate("Math.abs(document.querySelector('.between-word').getBoundingClientRect().bottom-document.querySelector('.gap-spread').getBoundingClientRect().top)<2")
-        page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
-        expect(page.locator(".brand-glyph svg .feather-barb")).to_have_count(5)
+        expect(page.locator(".gap-handle:visible")).to_have_count(1)
         expect(page.locator("#gap-decision")).to_be_hidden()
-        if width>760 and height>500:
-            assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
-        if width<=760:
-            assert page.locator('.case-choice').last.bounding_box()['y']+page.locator('.case-choice').last.bounding_box()['height']<=height,(width,height)
-        expect(page.locator('.poster-grip:visible')).to_have_count(1)
-        page.locator('.poster-grip:visible').click()
+        expect(page.locator(".gap-handle")).to_have_accessible_name("Show design decision")
+        page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision")).to_be_visible()
-        expect(page.locator('.poster-grip:visible')).to_have_attribute('aria-expanded','true')
-        if width>760:
-            expect(page.locator('.poster-decision strong')).to_have_text('Link the guide to the route.')
-        else:
-            assert page.evaluate("document.querySelector('.poster-mobile-half').getBoundingClientRect().bottom <= document.querySelector('.gap-seam').getBoundingClientRect().top")
-        if width > 760 and height > 500:
-            assert page.evaluate("""() => {const a=document.querySelector('#hero-title .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return Math.abs(a.left-b.left)<2 && Math.abs(a.width-b.width)<2}""")
-        if width <= 760:
-            assert page.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1'), (width,height)
-            assert page.locator('.source-hotspot').first.evaluate('(e)=>e.getBoundingClientRect().width>=44 && parseFloat(getComputedStyle(e,"::before").width)<=22')
-            assert page.locator('#work .mobile-introduction').count()==1
-        if height <= 500 and width > 760:
-            assert page.locator('.gap-visual').first.bounding_box()['y'] < height
-            assert page.locator('.gap-visual').last.bounding_box()['y'] < height
-            expect(page.locator('.evidence-enlarge').first).to_be_visible()
+        expect(page.locator(".gap-handle")).to_have_attribute("aria-expanded","true")
+        expect(page.locator("#gap-decision strong")).to_have_text('Link the guide to the route.')
+        assert page.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1')
+        if width<=760:
+            assert page.locator('.source-hotspot').first.evaluate('(e)=>e.getBoundingClientRect().width>=44')
         page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision")).to_be_hidden()
         page.locator(".gap-handle").focus()
         page.keyboard.press("Enter")
         expect(page.locator("#gap-decision")).to_be_visible()
-        expect(page.locator("#gap-decision strong")).to_contain_text("Link the guide")
         page.screenshot(path=f"artifacts/gap-open-{width}x{height}.png",full_page=True)
-        if width <= 760:
-            assert page.evaluate("""() => {const a=document.querySelectorAll('.gap-visual');const n=document.querySelector('.gap-seam').getBoundingClientRect(),x=a[0].getBoundingClientRect(),y=a[1].getBoundingClientRect();return x.bottom<=n.top && n.bottom<=y.top && x.width===y.width}""")
         page.locator('[data-annotation="floor"]').click()
         expect(page.locator('.gap-pane').first.locator('img')).to_have_attribute('src',asset('kiosk-v4a.jpg'))
         expect(page.locator('.gap-pane').last.locator('img').first).to_have_attribute('src',asset('kiosk-v4b.jpg'))
         expect(page.locator('.source-mark:visible')).to_have_count(2)
         expect(page.locator('#gap-decision strong')).to_contain_text('floor selection')
+        expect(page.locator('.gap-spread a:visible[href="#study"]')).to_have_count(1)
         page.locator('#gap-decision a').click()
         expect(page.locator('#comparison')).to_have_attribute('data-note','floor')
-        route(page,'work')
+        open_case(page,'lair')
         expect(page.locator('[data-trace="floor"]')).to_have_attribute('aria-pressed','true')
         page.locator('[data-trace="field"]').click()
-        # The exact same decision, source pair and element persist after opening the case.
         page.locator('[data-annotation="map"]').click()
-        page.locator('.connection[data-id="lair"]').click()
+        route(page,'work')
+        expect(page.locator('.gap-handle')).to_be_hidden()
+        open_case(page,'lair')
         expect(page.locator('#case-lair #gap-decision')).to_be_visible()
         assert page.evaluate("window.originalSpread === document.querySelector('#case-lair .gap-spread')")
         page.locator('#case-lair #gap-decision a').click()
         expect(page.locator('#comparison')).to_have_attribute('data-note','map')
-        route(page,'work')
-        page.locator('[data-trace="field"]').click()
-        page.locator(".evidence-selector select").select_option("space")
+        open_case(page,'space')
         expect(page.locator(".stage")).to_have_attribute("data-case","space")
         expect(page.locator("#gap-decision")).to_be_hidden()
         assert page.locator('.relation-edge[d^="M"]').count()==2
@@ -152,10 +139,7 @@ with sync_playwright() as p:
         assert page.evaluate("window.originalSpread === document.querySelector('.gap-spread') && !!window.originalSpread.closest('.case')")
         page.locator("#case-space .gap-handle").click()
         expect(page.locator("#case-space #gap-decision")).to_be_hidden()
-        route(page,"work")
-        expect(page.locator(".stage")).to_have_attribute("data-case","space")
-        expect(page.locator("#gap-decision")).to_be_hidden()
-        page.locator(".evidence-selector select").select_option("lair")
+        open_case(page,'lair')
         expect(page.locator("#gap-decision")).to_be_visible()
         page.locator(".gap-handle").click()
         expect(page.locator("#gap-decision")).to_be_hidden()
@@ -284,60 +268,36 @@ with sync_playwright() as p:
         no_overflow(page)
         route(page,"work")
         page.locator("#lang").click()
-        expect(page.locator("#hero-title")).to_contain_text("之間")
+        expect(page.locator("#work-heading")).to_have_text("精選作品")
         no_overflow(page)
         page.screenshot(path=f"artifacts/space-index-zh-{width}x{height}.png",full_page=True)
         assert not errors, errors
         page.close()
 
-    # Normal-motion route transitions, state ownership, history and resize.
+    # The actual disclosure is reversible, and navigation preserves the live evidence.
     page = browser.new_page(viewport={"width":1440,"height":900})
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     load(page)
-    page.evaluate("window.originalRail = document.querySelector('.rail')")
-    page.evaluate("window.originalSpread = document.querySelector('.gap-spread');window.originalInstrument=document.querySelector('.evidence-instrument')")
-    handle = page.locator(".gap-handle")
+    page.evaluate("window.originalRail = document.querySelector('.rail');window.originalSpread=document.querySelector('.gap-spread');window.originalInstrument=document.querySelector('.evidence-instrument')")
+    open_case(page,"lair")
+    handle=page.locator(".gap-handle")
+    handle.scroll_into_view_if_needed()
     expect(handle).to_have_attribute("aria-expanded","false")
-    # Drag the word itself: its visible boundary and the evidence gap must stay aligned.
-    grip=page.locator('.poster-grip:visible')
-    box=grip.bounding_box()
-    x=box['x']+box['width']*.2
-    y=box['y']+box['height']*.5
-    seam_before=handle.bounding_box()['x']
-    page.mouse.move(x,y); page.mouse.down(); page.mouse.move(x+90,y,steps=8)
-    expect(page.locator('.gap-seam')).to_have_attribute('data-dragging','true')
-    assert abs(handle.bounding_box()['x']-seam_before-90)<4
-    page.mouse.move(x+10,y,steps=5); page.mouse.up()
-    page.wait_for_timeout(500)
-    expect(handle).to_have_attribute('aria-expanded','false')
-    box = handle.bounding_box()
-    center = box["x"] + box["width"]/2
-    y = box["y"] + box["height"]/2
-    page.mouse.move(center,y); page.mouse.down(); page.mouse.move(center+130,y,steps=6)
-    expect(page.locator(".gap-seam")).to_have_attribute("data-dragging","true")
-    moved = handle.bounding_box()["x"] + box["width"]/2
-    assert abs(moved-center-130) < 4, (moved,center)
-    page.mouse.move(center+20,y,steps=4); page.mouse.up()
-    expect(page.locator(".gap-seam")).to_have_attribute("data-dragging","false")
-    page.wait_for_timeout(400)
-    expect(handle).to_have_attribute("aria-expanded","false")
-    handle.click(); page.wait_for_timeout(100); handle.click(); page.wait_for_timeout(400)
-    expect(handle).to_have_attribute("aria-expanded","false")
-    handle.click(); page.wait_for_timeout(400)
+    report=page.evaluate("""async()=>{const h=document.querySelector('.gap-handle'),s=document.querySelector('.gap-seam'),frame=()=>new Promise(requestAnimationFrame),height=()=>s.getBoundingClientRect().height;const start=height();h.click();for(let i=0;i<5;i++)await frame();const before=height();h.click();const after=height();for(let i=0;i<5;i++)await frame();const reverse=height();h.click();const again=height();return {start,before,after,reverse,again}}""")
+    assert report['before']>report['start'] and abs(report['before']-report['after'])<2 and abs(report['reverse']-report['again'])<2,report
+    page.wait_for_function("!document.querySelector('#gap-decision').inert")
     expect(handle).to_have_attribute("aria-expanded","true")
-    page.locator(".gap-pane").last.locator(".gap-action").click()
-    expect(page.locator("body")).to_have_attribute("data-route","case-lair")
-    assert page.evaluate("window.originalInstrument===document.querySelector('.evidence-instrument') && window.originalInstrument.contains(document.querySelector('.identity-poster')) && window.originalInstrument.contains(document.querySelector('.gap-spread'))")
-    # Native transition captures the full instrument once. Sample an in-flight group
-    # before asserting cleanup; the evidence snapshots must not crossfade over each other.
-    if page.evaluate("typeof document.startViewTransition === 'function'"):
-        sample=page.evaluate("""async()=>{const end=performance.now()+700;while(performance.now()<end){const g=document.getAnimations().find(a=>a.effect?.pseudoElement==='::view-transition-group(evidence-spread)');if(g&&g.effect.getComputedTiming().progress>0&&g.effect.getComputedTiming().progress<1){return {shared:document.querySelector('[data-route-shared]')?.className,opacity:[getComputedStyle(document.documentElement,'::view-transition-old(evidence-spread)').opacity,getComputedStyle(document.documentElement,'::view-transition-new(evidence-spread)').opacity]}}await new Promise(requestAnimationFrame)}return null}""")
-        assert sample and sample['shared']=='evidence-instrument' and sample['opacity']==['0','1'],sample
+    page.locator('[data-annotation="map"]').click()
+    page.locator('#gap-decision a').click()
+    expect(page.locator('#comparison')).to_have_attribute('data-note','map')
+    route(page,'work')
+    expect(page.locator('.gap-handle')).to_be_hidden()
+    open_case(page,'lair')
     page.wait_for_function("!document.querySelector('[data-route-shared]')")
-    assert page.evaluate("window.originalRail === document.querySelector('.rail')")
-    assert page.evaluate("window.originalSpread === document.querySelector('.gap-spread') && !!window.originalSpread.closest('.case')")
-    expect(page.locator("#case-lair .gap-handle")).to_have_attribute("aria-expanded","true")
+    assert page.evaluate("window.originalRail===document.querySelector('.rail') && window.originalInstrument===document.querySelector('.evidence-instrument') && window.originalSpread===document.querySelector('.gap-spread')")
+    expect(page.locator('#gap-decision')).to_be_visible()
+    expect(page.locator('[data-trace="map"]')).to_have_attribute('aria-pressed','true')
     page.locator("#case-lair .case-toggle").click()
     expect(page.locator("#case-lair .case-toggle")).to_have_attribute("aria-expanded","false")
     route(page,"work")
@@ -374,6 +334,8 @@ with sync_playwright() as p:
     expect(mobile.locator("body")).to_have_attribute("data-route","case-lair")
     mobile.locator('.rail-nav a[href="#work"]').tap()
     expect(mobile.locator("body")).to_have_attribute("data-route","work")
+    mobile.locator('.connection[data-id="lair"]').tap()
+    expect(mobile.locator("body")).to_have_attribute("data-route","case-lair")
     mobile.locator('.gap-pane').first.locator('.evidence-enlarge').tap()
     expect(mobile.locator('.evidence-viewer')).to_be_visible()
     expect(mobile.locator('.viewer-image')).to_have_attribute('src',asset('kiosk-v4b.jpg'))
@@ -429,6 +391,7 @@ with sync_playwright() as p:
     expect(mobile.locator('#gap-decision strong')).to_contain_text('map')
     expect(mobile.locator('.source-mark:visible')).to_have_count(2)
 
+    mobile.locator('.rail-nav a[href="#work"]').tap()
     mobile.locator('.connection[data-id="urmart"]').tap()
     expect(mobile.locator("body")).to_have_attribute("data-route","case-urmart")
     mobile.locator("#case-urmart .metric-button").nth(1).tap()
@@ -442,10 +405,10 @@ with sync_playwright() as p:
     for w,h in [(430,932),(932,430),(844,390)]:
         phone=browser.new_page(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,reduced_motion='reduce')
         load(phone)
+        open_case(phone,"lair")
         expect(phone.locator('.evidence-enlarge').first).to_be_visible()
-        assert phone.locator('.gap-visual').first.bounding_box()['y'] < h
-        if w>760: assert phone.locator('.gap-visual').last.bounding_box()['y'] < h
-        if w<=760: assert phone.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1')
+        phone.locator('.gap-handle').click()
+        assert phone.locator('#gap-decision').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1')
         phone.locator('.evidence-enlarge').first.tap()
         expect(phone.locator('.evidence-viewer')).to_be_visible()
         phone.locator('[data-viewer-close]').tap()
@@ -458,26 +421,22 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     load(page)
+    open_case(page,"lair")
     expect(page.locator(".principle-trace")).to_have_count(1)
     page.evaluate("window.originalPrincipleTrace = document.querySelector('.principle-trace')")
-    # Preview feedback is reversible and independent of the committed decision.
-    expect(page.locator('.seam-feather [data-branch]')).to_have_count(5)
-    before = page.locator('.seam-feather .feather-shaft').get_attribute('d')
+    # The marker has a local preview; the brand is not a required control.
+    expect(page.locator('.seam-feather,.poster-grip')).to_have_count(0)
     page.locator('[data-annotation="guide"]').hover()
-    expect(page.locator('.seam-feather [data-branch="evidence"]')).to_have_attribute('data-preview-branch','true')
-    expect(page.locator('.case-choice:has([data-id="research"])')).to_have_attribute('data-related-preview','true')
+    expect(page.locator('.source-mark:visible')).to_have_count(1)
     expect(page.locator('#gap-decision')).to_be_hidden()
     page.locator('.gap-handle').hover()
-    expect(page.locator('.seam-feather [data-branch="evidence"]')).to_have_attribute('data-preview-branch','false')
+    expect(page.locator('.source-mark:visible')).to_have_count(0)
     page.locator('[data-annotation="guide"]').focus()
-    expect(page.locator('.seam-feather [data-branch="evidence"]')).to_have_attribute('data-preview-branch','true')
+    expect(page.locator('.source-mark:visible')).to_have_count(1)
     page.locator('.gap-handle').focus()
-    expect(page.locator('.seam-feather [data-branch="evidence"]')).to_have_attribute('data-preview-branch','false')
-    page.locator(".gap-handle").click()
-    assert page.locator('.seam-feather .feather-shaft').get_attribute('d') != before
-    expect(page.locator('.seam-feather [data-branch="handoff"]')).to_have_attribute('data-active','true')
-    expect(page.locator('.case-choice:has([data-id="space"])')).to_have_attribute('data-connected','true')
-    assert page.locator('.case-choice:has([data-id="research"]) .tile-title').evaluate('(e)=>getComputedStyle(e).color') == 'rgb(56, 47, 41)'
+    expect(page.locator('.source-mark:visible')).to_have_count(0)
+    page.locator('.gap-handle').click()
+    expect(page.locator('#gap-decision')).to_be_visible()
     page.locator(".decision-principle").click()
     expect(page.locator(".principle-trace")).to_have_js_property("open", True)
     page.locator('[data-principle="constraints"]').click()
@@ -535,75 +494,32 @@ with sync_playwright() as p:
     assert not errors, errors
     page.close()
 
-    # The asymmetric case stage must track the pointer rather than assume a 50/50 split.
-    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
-    errors = []
-    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
-    load(page, "#case-urmart")
-    expect(page.locator("body")).to_have_attribute("data-route","case-urmart")
-    # Offline deep-link navigation uses hashchange and a native route transition.
-    # Measure the intended stable starting geometry, not an old snapshot.
-    page.wait_for_function("routeTransition === null")
-    handle=page.locator(".gap-handle")
-    handle.scroll_into_view_if_needed()
-    box=handle.bounding_box()
-    center=box["x"]+box["width"]/2
-    y=box["y"]+box["height"]/2
-    page.mouse.move(center,y)
-    page.mouse.down()
-    page.mouse.move(center+75,y,steps=8)
-    moved=handle.bounding_box()["x"]+handle.bounding_box()["width"]/2
-    assert abs(moved-center-75)<4,(moved,center)
-    page.mouse.move(center+10,y,steps=4)
-    page.mouse.up()
-    page.wait_for_timeout(500)
-    expect(handle).to_have_attribute("aria-expanded","false")
-    assert not errors,errors
-    page.close()
-    # Shared typographic instrument: the same DOM identity, project-specific words,
-    # source-aligned geometry and responsive focus in both directions.
-    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
-    errors = []
-    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    # A disclosure must not resize its evidence; one actual control survives reflow.
+    page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
     load(page)
-    page.evaluate("window.posterIdentity=document.querySelector('.identity-poster');window.posterButton=document.querySelector('.poster-half.poster-grip')")
-    grip=page.locator('.poster-grip:visible')
-    grip.focus()
-    page.set_viewport_size({"width":390,"height":844})
-    expect(page.locator('.poster-grip:visible')).to_be_focused()
-    expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile(r'^Field'))
-    page.set_viewport_size({"width":1440,"height":900})
-    expect(page.locator('.poster-grip:visible')).to_be_focused()
-    expected={"lair":("Draft","Field"),"urmart":("Read","Shop"),"space":("Plan","Share"),"physical":("Act","See"),"research":("Hear","Learn")}
-    for case,(left_word,right_word) in expected.items():
-        open_case(page,case)
-        assert page.evaluate("window.posterIdentity===document.querySelector('.identity-poster') && window.posterButton===document.querySelector('.poster-half.poster-grip')")
-        expect(page.locator(f'#case-{case} .poster-left')).to_have_text(left_word)
-        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
-        expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile('^'+right_word))
-        for width,height in [(1440,900),(768,1024)]:
-            page.set_viewport_size({"width":width,"height":height})
-            for _ in range(2):
-                assert page.evaluate("""()=>{const a=document.querySelector('.identity-poster .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return a.height>50&&Math.abs(a.bottom-b.top)<2&&Math.abs(a.left-b.left)<2&&Math.abs(a.width-b.width)<2}"""),(case,width)
-                no_overflow(page)
-                page.locator('.poster-grip:visible').click()
-        page.locator('.poster-grip:visible').focus()
-        page.set_viewport_size({"width":390,"height":844})
-        expect(page.locator('.poster-grip:visible')).to_be_focused()
-        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
+    for name in cases:
+        open_case(page,name)
+        expect(page.locator('.gap-handle:visible')).to_have_count(1)
+        expect(page.locator('.gap-label:visible')).to_have_count(2)
+        before=page.locator('.gap-visual').first.bounding_box()['width']
+        page.locator('.gap-handle').click()
+        assert abs(page.locator('.gap-visual').first.bounding_box()['width']-before)<1
+        page.locator('.gap-handle').focus()
+        page.set_viewport_size({'width':390,'height':844})
+        expect(page.locator('.gap-handle')).to_be_focused()
         no_overflow(page)
-        page.set_viewport_size({"width":1440,"height":900})
-        expect(page.locator('.poster-grip:visible')).to_be_focused()
-        if case!='lair':
+        page.set_viewport_size({'width':1440,'height':900})
+        expect(page.locator('.gap-handle')).to_be_focused()
+        if name!='lair':
             page.locator('.gap-pane').first.locator('.gap-action').click()
             expect(page.locator('[data-evidence-node="0"]')).to_have_attribute('aria-pressed','true')
             expect(page.locator('#gap-decision')).to_be_visible()
             page.locator('.gap-pane').last.locator('.gap-action').click()
             expect(page.locator('[data-evidence-node="2"]')).to_have_attribute('aria-pressed','true')
-            expect(page.locator('#gap-decision')).to_be_visible()
-    route(page,"work")
-    assert page.evaluate("window.posterIdentity===document.querySelector('#work .identity-poster')")
-    expect(page.locator('.poster-grip:visible')).to_have_text('Learn')
+    route(page,'work')
+    expect(page.locator('.gap-handle')).to_be_hidden()
     assert not errors,errors
     page.close()
     # The quiet surface exposes direct case navigation. The one evidence thread
@@ -616,14 +532,13 @@ with sync_playwright() as p:
         expect(page.locator(".feather-thread .principle-choices")).to_be_hidden()
         expect(page.locator(".atlas-branches")).to_be_hidden()
         expect(page.locator('.connection[data-id="urmart"]')).to_be_visible()
+        open_case(page,"lair")
         page.locator(".gap-handle").click()
         expect(page.locator(".feather-thread .principle-choices")).to_be_hidden()
         page.locator(".principle-trace summary").click()
         expect(page.locator(".feather-thread .principle-choices")).to_be_visible()
         expect(page.locator(".atlas-branches a")).to_have_count(2)
         expect(page.locator(".atlas-branches svg path")).to_have_count(3)
-        if width==1440:
-            assert page.locator("#work .case-choice").last.bounding_box()["y"]+page.locator("#work .case-choice").last.bounding_box()["height"]<=height
         page.locator('[data-principle="constraints"]').click()
         expect(page.locator('[data-trace="map"]')).to_have_attribute("aria-pressed","true")
         link=page.locator('.feather-thread [data-feather-target="study"]')
@@ -639,11 +554,12 @@ with sync_playwright() as p:
     # Audit actual contrast and context, not only the presence of controls.
     page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
     load(page)
+    open_case(page,"lair")
     page.locator(".principle-trace summary").click()
     page.locator('[data-principle="handoff"]').click()
     expect(page.locator('#gap-decision')).to_be_visible()
     expect(page.locator('.feather-barb[data-branch="handoff"]')).to_have_attribute('data-active','true')
-    page.locator('.connection[data-id="physical"]').click()
+    open_case(page,"physical")
     expect(page.locator('body')).to_have_attribute('data-route','case-physical')
     expect(page.locator('.atlas-branches')).to_be_hidden()
     expect(page.locator('[data-principle="handoff"]')).to_have_attribute('aria-pressed','false')
@@ -667,6 +583,7 @@ with sync_playwright() as p:
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         load(page)
+        open_case(page,"lair")
         summary=page.locator(".principle-trace summary")
         expect(summary).to_have_attribute("aria-expanded","false")
         expect(page.locator(".thread-previous")).to_be_hidden()
@@ -717,7 +634,8 @@ with sync_playwright() as p:
         page.on("pageerror",lambda e:errors.append(str(e)))
         load(page)
         expect(page.locator('.case-preview')).to_have_count(0)
-        expect(page.locator('.evidence-selector select')).to_have_value('lair')
+        expect(page.locator('.evidence-selector')).to_have_count(0)
+        open_case(page,'lair')
         page.locator('.principle-trace summary').click()
         page.locator('[data-principle="constraints"]').click()
         page.locator('[data-feather-target="study"]').click()
@@ -734,44 +652,30 @@ with sync_playwright() as p:
         expect(page.locator('.principle-trace')).to_have_js_property('open',False)
         page.locator('.connection[data-id="urmart"]').click()
         expect(page.locator('.principle-trace')).to_have_js_property('open',False)
-        route(page,'work')
-        page.locator('.evidence-selector select').select_option('lair')
+        open_case(page,'lair')
+        if not page.locator('#gap-decision').is_visible(): page.locator('.gap-handle').click()
         page.locator('[data-trace="field"]').click()
         page.locator('.gap-handle').click()
-        marker=page.locator('[data-annotation="map"]')
-        marker.scroll_into_view_if_needed()
-        page.locator('.gap-handle').scroll_into_view_if_needed()
-        # Actual pointer travel: rejected drag cannot select evidence; accepted drag does.
-        start=marker.bounding_box();handle=page.locator('.gap-handle').bounding_box()
-        x,y=start['x']+start['width']/2,start['y']+start['height']/2
-        u,v=handle['x']+handle['width']/2,handle['y']+handle['height']/2
-        page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+(u-x)*.25,y+(v-y)*.25,steps=4)
-        assert page.locator('.carry-ink').get_attribute('d').startswith('M ')
-        page.mouse.up()
-        expect(page.locator('[data-annotation="map"]')).to_be_visible()
-        expect(page.locator('#gap-decision')).to_be_hidden()
-        page.mouse.move(x,y);page.mouse.down();page.mouse.move(u,v,steps=10)
-        expect(page.locator('.gap-spread')).to_have_attribute('data-carry-ready','true')
-        page.mouse.up()
+        page.locator('[data-annotation="map"]').click()
         expect(page.locator('[data-trace="map"]')).to_have_attribute('aria-pressed','true')
         expect(page.locator('#gap-decision')).to_be_visible()
-        expect(page.locator('.carry-ink')).to_have_attribute('d','')
-        # The same gesture applies to actual workflow evidence, not only the kiosk.
+        expect(page.locator('.gap-spread a:visible[href="#study"]')).to_have_count(1)
         open_case(page,'space')
-        if page.locator('#gap-decision').is_visible(): page.locator('.gap-handle').click()
-        node=page.locator('[data-evidence-node="0"]')
-        node.scroll_into_view_if_needed()
-        page.locator('.gap-handle').scroll_into_view_if_needed()
-        start=node.bounding_box();handle=page.locator('.gap-handle').bounding_box()
-        x,y=start['x']+start['width']/2,start['y']+start['height']/2
-        u,v=handle['x']+handle['width']/2,handle['y']+handle['height']/2
-        page.mouse.move(x,y);page.mouse.down();page.mouse.move(u,v,steps=10)
-        expect(page.locator('.gap-spread')).to_have_attribute('data-carry-ready','true')
-        page.mouse.up()
+        page.locator('[data-evidence-node="0"]').click()
         expect(page.locator('[data-evidence-node="0"]')).to_have_attribute('aria-pressed','true')
         expect(page.locator('#gap-decision')).to_be_visible()
         assert not errors,errors
         page.close()
+    touch_page=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
+    load(touch_page)
+    touch_page.locator('.connection[data-id="lair"]').tap()
+    expect(touch_page.locator('body')).to_have_attribute('data-route','case-lair')
+    touch_page.locator('[data-annotation="map"]').tap()
+    expect(touch_page.locator('#gap-decision strong')).to_contain_text('map')
+    expect(touch_page.locator('[data-trace="map"]')).to_have_attribute('aria-pressed','true')
+    touch_page.locator('#gap-decision a').tap()
+    expect(touch_page.locator('#comparison')).to_have_attribute('data-note','map')
+    touch_page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
