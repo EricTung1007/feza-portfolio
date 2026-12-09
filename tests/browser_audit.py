@@ -601,6 +601,32 @@ with sync_playwright() as p:
     expect(page.locator('.poster-grip:visible')).to_have_text('tween.')
     assert not errors,errors
     page.close()
+    # The shared atlas remains usable before opening a disclosure, and branches
+    # correspond to real evidence, not independent decorative effects.
+    for width,height in [(1440,900),(390,844)]:
+        page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        load(page)
+        expect(page.locator(".feather-thread .principle-choices")).to_be_visible()
+        expect(page.locator(".atlas-branches")).to_be_hidden()
+        page.locator(".gap-handle").click()
+        expect(page.locator(".atlas-branches a")).to_have_count(2)
+        expect(page.locator(".atlas-branches svg path")).to_have_count(3)
+        if width==1440:
+            assert page.locator("#work .case-choice").last.bounding_box()["y"]+page.locator("#work .case-choice").last.bounding_box()["height"]<=height
+        page.locator('[data-principle="constraints"]').click()
+        expect(page.locator('[data-trace="map"]')).to_have_attribute("aria-pressed","true")
+        link=page.locator('.feather-thread [data-feather-target="study"]')
+        link.focus()
+        expect(link).to_have_attribute("data-related-preview","true")
+        expect(page.locator(".atlas-branches path[data-preview=true]")).to_have_count(1)
+        link.click()
+        expect(page.locator("body")).to_have_attribute("data-route","study")
+        expect(page.locator("#comparison")).to_have_attribute("data-note","map")
+        expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
+        assert not errors,errors
+        page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
