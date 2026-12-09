@@ -484,6 +484,10 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     load(page, "#case-urmart")
+    expect(page.locator("body")).to_have_attribute("data-route","case-urmart")
+    # Offline deep-link navigation uses hashchange and a native route transition.
+    # Measure the intended stable starting geometry, not an old snapshot.
+    page.wait_for_function("routeTransition === null")
     handle=page.locator(".gap-handle")
     handle.scroll_into_view_if_needed()
     box=handle.bounding_box()
