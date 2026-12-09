@@ -81,13 +81,21 @@ with sync_playwright() as p:
         expect(page.locator(".gap-tabs button")).to_have_count(5)
         page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
         no_overflow(page)
+        assert page.evaluate("document.querySelector('.principle-trace').getBoundingClientRect().top >= document.querySelector('.gap-spread').getBoundingClientRect().bottom")
+        if width > 760 and height > 500:
+            assert page.evaluate("Math.abs(document.querySelector('.between-word').getBoundingClientRect().bottom-document.querySelector('.gap-spread').getBoundingClientRect().top)<2")
         page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph")).to_have_text("間")
-        if width <= 760:
-            expect(page.locator("#gap-decision")).to_be_hidden()
-            assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
-            page.locator(".gap-handle").click()
+        expect(page.locator("#gap-decision")).to_be_hidden()
+        assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
+        expect(page.locator('.poster-grip:visible')).to_have_count(1)
+        page.locator('.poster-grip:visible').click()
         expect(page.locator("#gap-decision")).to_be_visible()
+        expect(page.locator('.poster-grip:visible')).to_have_attribute('aria-expanded','true')
+        if width>760:
+            expect(page.locator('.poster-decision strong')).to_have_text('Link the guide to the route.')
+        else:
+            assert page.evaluate("document.querySelector('.poster-mobile-half').getBoundingClientRect().bottom <= document.querySelector('.gap-seam').getBoundingClientRect().top")
         if width > 760 and height > 500:
             assert page.evaluate("""() => {const a=document.querySelector('#hero-title .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return Math.abs(a.left-b.left)<2 && Math.abs(a.width-b.width)<2}""")
         if width <= 760:
@@ -152,6 +160,8 @@ with sync_playwright() as p:
         expect(page.locator("#case-space #gap-decision")).to_be_visible()
         expect(page.locator("#case-space #gap-decision p")).to_contain_text("Exhibitor uploads")
         expect(page.locator("#case-space .flow button").nth(2)).to_have_attribute("aria-pressed","true")
+        expect(page.locator("#case-space .workflow-reference")).to_have_js_property("open", False)
+        page.locator("#case-space .workflow-reference summary").click()
         page.locator("#case-space .flow button").nth(1).click()
         expect(page.locator("#case-space [data-evidence-node=\"1\"]")).to_have_attribute("aria-pressed","true")
         page.locator("#case-space .flow button").nth(2).click()
@@ -199,6 +209,8 @@ with sync_playwright() as p:
         expect(page.locator("#case-urmart .metric-info")).to_contain_text("two-percentage-point")
         expect(page.locator("#case-urmart .metric-visual")).to_contain_text("3%")
         open_case(page,"physical")
+        expect(page.locator("#case-physical .workflow-reference")).to_have_js_property("open", False)
+        page.locator("#case-physical .workflow-reference summary").click()
         page.locator("#case-physical .flow button").nth(2).click()
         expect(page.locator("#case-physical .flow-info")).to_contain_text("spectator display")
         route(page,"study")
@@ -280,10 +292,21 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     load(page)
     page.evaluate("window.originalRail = document.querySelector('.rail')")
-    page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
+    page.evaluate("window.originalSpread = document.querySelector('.gap-spread');window.originalInstrument=document.querySelector('.evidence-instrument')")
     handle = page.locator(".gap-handle")
-    handle.click(); page.wait_for_timeout(400)
     expect(handle).to_have_attribute("aria-expanded","false")
+    # Drag the word itself: its visible boundary and the evidence gap must stay aligned.
+    grip=page.locator('.poster-grip:visible')
+    box=grip.bounding_box()
+    x=box['x']+box['width']*.2
+    y=box['y']+box['height']*.5
+    seam_before=handle.bounding_box()['x']
+    page.mouse.move(x,y); page.mouse.down(); page.mouse.move(x+90,y,steps=8)
+    expect(page.locator('.gap-seam')).to_have_attribute('data-dragging','true')
+    assert abs(handle.bounding_box()['x']-seam_before-90)<4
+    page.mouse.move(x+10,y,steps=5); page.mouse.up()
+    page.wait_for_timeout(500)
+    expect(handle).to_have_attribute('aria-expanded','false')
     box = handle.bounding_box()
     center = box["x"] + box["width"]/2
     y = box["y"] + box["height"]/2
@@ -301,6 +324,12 @@ with sync_playwright() as p:
     expect(handle).to_have_attribute("aria-expanded","true")
     page.locator(".gap-pane").last.locator(".gap-action").click()
     expect(page.locator("body")).to_have_attribute("data-route","case-lair")
+    assert page.evaluate("window.originalInstrument===document.querySelector('.evidence-instrument') && window.originalInstrument.contains(document.querySelector('.identity-poster')) && window.originalInstrument.contains(document.querySelector('.gap-spread'))")
+    # Native transition captures the full instrument once. Sample an in-flight group
+    # before asserting cleanup; the evidence snapshots must not crossfade over each other.
+    if page.evaluate("typeof document.startViewTransition === 'function'"):
+        sample=page.evaluate("""async()=>{const end=performance.now()+700;while(performance.now()<end){const g=document.getAnimations().find(a=>a.effect?.pseudoElement==='::view-transition-group(evidence-spread)');if(g&&g.effect.getComputedTiming().progress>0&&g.effect.getComputedTiming().progress<1){return {shared:document.querySelector('[data-route-shared]')?.className,opacity:[getComputedStyle(document.documentElement,'::view-transition-old(evidence-spread)').opacity,getComputedStyle(document.documentElement,'::view-transition-new(evidence-spread)').opacity]}}await new Promise(requestAnimationFrame)}return null}""")
+        assert sample and sample['shared']=='evidence-instrument' and sample['opacity']==['0','1'],sample
     page.wait_for_function("!document.querySelector('[data-route-shared]')")
     assert page.evaluate("window.originalRail === document.querySelector('.rail')")
     assert page.evaluate("window.originalSpread === document.querySelector('.gap-spread') && !!window.originalSpread.closest('.case')")
@@ -419,6 +448,135 @@ with sync_playwright() as p:
         expect(phone.locator('.evidence-viewer')).to_be_hidden()
         no_overflow(phone)
         phone.close()
+
+    # V10 contextual principle hand-off and reversible stamp placement.
+    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    load(page)
+    expect(page.locator(".principle-trace")).to_have_count(1)
+    page.evaluate("window.originalPrincipleTrace = document.querySelector('.principle-trace')")
+    page.locator(".gap-handle").click()
+    page.locator(".decision-principle").click()
+    expect(page.locator(".principle-trace")).to_have_js_property("open", True)
+    page.locator('[data-principle="constraints"]').click()
+    page.locator(".principle-source").click()
+    expect(page.locator('[data-trace="map"]')).to_have_attribute("aria-pressed","true")
+    page.locator(".decision-principle").click()
+    expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
+    page.locator('[data-principle-target="study"]').click()
+    expect(page.locator("body")).to_have_attribute("data-route","study")
+    expect(page.locator("#comparison")).to_have_attribute("data-note","map")
+    expect(page.locator("#study .principle-trace")).to_be_visible()
+    expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
+    page.locator('[data-principle-target="docduck"]').click()
+    expect(page.locator("body")).to_have_attribute("data-route","docduck")
+    assert page.evaluate("window.originalPrincipleTrace === document.querySelector('#docduck .principle-trace')")
+    expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
+    page.locator("#duck-alternate").click()
+    expect(page.locator("#district-status")).to_contain_text("ZHONGSHAN")
+    page.locator("#duck-alternate").click()
+    expect(page.locator("#duck-district")).to_have_text("Zhongshan")
+    page.locator('[data-principle="feedback"]').click()
+    page.locator('[data-principle-target="case-physical"]').click()
+    expect(page.locator("body")).to_have_attribute("data-route","case-physical")
+    expect(page.locator('[data-evidence-node="1"]')).to_have_attribute("aria-pressed","true")
+    expect(page.locator("#case-physical .flow button").nth(1)).to_have_attribute("aria-pressed","true")
+    page.locator('[data-principle-target="quit"]').click()
+    expect(page.locator("body")).to_have_attribute("data-route","quit")
+    sheet=page.locator("#stamps")
+    sheet.scroll_into_view_if_needed()
+    box=sheet.bounding_box()
+    sheet.click(position={"x":box["width"]*.875,"y":box["height"]*.75})
+    expect(sheet.locator('span[data-slot="7"]')).to_have_count(1)
+    sheet.click(position={"x":box["width"]*.875,"y":box["height"]*.75})
+    expect(sheet.locator('span')).to_have_count(1)
+    expect(page.locator("#stamp-status")).to_contain_text("ALREADY MARKED")
+    sheet.focus()
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("Enter")
+    expect(sheet.locator('span[data-slot="6"]')).to_have_count(1)
+    page.locator("#lang").click()
+    expect(sheet.locator('span[data-slot="6"]')).to_have_count(1)
+    page.locator("#stamp-undo").click()
+    expect(sheet.locator('span[data-slot="6"]')).to_have_count(0)
+    expect(sheet.locator('span[data-slot="7"]')).to_have_count(1)
+    page.set_viewport_size({"width":320,"height":700})
+    no_overflow(page)
+    assert not errors, errors
+    page.close()
+
+    # The asymmetric case stage must track the pointer rather than assume a 50/50 split.
+    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    load(page, "#case-urmart")
+    expect(page.locator("body")).to_have_attribute("data-route","case-urmart")
+    # Offline deep-link navigation uses hashchange and a native route transition.
+    # Measure the intended stable starting geometry, not an old snapshot.
+    page.wait_for_function("routeTransition === null")
+    handle=page.locator(".gap-handle")
+    handle.scroll_into_view_if_needed()
+    box=handle.bounding_box()
+    center=box["x"]+box["width"]/2
+    y=box["y"]+box["height"]/2
+    page.mouse.move(center,y)
+    page.mouse.down()
+    page.mouse.move(center+75,y,steps=8)
+    moved=handle.bounding_box()["x"]+handle.bounding_box()["width"]/2
+    assert abs(moved-center-75)<4,(moved,center)
+    page.mouse.move(center+10,y,steps=4)
+    page.mouse.up()
+    page.wait_for_timeout(500)
+    expect(handle).to_have_attribute("aria-expanded","false")
+    assert not errors,errors
+    page.close()
+    # Shared typographic instrument: the same DOM identity, project-specific words,
+    # source-aligned geometry and responsive focus in both directions.
+    page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
+    load(page)
+    page.evaluate("window.posterIdentity=document.querySelector('.identity-poster');window.posterButton=document.querySelector('.poster-half.poster-grip')")
+    grip=page.locator('.poster-grip:visible')
+    grip.focus()
+    page.set_viewport_size({"width":390,"height":844})
+    expect(page.locator('.poster-grip:visible')).to_be_focused()
+    expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile(r'^tween\.'))
+    page.set_viewport_size({"width":1440,"height":900})
+    expect(page.locator('.poster-grip:visible')).to_be_focused()
+    expected={"lair":("Draft","Field"),"urmart":("Read","Shop"),"space":("Plan","Share"),"physical":("Act","See"),"research":("Hear","Learn")}
+    for case,(left_word,right_word) in expected.items():
+        open_case(page,case)
+        assert page.evaluate("window.posterIdentity===document.querySelector('.identity-poster') && window.posterButton===document.querySelector('.poster-half.poster-grip')")
+        expect(page.locator(f'#case-{case} .poster-left')).to_have_text(left_word)
+        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
+        expect(page.locator('.poster-grip:visible')).to_have_accessible_name(re.compile('^'+right_word))
+        for width,height in [(1440,900),(768,1024)]:
+            page.set_viewport_size({"width":width,"height":height})
+            for _ in range(2):
+                assert page.evaluate("""()=>{const a=document.querySelector('.identity-poster .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return a.height>50&&Math.abs(a.bottom-b.top)<2&&Math.abs(a.left-b.left)<2&&Math.abs(a.width-b.width)<2}"""),(case,width)
+                no_overflow(page)
+                page.locator('.poster-grip:visible').click()
+        page.locator('.poster-grip:visible').focus()
+        page.set_viewport_size({"width":390,"height":844})
+        expect(page.locator('.poster-grip:visible')).to_be_focused()
+        expect(page.locator('.poster-grip:visible')).to_have_text(right_word)
+        no_overflow(page)
+        page.set_viewport_size({"width":1440,"height":900})
+        expect(page.locator('.poster-grip:visible')).to_be_focused()
+        if case!='lair':
+            page.locator('.gap-pane').first.locator('.gap-action').click()
+            expect(page.locator('[data-evidence-node="0"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#gap-decision')).to_be_visible()
+            page.locator('.gap-pane').last.locator('.gap-action').click()
+            expect(page.locator('[data-evidence-node="2"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#gap-decision')).to_be_visible()
+    route(page,"work")
+    assert page.evaluate("window.posterIdentity===document.querySelector('#work .identity-poster')")
+    expect(page.locator('.poster-grip:visible')).to_have_text('tween.')
+    assert not errors,errors
+    page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
