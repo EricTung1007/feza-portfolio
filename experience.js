@@ -610,10 +610,16 @@ body .rail .brand-glyph{background:#c8ad92!important;color:#fffdf9!important;bor
  #work .feather-thread{grid-column:2;grid-row:1;margin-top:0;padding-top:12px}
  #work .constellation.gap-tabs{grid-column:2;grid-row:2;display:flex;flex-direction:column}
  #work .principle-trace{grid-column:1/-1;grid-row:3}
- #work .case-choice{grid-template-rows:auto auto}
- #work .case-choice .connection[data-id]{min-height:37px;padding:7px 10px}
- #work .case-choice .tile-title{font-size:19px}
- #work .case-choice .case-preview{min-height:44px;padding:2px 10px}
+ #work .case-choice{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}
+ #work .case-choice .connection[data-id]{min-height:58px;padding:7px 8px;grid-column:1;grid-row:1}
+ #work .case-choice .tile-title{font-size:17px;line-height:1.15}
+ #work .case-choice .case-preview{min-height:44px;padding:2px 7px;grid-column:2;grid-row:1;align-self:stretch;min-width:56px;max-width:82px}
+ #work .feather-thread .principle-choices{display:grid;grid-template-columns:1fr;gap:3px}
+ #work .feather-thread .principle-choices button{min-height:44px;padding:6px 10px}
+ #work .feather-thread .atlas-preview{min-height:0}
+ #work .atlas-branches a{padding:5px 6px}
+ #work .case-choice .tile-top{font-size:9px}
+ #work .case-choice .tile-top .tile-arrow{font-size:12px}
  #work .index-header{height:clamp(210px,27vh,250px)}
  #work .index-header .poster-half{font-size:clamp(39px,calc((100vw - var(--composition-gap,76px) - 440px)*.104),112px)}
  #work #hero-title>span:not(.between-word){font-size:clamp(18px,2vw,29px)}
@@ -799,7 +805,7 @@ function syncFeatherThread(){
  for(const cell of directory.querySelectorAll('.case-choice')){const link=cell.querySelector('.connection');cell.dataset.connected=String(!!p&&p.entries.some(e=>e[0]===link.hash.slice(1)&&e[0]!==context))}
  const host=activeRoute==='work'?directory:activeRoute.startsWith('case-')?instrument:$(activeRoute);
  if(host){if(activeRoute==='work'){if(featherThread.parentElement!==host.parentElement)host.before(featherThread)}else if(activeRoute.startsWith('case-')){if(featherThread.parentElement!==host.parentElement)host.after(featherThread)}else if(featherThread.parentElement!==host)host.prepend(featherThread)}
- featherThread.hidden=!principles.some(item=>item.entries.some(e=>e[0]===context));featherThread.setAttribute('aria-label',tr('Related design evidence','相關設計證據'));atlasLabel.textContent=tr('FEATHER / DESIGN PRINCIPLES','羽脈 / 設計原則');atlasCurrent.textContent=p?pair(p.title):tr('Follow a connection','沿著設計關係探索');
+ featherThread.hidden=!principles.some(item=>item.entries.some(e=>e[0]===context));featherThread.setAttribute('aria-label',tr('Related design evidence','相關設計證據'));atlasLabel.textContent=tr('FEATHER / DESIGN PRINCIPLES','羽脈 / 設計原則');atlasCurrent.textContent=tr('Follow a connection','沿著設計關係探索');
  const key=[p?.key||'',context,lang].join('|');if(key===featherKey){refreshFeatherPreview();return}featherKey=key;atlasBranches.replaceChildren(atlasSvg);atlasBranches.hidden=!p;if(!p){refreshFeatherPreview();return}
  for(const entry of p.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.featherTarget=entry[0];const name=document.createElement('span'),detail=document.createElement('small');name.textContent=pair(entry[2])+' ↗';detail.textContent=pair(entry[3]);a.append(name,detail);a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;preparePrinciple(entry)});atlasBranches.append(a)}
  refreshFeatherPreview();
@@ -818,7 +824,7 @@ function refreshFeatherPreview(){const context=principleContext();if(previewCont
  for(const barb of [...glyph.querySelectorAll('[data-branch]'),...blade.querySelectorAll('[data-branch]')])barb.dataset.previewBranch=String(!!p&&barb.dataset.branch===p.key);
  for(const cell of directory.querySelectorAll('.case-choice'))cell.dataset.relatedPreview=String(isRelated(cell.querySelector('.connection').hash.slice(1)));
  for(const link of document.querySelectorAll('[data-feather-target],[data-principle-target]'))link.dataset.relatedPreview=String(isRelated(link.hash.slice(1)));
- const previewText=p?(destination?pair(p.entries.find(e=>e[0]===destination)?.[3]||p.title):pair(p.title)+' / '+p.entries.filter(e=>e[0]!==context).map(e=>pair(e[2])).join(' · ')):tr('Choose a principle or inspect a marked decision to connect evidence.','選擇設計原則或檢視標記，連接相關證據。');if(atlasPreview.textContent!==previewText)atlasPreview.textContent=previewText;queueAtlas();
+ const committed=principles.find(x=>x.key===activePrinciple&&x.entries.some(e=>e[0]===context));const previewText=p?(destination?pair(p.entries.find(e=>e[0]===destination)?.[3]||p.title):pair(p.title)+' / '+p.entries.filter(e=>e[0]!==context).map(e=>pair(e[2])).join(' · ')):committed?pair(committed.entries.find(e=>e[0]===context)[3]):tr('Choose a principle or inspect a marked decision to connect evidence.','選擇設計原則或檢視標記，連接相關證據。');if(atlasPreview.textContent!==previewText)atlasPreview.textContent=previewText;queueAtlas();
 }
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const control=previewControl(e.target);if(control&&control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!previewPointer||previewPointer.contains(e.relatedTarget))return;previewPointer=null;refreshFeatherPreview()});
