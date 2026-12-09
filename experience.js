@@ -563,6 +563,11 @@ body .rail .brand-glyph{background:#c8ad92!important;color:#fffdf9!important;bor
 #work .case-choice[data-connected=true] .connection:after{display:block;content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#80634e}
 .feather-thread{border-left:2px solid #b99b7e;padding-inline:10px}
 #work .feather-thread{order:3}
+/* Preview is a reversible relation, distinct from the committed selection. */
+.brand-glyph .feather-barb[data-preview-branch=true],.seam-feather [data-preview-branch=true]{opacity:1;stroke-dasharray:2 1;stroke-width:2.2}
+#work .case-choice[data-related-preview=true] .connection{outline:1px dashed #80634e;outline-offset:-3px;background:#eee5db!important;color:#382f29!important}
+#work .case-choice[data-related-preview=true] .connection :is(.tile-title,.tile-top,.tile-arrow){color:#382f29!important}
+.feather-thread [data-related-preview=true],.principle-destinations [data-related-preview=true]{background:#eee5db!important;color:#654b39!important;text-decoration:underline;text-decoration-style:dashed}
 @media(max-width:760px){.gap-handle .seam-feather{width:34px;height:34px;transform:rotate(70deg)} }
 @media(prefers-reduced-motion:reduce){.brand-glyph .feather-barb{transition:none}}
 `;document.head.append(style);
@@ -706,6 +711,7 @@ function renderPrinciples(){syncFeatherThread();const context=principleContext()
  for(const p of available){const b=document.createElement('button');b.type='button';b.dataset.principle=p.key;b.setAttribute('aria-pressed',String(p.key===selected.key));b.textContent=pair(p.title);b.addEventListener('click',()=>{activePrinciple=p.key;const entry=p.entries.find(e=>e[0]===context);if(entry&&entry[1]!==null){if(context==='study')preparePrinciple(entry);else if(context.startsWith('case-')&&selectedTrace()!==entry[1])selectTrace(entry[1])}renderPrinciples();principleChoices.querySelector('[data-principle="'+p.key+'"]').focus({preventScroll:true})});principleChoices.append(b)}
  ribbon.querySelector('.principle-origin').textContent=pair(source[3]);principleSource.hidden=source[1]===null;principleSource.textContent=tr('INSPECT THIS DECISION ↑','檢視此設計決策 ↑');principleSource.onclick=()=>{if(context==='study'){preparePrinciple(source);$('comparison').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});document.querySelector('button[data-note="'+source[1]+'"]').focus({preventScroll:true})}else{selectTrace(source[1]);stage.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});handle.focus({preventScroll:true})}};ribbon.querySelector('.principle-caveat').textContent=tr('Editorial connection between separate works. Follow the documented evidence, not a claim of causality.','不同作品之間的編輯性關聯。追蹤已記錄的證據，不代表作品之間存在因果關係。');
  principleLinks.replaceChildren();for(const entry of selected.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.principleTarget=entry[0];const title=document.createElement('strong'),small=document.createElement('small');title.textContent=pair(entry[2])+' ↗';small.textContent=pair(entry[3]);a.append(title,small);a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;activePrinciple=selected.key;preparePrinciple(entry)});principleLinks.append(a)}
+ refreshFeatherPreview();
 }
 ribbon.addEventListener('toggle',()=>{if(ribbon.open)syncFeatherThread()});
 // The stamp sheet is an illustrative, reversible placement surface. Slots preserve
@@ -737,10 +743,30 @@ function syncFeatherThread(){
  const host=activeRoute==='work'?directory:activeRoute.startsWith('case-')?instrument:$(activeRoute);
  if(host){if(activeRoute==='work'||activeRoute.startsWith('case-')){if(featherThread.parentElement!==host.parentElement)host.after(featherThread)}else if(featherThread.parentElement!==host)host.prepend(featherThread)}
  featherThread.hidden=!p;featherThread.setAttribute('aria-label',tr('Related design evidence','相關設計證據'));
- const key=[p?.key||'',context,lang].join('|');if(key===featherKey)return;featherKey=key;featherThread.replaceChildren();if(!p)return;
+ const key=[p?.key||'',context,lang].join('|');if(key===featherKey){refreshFeatherPreview();return}featherKey=key;featherThread.replaceChildren();if(!p){refreshFeatherPreview();return}
  const title=document.createElement('strong');title.textContent=pair(p.title);featherThread.append(title);
  for(const entry of p.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.featherTarget=entry[0];a.textContent=pair(entry[2])+' ↗';a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;preparePrinciple(entry)});featherThread.append(a)}
+ refreshFeatherPreview();
 }
+// Hover and keyboard focus reveal the same relationship without committing a decision.
+let previewPointer=null,previewFocus=null,previewContext='';
+const previewSelector='[data-annotation],[data-trace],[data-evidence-node],button[data-note],button[data-principle],[data-feather-target],[data-principle-target]';
+function previewControl(node){const control=node?.closest?.(previewSelector);return control?.isConnected&&control.getClientRects().length&&!control.closest('[hidden]')?control:null}
+function refreshFeatherPreview(){const context=principleContext();if(previewContext!==context){previewContext=context;previewPointer=previewFocus=null}
+ const control=previewControl(previewPointer)||previewControl(previewFocus),d=control?.dataset||{};let p=null,destination=d.featherTarget||d.principleTarget||'';
+ if(destination)p=principles.find(x=>x.key===activePrinciple&&x.entries.some(e=>e[0]===destination));
+ else if(d.principle)p=principles.find(x=>x.key===d.principle);
+ else if(context==='study'&&d.note)p=principleFor('study',d.note);
+ else if(context.startsWith('case-')){const raw=d.annotation??d.trace??d.evidenceNode;const trace=raw===undefined?undefined:context==='case-lair'?raw:Number(raw);if(trace!==undefined)p=principleFor(context,trace)}
+ const isRelated=route=>!!p&&route!==context&&(destination?destination===route:p.entries.some(e=>e[0]===route));
+ for(const barb of [...glyph.querySelectorAll('[data-branch]'),...blade.querySelectorAll('[data-branch]')])barb.dataset.previewBranch=String(!!p&&barb.dataset.branch===p.key);
+ for(const cell of directory.querySelectorAll('.case-choice'))cell.dataset.relatedPreview=String(isRelated(cell.querySelector('.connection').hash.slice(1)));
+ for(const link of document.querySelectorAll('[data-feather-target],[data-principle-target]'))link.dataset.relatedPreview=String(isRelated(link.hash.slice(1)));
+}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const control=previewControl(e.target);if(control&&control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!previewPointer||previewPointer.contains(e.relatedTarget))return;previewPointer=null;refreshFeatherPreview()});
+document.addEventListener('focusin',e=>{previewFocus=previewControl(e.target);refreshFeatherPreview()});
+document.addEventListener('focusout',e=>{if(previewFocus&&!previewFocus.contains(e.relatedTarget)){previewFocus=null;refreshFeatherPreview()}});
 // Explicit user actions in independent workspaces feed the same navigation state.
 // Do not change another product's data, fabricate a stamp, or count a preview as reading.
 document.addEventListener('click',e=>{
