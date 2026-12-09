@@ -15,6 +15,9 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    outputs:
+      script_sha256: ${{ steps.package.outputs.script_sha256 }}
+      page_sha256: ${{ steps.package.outputs.page_sha256 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,7 +31,16 @@ jobs:
         with:
           name: browser-audit
           path: artifacts
-      - run: mkdir -p site && cp index.html experience.js kiosk-v1.jpg kiosk-v4a.jpg kiosk-v4b.jpg airport.webp docduck-brand.jpg urmart.jpeg exhibition.jpeg quit.jpeg site/ && touch site/.nojekyll
+      - name: Package versioned site
+        id: package
+        run: |
+          mkdir -p site
+          cp index.html experience.js kiosk-v1.jpg kiosk-v4a.jpg kiosk-v4b.jpg airport.webp docduck-brand.jpg urmart.jpeg exhibition.jpeg quit.jpeg site/
+          touch site/.nojekyll
+          sed -i "s|src=\"experience.js\"|src=\"experience.js?v=${GITHUB_SHA}\"|" site/index.html
+          grep -Fq "experience.js?v=${GITHUB_SHA}" site/index.html
+          echo "script_sha256=$(sha256sum site/experience.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "page_sha256=$(sha256sum site/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
@@ -56,6 +68,20 @@ jobs:
       - name: Verify the published page
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          SCRIPT_SHA256: ${{ needs.audit.outputs.script_sha256 }}
+          PAGE_SHA256: ${{ needs.audit.outputs.page_sha256 }}
         run: |
-          curl --fail --silent --show-error --location --retry 8 --retry-delay 5 --retry-all-errors "$PAGE_URL" -o /tmp/published.html
-          grep -F 'Feza Cheng / The Space Between' /tmp/published.html
+          base="${PAGE_URL%/}/"
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "${base}?v=${GITHUB_SHA}" -o /tmp/published.html &&
+               curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "${base}experience.js?v=${GITHUB_SHA}" -o /tmp/published.js &&
+               grep -Fq "experience.js?v=${GITHUB_SHA}" /tmp/published.html &&
+               printf '%s  %s\n' "$PAGE_SHA256" /tmp/published.html | sha256sum -c - &&
+               printf '%s  %s\n' "$SCRIPT_SHA256" /tmp/published.js | sha256sum -c -; then
+              echo "Verified deployed HTML and JavaScript bytes for ${GITHUB_SHA} at ${base}"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Published assets do not match the tested release ${GITHUB_SHA}"
+          exit 1
