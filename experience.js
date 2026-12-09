@@ -570,6 +570,58 @@ body .rail .brand-glyph{background:#c8ad92!important;color:#fffdf9!important;bor
 .feather-thread [data-related-preview=true],.principle-destinations [data-related-preview=true]{background:#eee5db!important;color:#654b39!important;text-decoration:underline;text-decoration-style:dashed}
 @media(max-width:760px){.gap-handle .seam-feather{width:34px;height:34px;transform:rotate(70deg)} }
 @media(prefers-reduced-motion:reduce){.brand-glyph .feather-barb{transition:none}}
+
+/* The feather atlas puts the relationship alongside the actual evidence. */
+#work .atelier{display:flex;flex-direction:column;gap:0}
+#work .evidence-instrument{order:0;min-width:0}
+#work .feather-thread{order:1}
+#work .constellation.gap-tabs{order:2}
+#work .principle-trace{order:3}
+.feather-thread{display:grid;gap:9px;align-content:start;min-width:0;border:0;border-block:1px solid var(--rule);padding:14px 0;margin:12px 0;color:var(--ink)}
+.feather-thread .atlas-label{font:600 10px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.feather-thread .atlas-current{font:400 24px/1.1 var(--serif);color:var(--ink);letter-spacing:-.025em}
+.feather-thread .principle-choices{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.feather-thread .principle-choices button{font:600 11px/1.25 var(--sans);text-align:left;border-color:var(--rule);padding:7px 10px;background:transparent;min-height:44px;border-radius:0;color:var(--ink)}
+.feather-thread .principle-choices button[aria-pressed=true]{background:#e8ded2!important;color:#382f29!important;border-color:#80634e}
+.feather-thread .principle-choices button:is(:hover,:focus-visible){outline-color:#80634e;background:#f1e9df;color:#382f29}
+.atlas-branches{position:relative;display:grid;gap:2px;padding-left:28px;min-width:0}
+.atlas-branches[hidden]{display:none!important}
+.atlas-branches a{position:relative;display:grid;gap:3px;align-items:start;justify-content:start;border:0;border-bottom:1px solid var(--rule);padding:8px 6px;min-height:44px;z-index:1;white-space:normal;line-height:1.3;font-family:var(--sans)}
+.atlas-branches a span{font:600 13px/1.2 var(--sans)}
+.atlas-branches a small{font:11px/1.35 var(--sans);color:var(--muted)}
+.atlas-branches a:is(:hover,:focus-visible){background:#eee5db;color:#382f29}
+.atlas-branches svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.atlas-branches path{fill:none;stroke:#b99b7e;stroke-width:1.4;stroke-linecap:round;transition:stroke .15s,stroke-width .15s}
+.atlas-branches path[data-preview=true]{stroke:#654b39;stroke-width:2.5;stroke-dasharray:3 2}
+.atlas-preview{min-height:2.8em;font:12px/1.4 var(--sans);color:var(--muted);margin:0}
+#work .constellation.gap-tabs{border:0;background:transparent}
+#work .case-choice{border:0!important;border-top:1px solid var(--rule)!important}
+#work .case-choice .connection[data-id]{border:0!important}
+#work .case-choice .connection[data-displayed=true],#work .case-choice:has(.case-preview[aria-pressed=true]),#work .case-choice .case-preview[aria-pressed=true]{background:#e8ded2!important;color:var(--ink)!important}
+#work .case-choice .connection[data-displayed=true] :is(.tile-title,.tile-top,.tile-arrow){color:var(--ink)!important}
+#work .case-choice .case-preview:focus-visible{outline:2px solid #80634e;outline-offset:-2px}
+.gap-spread .gap-label{font-family:var(--sans);letter-spacing:.04em}
+.stage .gap-spread{box-shadow:none}.gap-pane:first-child,.gap-pane:last-of-type{border-width:1px}.stage{border:0}
+.case .identity-poster .poster-half{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em}
+@media(min-width:761px) and (min-height:501px){#work .index-header{height:clamp(190px,26vh,240px);grid-template-rows:45px minmax(64px,1fr) auto}#work .index-header .poster-half{font:400 clamp(48px,calc((100vw - var(--composition-gap,76px) - 90px)*.098),135px)/.93 Georgia,serif;letter-spacing:-.065em;padding-bottom:12px}#work #hero-title>span:not(.between-word){font-size:clamp(18px,2.2vw,32px)}#work .gap-spread{height:clamp(300px,43svh,500px)}}
+@media(min-width:1180px) and (min-height:600px){
+ #work .atelier{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,20vw,320px);grid-template-rows:auto 1fr auto;gap:0 24px;align-items:start}
+ #work .evidence-instrument{grid-column:1;grid-row:1/3}
+ #work .feather-thread{grid-column:2;grid-row:1;margin-top:0;padding-top:12px}
+ #work .constellation.gap-tabs{grid-column:2;grid-row:2;display:flex;flex-direction:column}
+ #work .principle-trace{grid-column:1/-1;grid-row:3}
+ #work .case-choice{grid-template-rows:auto auto}
+ #work .case-choice .connection[data-id]{min-height:37px;padding:7px 10px}
+ #work .case-choice .tile-title{font-size:19px}
+ #work .case-choice .case-preview{min-height:44px;padding:2px 10px}
+ #work .index-header{height:clamp(210px,27vh,250px)}
+ #work .index-header .poster-half{font-size:clamp(39px,calc((100vw - var(--composition-gap,76px) - 440px)*.104),112px)}
+ #work #hero-title>span:not(.between-word){font-size:clamp(18px,2vw,29px)}
+ #work .poster-decision strong{font-size:clamp(24px,2.7vw,39px)}
+ #work .stage-title{font-size:clamp(27px,3vw,42px)}
+}
+@media(max-width:760px){.feather-thread{margin:10px 0;padding:10px 0}.feather-thread .atlas-current{font-size:22px}.atlas-preview{min-height:0}.feather-thread .principle-choices button{font-size:12px}.atlas-branches a{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.atlas-branches path{transition:none}}
 `;document.head.append(style);
 const posterHeader=document.querySelector('#work .index-header');posterHeader.classList.add('identity-poster');const posterLabels=[0,1].map(()=>{const e=document.createElement('small');e.className='poster-evidence-label';e.setAttribute('aria-hidden','true');posterHeader.append(e);return e});const caseWords={lair:[['Draft','設計稿'],['Field','場域']],urmart:[['Read','閱讀'],['Shop','商城']],space:[['Plan','規劃'],['Share','共享']],physical:[['Act','操作'],['See','觀察']],research:[['Hear','訪談'],['Learn','洞察']]};const posterParts=[];function makePosterHalf(cls,en,zh,parent){const interactive=cls.includes('poster-grip');const part=document.createElement(interactive?'button':'span');part.className=cls;if(interactive){part.type='button';part.setAttribute('aria-controls','gap-decision');part.setAttribute('aria-expanded','false')}else part.setAttribute('aria-hidden','true');part.dataset.en=en;part.dataset.zh=zh;part.textContent=en;parent.append(part);posterParts.push(part)}makePosterHalf('poster-half poster-left','be','之',posterHeader);makePosterHalf('poster-half poster-right poster-grip','tween.','間。',posterHeader);const posterDecision=document.createElement('div');posterDecision.className='poster-decision';posterDecision.setAttribute('aria-hidden','true');posterDecision.innerHTML='<small></small><strong></strong>';posterHeader.querySelector('.between-word').append(posterDecision);
 const glyph=document.querySelector('.brand-glyph');const featherMarkup='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="feather-shaft" d="M6 29 Q18 18 25 3"/><g><path class="feather-barb" data-branch="handoff" d="M11 24 Q5 17 9 13 M11 24 Q23 24 27 17"/><path class="feather-barb" data-branch="constraints" d="M15 20 Q9 13 13 8 M15 20 Q25 20 29 12"/><path class="feather-barb" data-branch="evidence" d="M18 15 Q13 8 19 4 M18 15 Q27 15 29 7"/><path class="feather-barb" data-branch="outcomes" d="M21 10 Q18 5 24 2 M21 10 Q27 10 28 4"/><path class="feather-barb" data-branch="feedback" d="M8 27 Q4 24 5 20 M8 27 Q17 28 21 24"/></g></svg>';glyph.innerHTML=featherMarkup;const icon=document.querySelector('link[rel=icon]');icon.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#c8ad92"/><path d="M7 29 Q22 14 26 3 Q8 3 7 23 Q18 30 27 9 Q21 19 13 22" fill="white"/></svg>');
@@ -704,11 +756,11 @@ function syncDecisionPrinciple(){const p=principleFor('case-'+id,selectedTrace()
 function principleContext(){return activeRoute==='work'?'case-'+id:activeRoute}
 function preparePrinciple(entry){const [route,trace]=entry;if(route==='study'){cancelReset();noteSelection(trace);return}if(!route.startsWith('case-'))return;const key=route.slice(5);if(trace===null)return;traceSelection.set(key,trace);openByCase.set(key,1);if(key in flowState){flowState[key]=trace;renderFlow($('case-'+key),key)}else if(key==='urmart'){if(trace===3)metricChoice=1;else{metricChoice=0;commerceStep=trace}renderMetrics(commerce);renderCommercePath()}window.refreshEvidence()}
 function renderPrinciples(){syncFeatherThread();const context=principleContext(),available=principles.filter(p=>p.entries.some(e=>e[0]===context));if(!available.length){ribbon.hidden=true;return}ribbon.hidden=false;const destination=activeRoute==='work'?directory.parentElement:activeRoute.startsWith('case-')?$(activeRoute):$(activeRoute);if(ribbon.parentElement!==destination){if(activeRoute==='work')directory.after(ribbon);else if(activeRoute.startsWith('case-'))instrument.after(ribbon);else destination.append(ribbon)}
- const selected=available.find(p=>p.key===activePrinciple)||available[0];const source=selected.entries.find(e=>e[0]===context),key=context+'|'+lang+'|'+selected.key;
+ const selected=available.find(p=>p.key===activePrinciple)||available[0];const source=selected.entries.find(e=>e[0]===context),key=context+'|'+lang+'|'+selected.key+'|'+activePrinciple;
  ribbon.querySelector('summary').textContent=tr('FOLLOW A DESIGN PRINCIPLE','沿著設計原則探索')+' / '+pair(selected.title);
  if(principleRenderKey===key)return;principleRenderKey=key;
  principleChoices.setAttribute('aria-label',tr('Choose a design principle','選擇設計原則'));principleChoices.replaceChildren();
- for(const p of available){const b=document.createElement('button');b.type='button';b.dataset.principle=p.key;b.setAttribute('aria-pressed',String(p.key===selected.key));b.textContent=pair(p.title);b.addEventListener('click',()=>{activePrinciple=p.key;const entry=p.entries.find(e=>e[0]===context);if(entry&&entry[1]!==null){if(context==='study')preparePrinciple(entry);else if(context.startsWith('case-')&&selectedTrace()!==entry[1])selectTrace(entry[1])}renderPrinciples();principleChoices.querySelector('[data-principle="'+p.key+'"]').focus({preventScroll:true})});principleChoices.append(b)}
+ for(const p of available){const b=document.createElement('button');b.type='button';b.dataset.principle=p.key;b.setAttribute('aria-pressed',String(p.key===activePrinciple));b.textContent=pair(p.title);b.addEventListener('click',()=>{activePrinciple=p.key;const entry=p.entries.find(e=>e[0]===context);if(entry&&entry[1]!==null){if(context==='study')preparePrinciple(entry);else if(context.startsWith('case-')&&selectedTrace()!==entry[1])selectTrace(entry[1])}renderPrinciples();principleChoices.querySelector('[data-principle="'+p.key+'"]').focus({preventScroll:true})});principleChoices.append(b)}
  ribbon.querySelector('.principle-origin').textContent=pair(source[3]);principleSource.hidden=source[1]===null;principleSource.textContent=tr('INSPECT THIS DECISION ↑','檢視此設計決策 ↑');principleSource.onclick=()=>{if(context==='study'){preparePrinciple(source);$('comparison').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});document.querySelector('button[data-note="'+source[1]+'"]').focus({preventScroll:true})}else{selectTrace(source[1]);stage.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});handle.focus({preventScroll:true})}};ribbon.querySelector('.principle-caveat').textContent=tr('Editorial connection between separate works. Follow the documented evidence, not a claim of causality.','不同作品之間的編輯性關聯。追蹤已記錄的證據，不代表作品之間存在因果關係。');
  principleLinks.replaceChildren();for(const entry of selected.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.principleTarget=entry[0];const title=document.createElement('strong'),small=document.createElement('small');title.textContent=pair(entry[2])+' ↗';small.textContent=pair(entry[3]);a.append(title,small);a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;activePrinciple=selected.key;preparePrinciple(entry)});principleLinks.append(a)}
  refreshFeatherPreview();
@@ -736,16 +788,20 @@ renderStamps();renderSearch();
 
 // The feather is the shared principle state, not an animated decoration.
 const featherThread=document.createElement('nav');featherThread.className='feather-thread';featherThread.hidden=true;featherThread.setAttribute('aria-label','Related design evidence');let featherKey='';
+const atlasLabel=document.createElement('span'),atlasCurrent=document.createElement('strong'),atlasPreview=document.createElement('p'),atlasBranches=document.createElement('div');atlasLabel.className='atlas-label';atlasCurrent.className='atlas-current';atlasPreview.className='atlas-preview';atlasPreview.setAttribute('aria-live','polite');atlasBranches.className='atlas-branches';atlasBranches.hidden=true;featherThread.append(atlasLabel,atlasCurrent,principleChoices,atlasBranches,atlasPreview);
+const atlasSvg=svgNode('svg',{'aria-hidden':'true',focusable:'false'});atlasBranches.append(atlasSvg);let atlasFrame=0;
+function drawAtlas(){atlasFrame=0;if(atlasBranches.hidden||!atlasBranches.getClientRects().length)return;const box=atlasBranches.getBoundingClientRect();if(!box.width||!box.height)return;atlasSvg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);const links=[...atlasBranches.querySelectorAll('a')];const ends=links.map(a=>{const r=a.getBoundingClientRect();return [r.left-box.left,r.top-box.top+r.height/2]});const shaft=svgNode('path',{d:'M 7 0 Q 3 '+box.height*.45+' 12 '+Math.max(0,(ends.at(-1)?.[1]||0))});atlasSvg.replaceChildren(shaft);for(let i=0;i<ends.length;i++){const [x,y]=ends[i],start=Math.max(0,y-18);const path=svgNode('path',{d:'M 8 '+start+' Q 11 '+y+' '+(x-2)+' '+y,'data-preview':links[i].dataset.relatedPreview==='true'?'true':'false'});atlasSvg.append(path)}}
+function queueAtlas(){if(!atlasFrame)atlasFrame=requestAnimationFrame(drawAtlas)}
+new ResizeObserver(queueAtlas).observe(atlasBranches);
 function syncFeatherThread(){
  const context=principleContext(),p=principles.find(x=>x.key===activePrinciple&&x.entries.some(e=>e[0]===context));
  for(const barb of [...glyph.querySelectorAll('[data-branch]'),...blade.querySelectorAll('[data-branch]')])barb.dataset.active=String(!!p&&barb.dataset.branch===p.key);
  for(const cell of directory.querySelectorAll('.case-choice')){const link=cell.querySelector('.connection');cell.dataset.connected=String(!!p&&p.entries.some(e=>e[0]===link.hash.slice(1)&&e[0]!==context))}
  const host=activeRoute==='work'?directory:activeRoute.startsWith('case-')?instrument:$(activeRoute);
- if(host){if(activeRoute==='work'||activeRoute.startsWith('case-')){if(featherThread.parentElement!==host.parentElement)host.after(featherThread)}else if(featherThread.parentElement!==host)host.prepend(featherThread)}
- featherThread.hidden=!p;featherThread.setAttribute('aria-label',tr('Related design evidence','相關設計證據'));
- const key=[p?.key||'',context,lang].join('|');if(key===featherKey){refreshFeatherPreview();return}featherKey=key;featherThread.replaceChildren();if(!p){refreshFeatherPreview();return}
- const title=document.createElement('strong');title.textContent=pair(p.title);featherThread.append(title);
- for(const entry of p.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.featherTarget=entry[0];a.textContent=pair(entry[2])+' ↗';a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;preparePrinciple(entry)});featherThread.append(a)}
+ if(host){if(activeRoute==='work'){if(featherThread.parentElement!==host.parentElement)host.before(featherThread)}else if(activeRoute.startsWith('case-')){if(featherThread.parentElement!==host.parentElement)host.after(featherThread)}else if(featherThread.parentElement!==host)host.prepend(featherThread)}
+ featherThread.hidden=!principles.some(item=>item.entries.some(e=>e[0]===context));featherThread.setAttribute('aria-label',tr('Related design evidence','相關設計證據'));atlasLabel.textContent=tr('FEATHER / DESIGN PRINCIPLES','羽脈 / 設計原則');atlasCurrent.textContent=p?pair(p.title):tr('Follow a connection','沿著設計關係探索');
+ const key=[p?.key||'',context,lang].join('|');if(key===featherKey){refreshFeatherPreview();return}featherKey=key;atlasBranches.replaceChildren(atlasSvg);atlasBranches.hidden=!p;if(!p){refreshFeatherPreview();return}
+ for(const entry of p.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.featherTarget=entry[0];const name=document.createElement('span'),detail=document.createElement('small');name.textContent=pair(entry[2])+' ↗';detail.textContent=pair(entry[3]);a.append(name,detail);a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;preparePrinciple(entry)});atlasBranches.append(a)}
  refreshFeatherPreview();
 }
 // Hover and keyboard focus reveal the same relationship without committing a decision.
@@ -762,6 +818,7 @@ function refreshFeatherPreview(){const context=principleContext();if(previewCont
  for(const barb of [...glyph.querySelectorAll('[data-branch]'),...blade.querySelectorAll('[data-branch]')])barb.dataset.previewBranch=String(!!p&&barb.dataset.branch===p.key);
  for(const cell of directory.querySelectorAll('.case-choice'))cell.dataset.relatedPreview=String(isRelated(cell.querySelector('.connection').hash.slice(1)));
  for(const link of document.querySelectorAll('[data-feather-target],[data-principle-target]'))link.dataset.relatedPreview=String(isRelated(link.hash.slice(1)));
+ const previewText=p?(destination?pair(p.entries.find(e=>e[0]===destination)?.[3]||p.title):pair(p.title)+' / '+p.entries.filter(e=>e[0]!==context).map(e=>pair(e[2])).join(' · ')):tr('Choose a principle or inspect a marked decision to connect evidence.','選擇設計原則或檢視標記，連接相關證據。');if(atlasPreview.textContent!==previewText)atlasPreview.textContent=previewText;queueAtlas();
 }
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const control=previewControl(e.target);if(control&&control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!previewPointer||previewPointer.contains(e.relatedTarget))return;previewPointer=null;refreshFeatherPreview()});
