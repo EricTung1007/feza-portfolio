@@ -828,7 +828,7 @@ function refreshFeatherPreview(){const context=principleContext();if(previewCont
 }
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const control=previewControl(e.target);if(control&&control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!previewPointer||previewPointer.contains(e.relatedTarget))return;previewPointer=null;refreshFeatherPreview()});
-document.addEventListener('focusin',e=>{previewFocus=previewControl(e.target);refreshFeatherPreview()});
+document.addEventListener('focusin',e=>{previewPointer=null;previewFocus=previewControl(e.target);refreshFeatherPreview()});
 document.addEventListener('focusout',e=>{if(previewFocus&&!previewFocus.contains(e.relatedTarget)){previewFocus=null;refreshFeatherPreview()}});
 // Explicit user actions in independent workspaces feed the same navigation state.
 // Do not change another product's data, fabricate a stamp, or count a preview as reading.
