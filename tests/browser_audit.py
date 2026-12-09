@@ -86,11 +86,16 @@ with sync_playwright() as p:
             assert page.evaluate("Math.abs(document.querySelector('.between-word').getBoundingClientRect().bottom-document.querySelector('.gap-spread').getBoundingClientRect().top)<2")
         page.screenshot(path=f"artifacts/gap-index-{width}x{height}.png",full_page=True)
         expect(page.locator(".brand-glyph")).to_have_text("間")
-        if width <= 760:
-            expect(page.locator("#gap-decision")).to_be_hidden()
-            assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
-            page.locator(".gap-handle").click()
+        expect(page.locator("#gap-decision")).to_be_hidden()
+        assert page.locator('.gap-visual').last.bounding_box()['y'] < height, (width,height)
+        expect(page.locator('.poster-grip:visible')).to_have_count(1)
+        page.locator('.poster-grip:visible').click()
         expect(page.locator("#gap-decision")).to_be_visible()
+        expect(page.locator('.poster-grip:visible')).to_have_attribute('aria-expanded','true')
+        if width>760:
+            expect(page.locator('.poster-decision strong')).to_have_text('Link the guide to the route.')
+        else:
+            assert page.evaluate("document.querySelector('.poster-mobile-half').getBoundingClientRect().bottom <= document.querySelector('.gap-seam').getBoundingClientRect().top")
         if width > 760 and height > 500:
             assert page.evaluate("""() => {const a=document.querySelector('#hero-title .between-word').getBoundingClientRect(),b=document.querySelector('.gap-seam').getBoundingClientRect();return Math.abs(a.left-b.left)<2 && Math.abs(a.width-b.width)<2}""")
         if width <= 760:
@@ -285,8 +290,19 @@ with sync_playwright() as p:
     page.evaluate("window.originalRail = document.querySelector('.rail')")
     page.evaluate("window.originalSpread = document.querySelector('.gap-spread')")
     handle = page.locator(".gap-handle")
-    handle.click(); page.wait_for_timeout(400)
     expect(handle).to_have_attribute("aria-expanded","false")
+    # Drag the word itself: its visible boundary and the evidence gap must stay aligned.
+    grip=page.locator('.poster-grip:visible')
+    box=grip.bounding_box()
+    x=box['x']+box['width']*.2
+    y=box['y']+box['height']*.5
+    seam_before=handle.bounding_box()['x']
+    page.mouse.move(x,y); page.mouse.down(); page.mouse.move(x+90,y,steps=8)
+    expect(page.locator('.gap-seam')).to_have_attribute('data-dragging','true')
+    assert abs(handle.bounding_box()['x']-seam_before-90)<4
+    page.mouse.move(x+10,y,steps=5); page.mouse.up()
+    page.wait_for_timeout(500)
+    expect(handle).to_have_attribute('aria-expanded','false')
     box = handle.bounding_box()
     center = box["x"] + box["width"]/2
     y = box["y"] + box["height"]/2
@@ -430,6 +446,7 @@ with sync_playwright() as p:
     load(page)
     expect(page.locator(".principle-trace")).to_have_count(1)
     page.evaluate("window.originalPrincipleTrace = document.querySelector('.principle-trace')")
+    page.locator(".gap-handle").click()
     page.locator(".decision-principle").click()
     expect(page.locator(".principle-trace")).to_have_js_property("open", True)
     page.locator('[data-principle="constraints"]').click()

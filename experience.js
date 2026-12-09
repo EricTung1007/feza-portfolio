@@ -261,17 +261,134 @@ body[data-route=work] .rail{background:#171815}
 }
 @media(min-width:1051px) and (min-height:501px){#work #hero-title .between-word{font-size:clamp(32px,calc(var(--composition-gap,76px)*.175),76px)}}
 
+/* The word itself opens: a typographic gate composed with the original evidence. */
+#work{--poster-paper:#f4efe5;--poster-ink:#191a17;--poster-red:#a72c1d;max-width:none;padding:0 clamp(12px,2.5vw,42px) 40px}
+#work .index-header{background:var(--poster-paper);color:var(--poster-ink);margin:0;position:relative}
+#work .index-header .kicker{color:var(--poster-ink);font-size:11px;letter-spacing:.12em}
+#work .index-intro strong{color:var(--poster-ink)}
+#work .index-intro p{color:var(--poster-ink)}
+#work #hero-title{color:var(--poster-ink)}
+#work .gap-label{background:#171815;color:#f4efe5;border-color:#4d4a43}
+#work .gap-visual{background:#171815!important}
+#work .stage-title{font-size:clamp(27px,3.4vw,49px)}
+#work .stage-summary{font-size:13px;line-height:1.35}
+#work .stage-kicker{font-size:10px;margin-top:10px}
+#work .case-choice .connection[data-id]{min-height:52px}
+#work .gap-handle{border-left:0!important}
+#work .gap-handle b{font-size:49px!important}
+#work .gap-handle:hover{background:#832318!important}
+#work .gap-handle span{letter-spacing:.06em}
+#work .gap-pane .gap-action{min-height:44px}
+#work .poster-half{display:none}
+@media(min-width:761px){
+ #work .index-header{grid-template-columns:minmax(0,1fr) var(--composition-gap,76px) minmax(0,1fr);grid-template-rows:45px auto minmax(0,1fr);gap:0;border:0;padding:0;min-height:0}
+ #work .index-header .kicker{grid-column:1;grid-row:1;align-self:center;padding:0 18px;white-space:nowrap;font-size:clamp(8px,.8vw,12px)}
+ #work #hero-title{display:contents}
+ #work #hero-title>span:not(.between-word){grid-column:1;grid-row:2;align-self:start;padding:3px 0 0 18px;display:inline;font:400 clamp(21px,3.1vw,44px)/1 var(--serif);letter-spacing:-.045em;white-space:nowrap}
+ #work #hero-title>span:nth-child(2){transform:translateX(0);grid-row:2;align-self:start;margin-top:1.0em}
+ #work #hero-title .between-word{grid-column:2;grid-row:1/4;position:relative;width:100%;height:100%;min-height:0;overflow:visible;background:var(--poster-red);padding:0;margin:0;font-size:inherit}
+ #work .between-lettering{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;transform:none}
+ #work .index-header .poster-half{display:flex;align-items:flex-end;position:relative;grid-row:3;z-index:1;font:800 clamp(54px,calc((100vw - var(--composition-gap,76px) - 90px)*.127),177px)/.79 Arial,Helvetica,sans-serif;letter-spacing:-.092em;white-space:nowrap;min-width:0;overflow:hidden;padding-bottom:13px}
+ #work .poster-left{grid-column:1;justify-content:flex-end;padding-right:13px}
+ #work .poster-right{grid-column:3;justify-content:flex-start;padding-left:12px}
+ #work .index-intro{grid-column:3;grid-row:1/3;align-self:start;justify-content:flex-start;margin:0;padding:16px 18px 0;min-height:0}
+ #work .index-intro strong{font:700 clamp(13px,1.3vw,19px)/1.1 var(--sans)}
+ #work .index-intro p{font:12px/1.4 var(--sans);max-width:34ch;margin-top:8px}
+ #work .gap-spread{height:clamp(280px,46svh,540px)}
+ #work .gap-pane .gap-visual img{object-fit:contain}
+ #work .gap-pane .gap-visual{background:#11120f!important}
+ #work .stage-kicker{order:3}
+ #work .stage-heading{order:4}
+ #work .stage-summary{order:5}
+ #work .stage .gap-spread{order:2}
+ #work .case-choice .connection[data-id]{padding-block:9px}
+ html[lang=zh-Hant] #work .index-header .poster-half{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;line-height:.85;font-size:clamp(70px,calc((100vw - var(--composition-gap,76px))* .13),180px)}
+ html[lang=zh-Hant] #work #hero-title>span:nth-child(2){margin-top:1.12em}
+}
+@media(min-width:761px) and (max-width:1050px){#work .index-intro p{font-size:10px}#work .index-header .poster-half{font-size:clamp(42px,calc((100vw - var(--composition-gap,76px) - 50px)*.12),120px)}}
+@media(min-width:761px) and (max-height:500px){#work .index-header{grid-template-rows:30px auto 1fr}#work .index-header .poster-half{font-size:clamp(45px,calc((100vw - var(--composition-gap,76px) - 50px)*.085),100px);padding-bottom:6px}#work #hero-title>span:not(.between-word){font-size:17px}#work .index-intro{padding:5px 12px 0}#work .index-intro p{display:none}#work .gap-spread{height:245px}#work .index-header .kicker{font-size:8px}}
+@media(max-width:760px){
+ #work{padding:0 9px 28px}
+ #work .index-header{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;margin:0;padding:9px 10px 8px;gap:0}
+ #work .index-header>div:first-child{display:contents}
+ #work .index-header .kicker{display:block;grid-column:1/-1;grid-row:1;font-size:8px;padding:0 0 8px}
+ #work #hero-title{grid-column:1/-1;grid-row:2;display:block;font:400 19px/1.12 var(--serif);letter-spacing:-.035em}
+ #work #hero-title>span:not(.between-word){display:inline;padding:0;margin:0}
+ #work #hero-title>span:nth-child(2){padding-left:.15em}
+ #work #hero-title .between-word{display:block;position:relative;width:100%;padding:6px 0 0;margin:0;line-height:.8;font:800 clamp(41px,15.25vw,102px)/.82 Arial,Helvetica,sans-serif;letter-spacing:-.09em;background:none;color:var(--poster-ink);text-align:left}
+ #work .between-lettering{display:block;font:inherit;transform:none}
+ #work .index-intro{grid-column:1/-1;grid-row:3;margin:7px 0 0;padding:0;border:0}
+ #work .index-intro strong{font-size:10px;font-weight:700}
+ #work .gap-pane .gap-visual{height:clamp(112px,19svh,180px)}
+ #work .gap-label{font-size:9px;min-height:24px}
+ #work .gap-pane .gap-action{min-height:40px}
+ #work .gap-spread{box-shadow:none}
+ #work .stage-kicker{order:3;margin-top:5px}
+ #work .stage-heading{order:4}
+ #work .stage-summary{order:5}
+ #work .stage .gap-spread{order:2}
+ html[lang=zh-Hant] #work #hero-title .between-word{font-family:var(--serif);font-size:clamp(42px,16vw,92px);letter-spacing:-.07em;line-height:.95}
+}
+/* Reveal the actual decision in the upper continuation of the opening. */
+.poster-decision,.poster-mobile-half,.poster-half{display:none}
+#work .poster-grip{border:0;background:transparent;color:var(--poster-ink);cursor:ew-resize;touch-action:none;user-select:none;appearance:none;text-align:start}
+#work .poster-grip:hover,#work .poster-grip:focus-visible,#work .poster-grip[data-dragging=true]{color:var(--poster-red)}
+#work .poster-grip:focus-visible{outline:3px solid var(--poster-red);outline-offset:-4px}
+@media(max-width:760px){#work .gap-pane .poster-grip{cursor:ns-resize}}
+#work .gap-seam .decision-note{overscroll-behavior:contain}
+#work .index-header:focus-within .between-word{box-shadow:inset 0 0 0 1px #f4efe555}
+@media(min-width:761px){
+ #work .index-header .kicker{white-space:normal;line-height:1.25;padding-inline:14px;max-width:100%;overflow-wrap:anywhere}
+ #work .index-header{grid-template-rows:42px minmax(50px,1fr) auto;height:clamp(190px,28svh,298px)}
+ #work .index-header .poster-half{font-size:clamp(52px,calc((100vw - var(--composition-gap,76px) - 90px)*.127),177px);padding-bottom:13px}
+ #work .poster-decision{display:flex;flex-direction:column;justify-content:flex-end;gap:9px;position:absolute;inset:0 0 0 0;padding:16px clamp(10px,1.6vw,24px) 18px;color:#fff7e7;opacity:var(--poster-reveal,0);overflow:hidden;text-align:left;pointer-events:none}
+ #work .poster-decision small{font:700 10px/1.3 var(--mono);letter-spacing:.08em}
+ #work .poster-decision strong{font:400 clamp(23px,3.1vw,45px)/1.02 var(--serif);letter-spacing:-.045em;overflow-wrap:anywhere}
+ #work .gap-spread{height:clamp(280px,43svh,530px)}
+ #work .decision-note{justify-content:flex-start;padding-top:18px!important}
+ #work .decision-note>small:first-child,#work .decision-note>strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #work .index-header[data-open=false] .poster-decision{visibility:hidden}
+}
+@media(min-width:761px) and (max-width:1050px){#work .index-header{height:clamp(165px,21svh,205px)}#work .index-header .poster-half{font-size:clamp(40px,calc((100vw - var(--composition-gap,76px) - 50px)*.12),120px)}#work .poster-decision strong{font-size:clamp(22px,3vw,29px)}#work .index-header .kicker{font-size:9px}}
+@media(min-width:761px) and (max-height:500px){#work .index-header{height:115px;grid-template-rows:24px 38px 1fr}#work .index-header .poster-half{font-size:clamp(35px,calc((100vw - var(--composition-gap,76px) - 50px)*.085),75px);padding-bottom:5px}#work .poster-decision{padding:7px 9px}#work .poster-decision strong{font-size:20px}#work .poster-decision small{font-size:8px}#work .gap-spread{height:245px}#work .decision-note{padding-top:8px!important}}
+@media(max-width:760px){
+ #work .index-header{padding:10px 12px 8px;background:#f4efe5}
+ #work #hero-title{font-size:clamp(22px,6vw,36px)}
+ #work #hero-title .between-word{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+ #work .index-intro{margin:4px 0 0}
+ #work .gap-pane{grid-template-columns:clamp(48px,13vw,62px) minmax(0,1fr) auto;grid-template-rows:44px auto}
+ #work .gap-label{grid-area:1/2;min-height:44px;padding-inline:6px}
+ #work .gap-action{grid-area:1/3;min-height:44px;max-width:105px;padding:4px 5px}
+ #work .gap-visual{grid-area:2/2/3/4;height:clamp(131px,20svh,180px)}
+ #work .gap-pane .poster-mobile-half{grid-column:1;grid-row:1/3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--poster-paper);color:var(--poster-ink);writing-mode:vertical-rl;font:800 clamp(38px,11vw,53px)/.86 Arial,Helvetica,sans-serif;letter-spacing:-.09em;white-space:nowrap}
+ #work .gap-pane:first-child .poster-mobile-half{justify-content:flex-end;padding-bottom:8px}
+ #work .gap-pane:last-of-type .poster-mobile-half{justify-content:flex-start;padding-top:8px}
+ #work .gap-handle b{font-size:34px!important}
+ #work .gap-pane .gap-visual{height:clamp(131px,20svh,180px)}
+ html[lang=zh-Hant] #work .gap-pane .poster-mobile-half{font:800 44px/1 var(--serif);letter-spacing:-.06em}
+}
+@media(max-width:360px){#work .gap-pane .gap-visual{height:122px}#work .gap-pane .poster-mobile-half{font-size:37px}#work .gap-label{font-size:8px}#work .gap-action{max-width:88px}}
+
+/* Case identity uses the actual evidence caption, not an interchangeable ornament. */
+.stage[data-context=case] .gap-label{font-size:clamp(11px,1.1vw,17px);font-weight:700;letter-spacing:.03em;min-height:44px}
+.stage[data-context=case] .gap-spread[data-kind=lair]{--case-left:1.15fr;--case-right:.85fr}
+.stage[data-context=case] .gap-spread[data-kind=research] .evidence-nodes button{font-family:var(--serif);letter-spacing:-.02em}
+.stage[data-context=case] .gap-spread[data-kind=space] .evidence-nodes button{font-family:var(--sans);font-weight:700}
+.stage[data-context=case] .gap-spread[data-kind=physical] .evidence-nodes button{border-radius:0}
+@media(max-width:760px){.stage[data-context=case] .gap-label{font-size:10px}}
+
 `;
 const style=document.createElement('style');style.textContent=css;document.head.append(style);
+const posterHeader=document.querySelector('#work .index-header');const posterParts=[];function makePosterHalf(cls,en,zh,parent){const interactive=cls.includes('poster-grip');const part=document.createElement(interactive?'button':'span');part.className=cls;if(interactive){part.type='button';part.setAttribute('aria-controls','gap-decision');part.setAttribute('aria-expanded','false')}else part.setAttribute('aria-hidden','true');part.dataset.en=en;part.dataset.zh=zh;part.textContent=en;parent.append(part);posterParts.push(part)}makePosterHalf('poster-half poster-left','be','之',posterHeader);makePosterHalf('poster-half poster-right poster-grip','tween.','間。',posterHeader);const posterDecision=document.createElement('div');posterDecision.className='poster-decision';posterDecision.setAttribute('aria-hidden','true');posterDecision.innerHTML='<small></small><strong></strong>';posterHeader.querySelector('.between-word').append(posterDecision);
 const glyph=document.querySelector('.brand-glyph');glyph.textContent='間';const icon=document.querySelector('link[rel=icon]');icon.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#20211f"/><text x="16" y="24" text-anchor="middle" font-size="24" fill="#f4efe5">間</text></svg>');
-const left=document.createElement('figure'),right=document.createElement('figure'),spread=document.createElement('div'),seam=document.createElement('div'),tabs=document.createElement('div');spread.className='gap-spread';left.className=right.className='gap-pane';seam.className='gap-seam';left.innerHTML='<figcaption class="gap-label"><span></span><span>01</span></figcaption><div class="gap-visual"></div><a class="gap-action"><span></span>↗</a>';right.innerHTML='<figcaption class="gap-label"><span></span><span>02</span></figcaption><div class="gap-visual"></div><a class="gap-action"><span></span>↗</a>';spread.append(left,seam,right);stage.querySelector('.stage-heading').after(spread);const art=stage.querySelector('.stage-art');right.querySelector('.gap-visual').append(art);const rightText=document.createElement('div');rightText.className='gap-text';right.querySelector('.gap-visual').append(rightText);
+const left=document.createElement('figure'),right=document.createElement('figure'),spread=document.createElement('div'),seam=document.createElement('div'),tabs=document.createElement('div');spread.className='gap-spread';left.className=right.className='gap-pane';seam.className='gap-seam';left.innerHTML='<figcaption class="gap-label"><span></span><span>01</span></figcaption><div class="gap-visual"></div><a class="gap-action"><span></span>↗</a>';right.innerHTML='<figcaption class="gap-label"><span></span><span>02</span></figcaption><div class="gap-visual"></div><a class="gap-action"><span></span>↗</a>';spread.append(left,seam,right);makePosterHalf('poster-mobile-half','be','之',left);makePosterHalf('poster-mobile-half poster-grip','tween.','間。',right);stage.querySelector('.stage-heading').after(spread);const art=stage.querySelector('.stage-art');right.querySelector('.gap-visual').append(art);const rightText=document.createElement('div');rightText.className='gap-text';right.querySelector('.gap-visual').append(rightText);
 
 tabs.className='gap-tabs';tabs.setAttribute('role','group');stage.querySelector('.stage-heading').append(tabs);for(const c of cases){const b=document.createElement('button');b.type='button';b.textContent=({lair:'L’AiR',urmart:'UrMart',space:'SPACE',physical:'Physical',research:'Research'})[c.id];b.dataset.case=c.id;b.addEventListener('click',()=>{pinnedPreview=c.id;previewId=c.id;refreshIndex()});tabs.append(b)}
 const content={lair:{image:'kiosk-v4b.jpg',alt:'Original L’AiR V4 B landscape draft',a:['ORIGINAL DRAFT / V4 B','原始設計稿 / V4 B'],b:['FIELD EVIDENCE / AIRPORT','現場證據 / 桃園機場'],action:['INSPECT THE DECISION','檢視設計決策'],href:'#study'},urmart:{image:'urmart.jpeg',alt:'UrMart blog redesign from résumé',a:['EDITORIAL / BLOG','內容 / 部落格'],b:['REPORTED CONVERSION','履歷記載轉換率'],text:['2.5×','2.5×'],detail:['Up to · exact funnel unavailable','最高 · 無完整漏斗數據']},space:{a:['VENUE / CURATOR','場館 / 策展者'],b:['EXHIBITOR / CONTENT','參展商 / 內容'],left:['Floor plan.','平面圖。'],text:['Upload content.','上傳內容。'],detail:['Documented elements · schematic','已記錄項目 · 示意']},physical:{image:'exhibition.jpeg',alt:'Exhibition projects from résumé',a:['PHYSICAL / INPUT','實體 / 輸入'],b:['DIGITAL / RESPONSE','數位 / 回應'],text:['Controller → task → spectator','控制器 → 任務 → 觀眾'],detail:['Documented VR contexts · not a simulation','已記錄 VR 情境 · 非模擬']},research:{a:['OBSERVATION / SESSION','觀察 / 測試'],b:['SYNTHESIS / INSIGHT','綜整 / 洞察'],left:['Interview. Transcript.','訪談。逐字稿。'],text:['Code → synthesize.','編碼 → 綜整。'],detail:['Documented workflow · no participant data','已記錄流程 · 不含參與者資料']}};
 const decisions={lair:[['Link the guide to the route.','讓導覽與路線連動。'],['Feza linked exhibit lists to map routes and designed the kiosk-to-mobile hand-off. The images are separate records, not the same deployed draft.','Feza 將展品清單與地圖路線連動，並設計導覽機到手機的接續。兩張圖為不同證據，並非同一部署版本。'],'#study'],urmart:[['Bring content into the store.','讓內容進入商城。'],['The blog was moved into the main store so articles could lead directly to products. Up to 2.5× reported conversion; full funnel data is unavailable.','將部落格移入商城，使文章直接導向商品。履歷記載轉換率最高 2.5 倍；未取得完整漏斗數據。'],'#case-urmart'],space:[['Make the hand-off visible.','讓交接清楚可見。'],['Feza designed venue and curator flows for floor plans, scene templates and exhibitor uploads. Exact role permissions are not documented.','Feza 設計場館與策展者的平面圖、場景模板及參展商上傳流程。實際權限未有詳細資料。'],'#case-space'],physical:[['Design for more than the player.','設計不只服務玩家。'],['The documented VR project connects onboarding and controller task panels with a synchronized spectator display.','VR 案例包含操作引導、控制器任務面板及同步觀眾畫面。'],'#case-physical'],research:[['Turn observation into evidence.','將觀察轉成證據。'],['Sessions, transcript cleaning, coding and synthesis supported asynchronous delivery in shared documents and Miro. No participant data is shown.','透過測試、逐字稿整理、編碼與綜整，使用共享文件及 Miro 非同步交付。不展示參與者資料。'],'#case-research']};
 
 seam.innerHTML='<button type="button" class="gap-handle" aria-expanded="false" aria-controls="gap-decision"><b aria-hidden="true">間</b><span></span></button><div id="gap-decision" class="decision-note" tabindex="0" role="region" aria-label="Design decision" hidden><small></small><strong></strong><p></p><div class="trace-options" role="group"></div><a></a></div>';
-const handle=seam.querySelector('.gap-handle'),note=seam.querySelector('.decision-note'),openByCase=new Map([['lair',innerWidth<=760?0:1]]);let id='',fraction=0,target=0,velocity=0,drag=null,ignoreClick=false,raf=0,renderedKey='',lastRenderRoute='';
+const handle=seam.querySelector('.gap-handle'),note=seam.querySelector('.decision-note'),openByCase=new Map([['lair',0]]);let id='',fraction=0,target=0,velocity=0,drag=null,ignoreClick=false,raf=0,renderedKey='',lastRenderRoute='';
 // The spread is one actual mounted instrument. Case pages adopt it instead of cloning its state.
 const homeAnchor=document.createComment('evidence spread home');stage.before(homeAnchor);
 const archive=document.createElement('details'),archiveTitle=document.createElement('summary');archive.className='source-archive';archive.append(archiveTitle);lairControls.before(archive);archive.append(lairControls,lairFigure);
@@ -316,14 +433,14 @@ function showImage(im,src,alt){if(im.getAttribute('src')!==src)im.src=src;im.alt
 let noteMeasureKey="",noteMeasureHeight=244;function portraitNoteHeight(){const width=spread.clientWidth;if(!width)return noteMeasureHeight;const key=renderedKey+"|"+width;if(noteMeasureKey===key)return noteMeasureHeight;const wasHidden=note.hidden;note.hidden=false;const c=getComputedStyle(note),children=[...note.children].filter(e=>!e.hidden&&getComputedStyle(e).display!=='none');const h=children.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)+Math.max(0,children.length-1)*parseFloat(c.rowGap||0)+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+2;note.hidden=wasHidden;noteMeasureKey=key;return noteMeasureHeight=Math.max(174,44+Math.ceil(h))}
 function geometry(){const mobile=innerWidth<=760;return {min:mobile?44:76,max:mobile?portraitNoteHeight():Math.min(430,Math.max(270,spread.clientWidth*.37)),mobile}}
 function updateNoteScrollHint(){const overflow=innerWidth<=760&&!note.hidden&&note.scrollHeight>note.clientHeight+3;const more=overflow&&note.scrollTop+note.clientHeight<note.scrollHeight-3;note.querySelector('small').dataset.scrollHint=more?tr('SCROLL ↓','向下捲動 ↓'):'';note.setAttribute('aria-label',overflow?tr('Design decision; scroll for details','設計決策；捲動查看更多'):tr('Design decision','設計決策'))}note.addEventListener('scroll',updateNoteScrollHint,{passive:true});
-function paint(){const g=geometry();const gap=(g.min+(g.max-g.min)*fraction)+'px';spread.style.setProperty('--gap',gap);if(activeRoute==='work'){$('work').style.setProperty('--composition-gap',gap);$('work').style.setProperty('--title-turn',(-90*(1-fraction))+'deg')}const expanded=fraction>=.55;handle.setAttribute('aria-expanded',String(expanded));handle.querySelector('span').textContent=expanded?tr('CLOSE DECISION','關閉決策'):tr('PULL TO REVEAL','拉開決策');hint.textContent=g.mobile?(expanded?'↑':'↓'):'';archiveTitle.textContent=tr('SOURCE ARCHIVE / FULL SIZE & CAPTIONS','原始證據檔案 / 完整圖像與圖說');note.hidden=!expanded;updateNoteScrollHint();note.style.opacity=String(Math.min(1,Math.max(0,(fraction-.55)/.25)));drawMarks()}
+function paint(){const g=geometry();const gap=(g.min+(g.max-g.min)*fraction)+'px';spread.style.setProperty('--gap',gap);if(activeRoute==='work'){$('work').style.setProperty('--composition-gap',gap);$('work').style.setProperty('--title-turn',(-90*(1-fraction))+'deg')}const expanded=fraction>=.55;if(activeRoute==='work'){posterHeader.dataset.open=String(expanded);posterHeader.style.setProperty('--poster-reveal',String(Math.max(0,Math.min(1,(fraction-.55)/.25))));for(const part of posterParts){const text=lang==='zh'?part.dataset.zh:part.dataset.en;if(part.textContent!==text)part.textContent=text;if(part.matches('button')){part.setAttribute('aria-expanded',String(expanded));part.setAttribute('aria-label',tr(expanded?'Close the design decision':'Open the design decision',expanded?'關閉設計決策':'開啟設計決策'));part.title=tr('Drag or activate to reveal the decision','拖曳或點選以揭露設計決策')}}for(const tag of ['small','strong']){const text=note.querySelector(tag).textContent,el=posterDecision.querySelector(tag);if(el.textContent!==text)el.textContent=text}}handle.setAttribute('aria-expanded',String(expanded));handle.querySelector('span').textContent=expanded?tr('CLOSE DECISION','關閉決策'):tr('PULL TO REVEAL','拉開決策');hint.textContent=g.mobile?(expanded?'↑':'↓'):'';archiveTitle.textContent=tr('SOURCE ARCHIVE / FULL SIZE & CAPTIONS','原始證據檔案 / 完整圖像與圖說');note.hidden=!expanded;updateNoteScrollHint();note.style.opacity=String(Math.min(1,Math.max(0,(fraction-.55)/.25)));drawMarks()}
 function stopMotion(){if(raf)cancelAnimationFrame(raf);raf=0}
 function animate(to){if(!to&&note.contains(document.activeElement))handle.focus({preventScroll:true});stopMotion();target=to;openByCase.set(id,to);if(reduce.matches){fraction=target;velocity=0;paint();return}
  // Critically damped analytic integration. Reversals keep live position and velocity.
  let previousTime=performance.now();const k=22;
  function tick(now){raf=0;const dt=Math.max(.001,Math.min(.064,(now-previousTime)/1000));previousTime=now;const x=fraction-target,v=velocity,b=v+k*x,e=Math.exp(-k*dt);const next=target+(x+b*dt)*e;velocity=(v-k*b*dt)*e;fraction=Math.max(0,Math.min(1,next));if(next!==fraction)velocity=0;if(Math.abs(fraction-target)<.002&&Math.abs(velocity)<.035){fraction=target;velocity=0;paint();return}paint();raf=requestAnimationFrame(tick)}
  if(Math.abs(fraction-target)<.002&&Math.abs(velocity)<.035){fraction=target;velocity=0;paint();return}raf=requestAnimationFrame(tick)}
-function releaseDrag(){if(!drag)return;const old=drag;drag=null;seam.dataset.dragging='false';if(handle.hasPointerCapture(old.pointer))handle.releasePointerCapture(old.pointer)}
+function releaseDrag(){if(!drag)return;const old=drag;drag=null;seam.dataset.dragging='false';old.grip.dataset.dragging='false';if(old.grip.hasPointerCapture(old.pointer))old.grip.releasePointerCapture(old.pointer)}
 function selectTrace(key){traceSelection.set(id,key);syncEvidencePrinciple(key);if(id==='urmart'){if(key===3){metricChoice=1;renderMetrics(commerce)}else{commerceStep=key;metricChoice=0;renderMetrics(commerce);renderCommercePath()}window.refreshEvidence()}else if(id in flowState){flowState[id]=key;renderFlow($('case-'+id),id);window.refreshEvidence()}render();if(!target)animate(1)}
 function renderOptions(){const options=id==='lair'?traceKeys:traceNamesOther[id].map((_,i)=>i);const current=id==='lair'?selectedTrace():traceSelection.get(id);const key=id+'|'+lang;if(traceOptions.dataset.key!==key){traceOptions.dataset.key=key;traceOptions.replaceChildren();for(const k of options){const b=document.createElement('button');b.type='button';b.dataset.trace=k;b.textContent=pair(id==='lair'?traceNames[k]:traceNamesOther[id][k]);b.addEventListener('click',()=>selectTrace(k));traceOptions.append(b)}}for(const b of traceOptions.children)b.setAttribute('aria-pressed',String(String(current)===b.dataset.trace));traceOptions.setAttribute('aria-label',tr('Trace a documented design decision','追蹤已記錄的設計決策'))}
 const introParagraph=document.querySelector('#work .index-intro p'),introOrigin=document.createComment('intro paragraph origin');introParagraph.before(introOrigin);function placeIntro(){if(innerWidth<=760){if(introParagraph.parentElement!==atelier){directory.before(introParagraph);introParagraph.classList.add('mobile-introduction')}}else if(introParagraph.parentElement!==introOrigin.parentElement){introOrigin.after(introParagraph);introParagraph.classList.remove('mobile-introduction')}}
@@ -355,7 +472,7 @@ function prepareEvidence(side){if(id==='lair'){if(tracePairs[selectedTrace()]){c
 function noteSelection(key){view='pair';document.querySelector('button[data-note="'+key+'"]').click()}
 function follow(e,side){const destination=prepareEvidence(side),a=e.currentTarget;if(activeRoute===a.hash.slice(1)&&destination){e.preventDefault();e.stopPropagation();destination.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});const control=destination.querySelector('button[aria-pressed=true],button,a');if(control)control.focus({preventScroll:true})}}
 left.querySelector('a').addEventListener('click',e=>follow(e,0));right.querySelector('a').addEventListener('click',e=>follow(e,1));note.querySelector('a').addEventListener('click',e=>follow(e,2));
-handle.addEventListener('click',e=>{if(ignoreClick&&e.detail!==0){ignoreClick=false;return}ignoreClick=false;animate(target?0:1)});handle.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;ignoreClick=false;stopMotion();const g=geometry(),axis=g.mobile?'clientY':'clientX',l=left.getBoundingClientRect().width,r=right.getBoundingClientRect().width,now=performance.now();drag={pointer:e.pointerId,axis,start:e[axis],fraction,span:g.max-g.min,multiplier:g.mobile?1:(l+r)/Math.max(1,r),moved:false,lastFraction:fraction,lastTime:now,startedAt:now};handle.setPointerCapture(e.pointerId);seam.dataset.dragging='true'});handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;const delta=e[drag.axis]-drag.start;if(Math.abs(delta)>5)drag.moved=true;if(drag.moved){const next=Math.max(0,Math.min(1,drag.fraction+delta*drag.multiplier/drag.span)),now=performance.now(),dt=Math.max(.008,(now-drag.lastTime)/1000);velocity=Math.max(-5,Math.min(5,(next-drag.lastFraction)/dt));drag.lastFraction=next;drag.lastTime=now;fraction=next;paint()}});function finish(e,cancel){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;if(performance.now()-d.lastTime>140)velocity=0;releaseDrag();if(cancel){animate(target);return}if(d.moved){ignoreClick=true;animate(fraction>.5?1:0)}}handle.addEventListener('pointerup',e=>finish(e,false));handle.addEventListener('pointercancel',e=>finish(e,true));handle.addEventListener('lostpointercapture',e=>finish(e,true));
+function attachGrip(grip){grip.addEventListener('click',e=>{if(ignoreClick&&e.detail!==0){ignoreClick=false;return}ignoreClick=false;animate(target?0:1)});grip.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;ignoreClick=false;stopMotion();const g=geometry(),axis=g.mobile?'clientY':'clientX',l=left.getBoundingClientRect().width,r=right.getBoundingClientRect().width,now=performance.now();drag={grip,pointer:e.pointerId,axis,start:e[axis],fraction,span:g.max-g.min,multiplier:g.mobile?1:(l+r)/Math.max(1,r),moved:false,lastFraction:fraction,lastTime:now,startedAt:now};grip.setPointerCapture(e.pointerId);grip.dataset.dragging='true';seam.dataset.dragging='true'});grip.addEventListener('pointermove',e=>{if(!drag||drag.grip!==grip||e.pointerId!==drag.pointer)return;const delta=e[drag.axis]-drag.start;if(Math.abs(delta)>5)drag.moved=true;if(drag.moved){const next=Math.max(0,Math.min(1,drag.fraction+delta*drag.multiplier/drag.span)),now=performance.now(),dt=Math.max(.008,(now-drag.lastTime)/1000);velocity=Math.max(-5,Math.min(5,(next-drag.lastFraction)/dt));drag.lastFraction=next;drag.lastTime=now;fraction=next;paint()}});function finish(e,cancel){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;if(performance.now()-d.lastTime>140)velocity=0;releaseDrag();if(cancel){animate(target);return}if(d.moved){ignoreClick=true;animate(fraction>.5?1:0)}}grip.addEventListener('pointerup',e=>finish(e,false));grip.addEventListener('pointercancel',e=>finish(e,true));grip.addEventListener('lostpointercapture',e=>finish(e,true));}attachGrip(handle);for(const part of posterParts.filter(p=>p.matches('button')))attachGrip(part);
 addEventListener('resize',()=>{placeIntro();if(drag){releaseDrag();animate(target)}else paint();syncViewer()});reduce.addEventListener('change',()=>{stopMotion();velocity=0;fraction=target;paint()});document.addEventListener('click',e=>{const control=e.target.closest('.flow button,.metric-button,.context-path button');if(!control||!activeRoute.startsWith('case-'))return;const key=activeRoute.slice(5);if(key in flowState)traceSelection.set(key,flowState[key]);else if(key==='urmart')traceSelection.set(key,control.matches('.metric-button')?(metricChoice?3:2):commerceStep);syncEvidencePrinciple(traceSelection.get(key));render()});
 // The index is a trace through documented design choices, not a progress meter.
 // Each destination opens its actual corresponding state where a source exists.
