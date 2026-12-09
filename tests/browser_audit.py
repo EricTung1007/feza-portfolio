@@ -653,6 +653,56 @@ with sync_playwright() as p:
     expect(page.locator('body')).to_have_attribute('data-route','quit')
     assert page.locator('#quit .personal-record').bounding_box()['y'] < page.locator('#quit .feather-thread').bounding_box()['y']
     page.close()
+    # V12: the quiet reading path, physically continuous disclosure reversal,
+    # and a meaningful return to the exact previous evidence, not just a route.
+    for width,height in [(1440,900),(390,844)]:
+        page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="no-preference")
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        load(page)
+        summary=page.locator(".principle-trace summary")
+        expect(summary).to_have_attribute("aria-expanded","false")
+        expect(page.locator(".thread-previous")).to_be_hidden()
+        page.locator(".gap-handle").click()
+        expect(page.locator("#gap-decision")).to_be_visible()
+        expect(page.locator(".principle-choices")).to_be_hidden()
+        summary.scroll_into_view_if_needed()
+        # Exact frame-boundary inputs avoid locator stability waits swallowing the interruption.
+        report=page.evaluate("""async()=>{const s=document.querySelector('.principle-trace summary'),b=document.querySelector('.thread-body'),frame=()=>new Promise(requestAnimationFrame),h=()=>b.getBoundingClientRect().height; s.click();let heights=[];for(let i=0;i<5;i++){await frame();heights.push(h())}const before=h();s.click();const after=h();let closing=[];for(let i=0;i<5;i++){await frame();closing.push(h())}const reversal=h();s.click();const reopened=h();return {heights,before,after,closing,reversal,reopened}}""")
+        assert report['before']>0 and abs(report['after']-report['before'])<2,report
+        assert abs(report['reopened']-report['reversal'])<2,report
+        assert report['heights'][-1]>report['heights'][0],report
+        page.wait_for_function("document.querySelector('.thread-body').style.height==='auto' && !document.querySelector('.thread-body').inert")
+        expect(summary).to_have_attribute("aria-expanded","true")
+        expect(page.locator(".atlas-branches svg path")).to_have_count(3)
+        page.locator('[data-principle="constraints"]').click()
+        expect(page.locator('[data-trace="map"]')).to_have_attribute("aria-pressed","true")
+        expect(page.locator('.thread-previous')).to_be_hidden()
+        page.locator('[data-feather-target="study"]').click()
+        expect(page.locator('body')).to_have_attribute('data-route','study')
+        expect(page.locator('#comparison')).to_have_attribute('data-note','map')
+        expect(page.locator('.thread-previous')).to_have_attribute('href','#case-lair')
+        expect(page.locator('.thread-previous')).to_contain_text('map priority')
+        expect(page.locator('[data-feather-target="case-lair"]')).to_have_count(1)
+        page.locator('.thread-previous').click()
+        expect(page.locator('body')).to_have_attribute('data-route','case-lair')
+        expect(page.locator('[data-trace="map"]')).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#gap-decision')).to_be_visible()
+        expect(page.locator('.thread-previous')).to_be_hidden()
+        page.locator('.principle-trace summary').click()
+        expect(page.locator('.principle-trace summary')).to_have_attribute('aria-expanded','false')
+        expect(page.locator('.principle-trace')).to_have_js_property('open',False)
+        # Following from the seam uses the same spring and does not teleport.
+        page.locator('.decision-principle').scroll_into_view_if_needed()
+        travel=page.evaluate("""async()=>{const b=document.querySelector('.decision-principle'),frame=()=>new Promise(requestAnimationFrame),start=scrollY;b.click();const immediate=scrollY;let positions=[];for(let i=0;i<8;i++){await frame();positions.push(scrollY)}return {start,immediate,positions}}""")
+        assert abs(travel['immediate']-travel['start'])<=2,travel
+        assert len(set(travel['positions']))>1,travel
+        page.wait_for_function("document.querySelector('.thread-body').style.height==='auto' && !document.querySelector('.thread-body').inert")
+        assert page.locator('.principle-trace summary').evaluate("e=>e.getBoundingClientRect().top>=document.querySelector('.rail').getBoundingClientRect().bottom-2")
+        page.locator('.principle-trace summary').click()
+        expect(page.locator('.principle-trace')).to_have_js_property('open',False)
+        assert not errors,errors
+        page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
