@@ -744,6 +744,130 @@ with sync_playwright() as p:
         expect(page.locator('#gap-decision')).to_be_visible()
         assert not errors,errors
         page.close()
+    # One native inspection rule: full draft windows and close views share one camera.
+    # Hover previews, direct manipulation, input ownership, topic/route persistence and limits.
+    for width,height in [(1440,900),(390,844),(320,700)]:
+        page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',has_touch=width<=760,is_mobile=width<=760)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        load(page)
+        route(page,'study')
+        page.locator('[data-note="floor"]').click()
+        page.locator('.close-reading summary').click()
+        close=page.locator('.close-inspect').first
+        overview=page.locator('.inspection-window').first
+        zoom=page.locator('.close-reading-tools input')
+        def camera_boxes():
+            return page.locator('.close-inspect').evaluate_all("els=>els.map(s=>s.getAttribute('viewBox').split(' ').map(Number))")
+        def linked_delta(before,after):
+            return after!=before and all(abs((after[0][i]-before[0][i])-(after[1][i]-before[1][i]))<.01 for i in range(2))
+        original=camera_boxes()
+        expect(page.locator('.inspection-window:visible')).to_have_count(2)
+        zoom.focus()
+        zoom.press('End')
+        expect(zoom).to_have_value('300')
+        scaled=camera_boxes()
+        assert all(abs(scaled[i][2]-original[i][2]/3)<.01 for i in [0,1]),scaled
+        overview.scroll_into_view_if_needed()
+        r=overview.bounding_box(); x,y=r['x']+r['width']/2,r['y']+r['height']/2
+        if width>760:
+            page.mouse.move(x,y);page.mouse.down();page.mouse.move(x-28,y-14,steps=8);page.mouse.up()
+        else:
+            cdp=page.context.new_cdp_session(page)
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':0}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x-15,'y':y-9,'id':0}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        shifted=camera_boxes()
+        assert linked_delta(scaled,shifted),(scaled,shifted)
+        # A window drag cannot accidentally invoke the underlying draft's decision selection.
+        expect(page.locator('#comparison')).to_have_attribute('data-note','floor')
+        expect(page.locator('.close-reading-pair')).to_have_attribute('data-dragging','false')
+        windows=page.locator('.inspection-window').evaluate_all("els=>els.map(s=>['x','y','width','height'].map(k=>+s.getAttribute(k)))")
+        assert windows==shifted,(windows,shifted)
+        overview.scroll_into_view_if_needed()
+        page.screenshot(path=f'artifacts/linked-overview-{width}.png')
+        overview.focus();page.keyboard.press('Enter')
+        expect(close).to_be_focused()
+        assert camera_boxes()==shifted
+        overview.scroll_into_view_if_needed()
+        if width<=760: overview.tap()
+        else: overview.click()
+        expect(close).to_be_focused()
+        assert camera_boxes()==shifted
+        close.press('+')
+        expect(page.locator('.close-reading-status')).to_contain_text('Zoom limit')
+        close.press('Home')
+        assert camera_boxes()==original
+        expect(page.locator('.close-reading-tools button')).to_be_disabled()
+        # A mid-scale drag shows its matching reticles and yields a measurable linked motion.
+        close.press('+');close.press('+');close.press('+');close.press('+')
+        close.scroll_into_view_if_needed()
+        r=close.bounding_box();x,y=r['x']+r['width']*.55,r['y']+r['height']*.5
+        page.mouse.move(x,y)
+        expect(page.locator('.close-inspect .inspection-reticle:visible')).to_have_count(2)
+        prior=camera_boxes()
+        page.mouse.down();page.mouse.move(x+14,y+10,steps=5)
+        expect(page.locator('.close-reading-pair')).to_have_attribute('data-dragging','true')
+        during=camera_boxes()
+        assert linked_delta(prior,during),(prior,during)
+        page.keyboard.press('Escape')
+        expect(page.locator('.close-reading-pair')).to_have_attribute('data-dragging','false')
+        page.mouse.move(x+30,y+25,steps=3);page.mouse.up()
+        assert camera_boxes()==during
+        if width<=760:
+            close.scroll_into_view_if_needed();r=close.bounding_box();x,y=r['x']+r['width']/2,r['y']+r['height']/2
+            prior=camera_boxes()
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x-20,'y':y,'id':0},{'x':x+20,'y':y,'id':1}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x-28,'y':y,'id':0},{'x':x+28,'y':y,'id':1}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+            assert camera_boxes()[0][2]<prior[0][2],(prior,camera_boxes())
+            expect(page.locator('.close-reading-pair')).to_have_attribute('data-dragging','false')
+        saved=camera_boxes()
+        page.screenshot(path=f'artifacts/linked-detail-{width}.png')
+        page.locator('[data-note="map"]').click()
+        page.locator('[data-note="floor"]').click()
+        assert camera_boxes()==saved
+        page.locator('#lang').click()
+        expect(page.locator('.close-reading-tools label')).to_contain_text('同步縮放')
+        assert camera_boxes()==saved
+        page.locator('#lang').click()
+        close.focus();page.set_viewport_size({'width':1000,'height':800})
+        expect(close).to_be_focused()
+        assert camera_boxes()==saved
+        page.set_viewport_size({'width':width,'height':height})
+        page.locator('.close-reading summary').click()
+        expect(page.locator('.inspection-window:visible')).to_have_count(0)
+        page.locator('.close-reading summary').click()
+        assert camera_boxes()==saved
+        route(page,'work')
+        expect(page.locator('.inspection-window:visible')).to_have_count(0)
+        route(page,'study')
+        assert camera_boxes()==saved
+        no_overflow(page)
+        # Evidence-node approach previews the documented neighbors, without committing selection.
+        open_case(page,'space')
+        node=page.locator('[data-evidence-node="1"]')
+        if width>760: node.hover()
+        else: node.focus()
+        expect(page.locator('.relation-edge[data-preview=true]')).to_have_count(2)
+        expect(page.locator('[data-evidence-node="0"]')).to_have_attribute('data-neighbor','true')
+        expect(page.locator('[data-evidence-node="2"]')).to_have_attribute('data-neighbor','true')
+        expect(node).to_have_attribute('aria-pressed','false')
+        page.screenshot(path=f'artifacts/linked-workflow-{width}.png')
+        if width<=760: node.tap()
+        else: node.click()
+        expect(node).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#gap-decision')).to_be_visible()
+        page.locator('.gap-handle').focus();page.mouse.move(0,0)
+        expect(page.locator('.relation-edge[data-preview=true]')).to_have_count(0)
+        open_case(page,'urmart')
+        review=page.locator('[data-evidence-node="3"]')
+        review.focus()
+        expect(page.locator('.relation-edge[data-preview=true]')).to_have_count(0)
+        review.click()
+        expect(page.locator('.spread-metric strong')).to_have_text('1% → 3%')
+        assert not errors,errors
+        page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
