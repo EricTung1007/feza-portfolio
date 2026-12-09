@@ -252,6 +252,15 @@ body[data-route=work] .rail{background:#171815}
 @media(max-width:760px){#work #hero-title .between-word{margin-inline-start:.11em}#work .principle-trace{margin-top:8px}.decision-principle{min-height:44px}}
 @media(max-height:500px) and (min-width:761px){.decision-note{overflow:auto}}
 
+
+/* The word turns with its opening instead of shrinking to an unreadable label. */
+#work .between-lettering{font:inherit}
+@media(min-width:761px) and (min-height:501px){
+ #work #hero-title .between-word{font-size:clamp(23px,calc(var(--composition-gap,76px)*.175),76px);overflow:hidden}
+ #work .between-lettering{display:block;white-space:nowrap;transform:rotate(var(--title-turn,-90deg));transform-origin:center}
+}
+@media(min-width:1051px) and (min-height:501px){#work #hero-title .between-word{font-size:clamp(32px,calc(var(--composition-gap,76px)*.175),76px)}}
+
 `;
 const style=document.createElement('style');style.textContent=css;document.head.append(style);
 const glyph=document.querySelector('.brand-glyph');glyph.textContent='間';const icon=document.querySelector('link[rel=icon]');icon.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#20211f"/><text x="16" y="24" text-anchor="middle" font-size="24" fill="#f4efe5">間</text></svg>');
@@ -307,7 +316,7 @@ function showImage(im,src,alt){if(im.getAttribute('src')!==src)im.src=src;im.alt
 let noteMeasureKey="",noteMeasureHeight=244;function portraitNoteHeight(){const width=spread.clientWidth;if(!width)return noteMeasureHeight;const key=renderedKey+"|"+width;if(noteMeasureKey===key)return noteMeasureHeight;const wasHidden=note.hidden;note.hidden=false;const c=getComputedStyle(note),children=[...note.children].filter(e=>!e.hidden&&getComputedStyle(e).display!=='none');const h=children.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)+Math.max(0,children.length-1)*parseFloat(c.rowGap||0)+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+2;note.hidden=wasHidden;noteMeasureKey=key;return noteMeasureHeight=Math.max(174,44+Math.ceil(h))}
 function geometry(){const mobile=innerWidth<=760;return {min:mobile?44:76,max:mobile?portraitNoteHeight():Math.min(430,Math.max(270,spread.clientWidth*.37)),mobile}}
 function updateNoteScrollHint(){const overflow=innerWidth<=760&&!note.hidden&&note.scrollHeight>note.clientHeight+3;const more=overflow&&note.scrollTop+note.clientHeight<note.scrollHeight-3;note.querySelector('small').dataset.scrollHint=more?tr('SCROLL ↓','向下捲動 ↓'):'';note.setAttribute('aria-label',overflow?tr('Design decision; scroll for details','設計決策；捲動查看更多'):tr('Design decision','設計決策'))}note.addEventListener('scroll',updateNoteScrollHint,{passive:true});
-function paint(){const g=geometry();const gap=(g.min+(g.max-g.min)*fraction)+'px';spread.style.setProperty('--gap',gap);if(activeRoute==='work')$('work').style.setProperty('--composition-gap',gap);const expanded=fraction>=.55;handle.setAttribute('aria-expanded',String(expanded));handle.querySelector('span').textContent=expanded?tr('CLOSE DECISION','關閉決策'):tr('PULL TO REVEAL','拉開決策');hint.textContent=g.mobile?(expanded?'↑':'↓'):'';archiveTitle.textContent=tr('SOURCE ARCHIVE / FULL SIZE & CAPTIONS','原始證據檔案 / 完整圖像與圖說');note.hidden=!expanded;updateNoteScrollHint();note.style.opacity=String(Math.min(1,Math.max(0,(fraction-.55)/.25)));drawMarks()}
+function paint(){const g=geometry();const gap=(g.min+(g.max-g.min)*fraction)+'px';spread.style.setProperty('--gap',gap);if(activeRoute==='work'){$('work').style.setProperty('--composition-gap',gap);$('work').style.setProperty('--title-turn',(-90*(1-fraction))+'deg')}const expanded=fraction>=.55;handle.setAttribute('aria-expanded',String(expanded));handle.querySelector('span').textContent=expanded?tr('CLOSE DECISION','關閉決策'):tr('PULL TO REVEAL','拉開決策');hint.textContent=g.mobile?(expanded?'↑':'↓'):'';archiveTitle.textContent=tr('SOURCE ARCHIVE / FULL SIZE & CAPTIONS','原始證據檔案 / 完整圖像與圖說');note.hidden=!expanded;updateNoteScrollHint();note.style.opacity=String(Math.min(1,Math.max(0,(fraction-.55)/.25)));drawMarks()}
 function stopMotion(){if(raf)cancelAnimationFrame(raf);raf=0}
 function animate(to){if(!to&&note.contains(document.activeElement))handle.focus({preventScroll:true});stopMotion();target=to;openByCase.set(id,to);if(reduce.matches){fraction=target;velocity=0;paint();return}
  // Critically damped analytic integration. Reversals keep live position and velocity.
