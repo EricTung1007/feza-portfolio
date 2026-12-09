@@ -627,6 +627,27 @@ with sync_playwright() as p:
         expect(page.locator('[data-principle="constraints"]')).to_have_attribute("aria-pressed","true")
         assert not errors,errors
         page.close()
+    # Audit actual contrast and context, not only the presence of controls.
+    page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    load(page)
+    page.locator('[data-principle="handoff"]').click()
+    expect(page.locator('#gap-decision')).to_be_visible()
+    expect(page.locator('.feather-barb[data-branch="handoff"]')).to_have_attribute('data-active','true')
+    page.locator('.connection[data-id="physical"]').click()
+    expect(page.locator('body')).to_have_attribute('data-route','case-physical')
+    expect(page.locator('.atlas-branches')).to_be_hidden()
+    expect(page.locator('[data-principle="handoff"]')).to_have_attribute('aria-pressed','false')
+    for node in page.locator('.gap-pane:last-of-type [data-evidence-node]').all():
+        ratio=node.evaluate("""el=>{const rgb=s=>s.match(/[0-9]+(?:[.][0-9]+)?/g).slice(0,3).map(Number);const l=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);const c=getComputedStyle(el),a=l(rgb(c.color)),b=l(rgb(c.backgroundColor));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
+        assert ratio>=4.5,ratio
+    page.locator('[data-principle="handoff"]').click()
+    expect(page.locator('[data-evidence-node="2"]')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('.feather-thread [data-feather-target="case-lair"]')).to_be_visible()
+    page.locator('[data-principle="feedback"]').click()
+    page.locator('.feather-thread [data-feather-target="quit"]').click()
+    expect(page.locator('body')).to_have_attribute('data-route','quit')
+    assert page.locator('#quit .personal-record').bounding_box()['y'] < page.locator('#quit .feather-thread').bounding_box()['y']
+    page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")
