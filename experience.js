@@ -1,4 +1,4 @@
-/* V9: The Space Between. One editorial language, real evidence and reversible decisions. */
+/* V10: The Invisible Work. Real evidence, reversible decisions and contextual traces. */
 (()=>{
 const css=`
 :root{--paper:#f4efe5;--ink:#20211f;--muted:#66625a;--rule:#c8c0b2;--light:#e9e2d5;--night:#e2d9ca;--acid:#d43a26;--red:#a72c1d;--signal:#a72c1d;--rail:0px;--accent:#a72c1d!important;--sans:Arial,"Noto Sans TC",system-ui,sans-serif;--serif:Georgia,"Noto Serif TC",serif}
@@ -122,6 +122,116 @@ html[lang=zh-Hant] #work #hero-title{font-size:clamp(30px,4vw,68px)}
 .source-archive[open]>summary:after{content:'−'}
 .source-archive>summary:hover,.source-archive>summary:focus-visible{background:var(--light);outline:2px solid var(--red);outline-offset:2px}
 
+
+/* V10: The Invisible Work. Evidence occupies the foreground; the opening is
+   the decision, not a border around another component. */
+body[data-route=work],body[data-route=work] .index-workspace{background:#171815}
+body[data-route=work] .rail{background:#171815}
+#work{max-width:1900px;padding-inline:clamp(16px,2.45vw,48px);padding-top:clamp(10px,1.6vw,24px)}
+#work .index-header,#work .index-header .kicker{border:0}
+#work .index-header .kicker{padding:4px 0 10px;letter-spacing:.12em}
+#work .index-intro{border:0}
+#work .gap-pane:first-child,#work .gap-pane:last-of-type{border:0}
+#work .gap-spread{border:0;box-shadow:none}
+#work .gap-visual{padding:0;background:#121310!important}
+#work .gap-label,#work .gap-action{padding-inline:9px;border-color:#5a574f}
+#work .gap-label{color:#e7dbca}
+#work .gap-action{background:#171815;color:#f4efe5}
+#work .gap-action:hover,#work .gap-action:focus-visible{background:var(--red)}
+#work .stage-kicker{border:0;margin-top:8px;padding:3px 0}
+#work .stage-heading{padding-top:0}
+#work .stage-summary{padding-bottom:6px}
+#work .constellation.gap-tabs{gap:0;background:transparent;border:0;border-top:1px solid #71695e;border-bottom:1px solid #71695e}
+#work .case-choice{border-right:1px solid #71695e;background:transparent}
+#work .case-choice:last-child{border-right:0}
+#work .case-choice:has(.case-preview[aria-pressed=true]){background:var(--red)}
+#work .case-choice .case-preview{border-top:0;padding-top:2px}
+#work .case-choice .case-preview[aria-pressed=true]{color:#fff;background:#842216}
+#work .case-choice .connection[data-id]{min-height:65px}
+#work .case-choice .tile-title{font-size:clamp(17px,1.65vw,26px)}
+#work .case-choice .tile-top{opacity:.85}
+#work .case-choice .tile-arrow{font-size:16px}
+@media(min-width:761px) and (min-height:501px){
+ #work #hero-title{font-size:clamp(36px,5.65vw,94px);line-height:.88}
+ #work #hero-title .between-word{font-size:clamp(14px,calc(var(--composition-gap,76px)*.175),76px)}
+ #work .gap-spread{height:clamp(310px,46svh,515px)}
+ #work .index-intro strong{font-size:clamp(16px,1.8vw,25px);line-height:1.15}
+ #work .index-intro p{font-size:13px}
+ #work .source-hotspot{min-width:44px;min-height:44px;border:0;background:transparent;box-shadow:none;font-size:0;display:grid;place-items:center}
+ #work .source-hotspot::before{content:attr(data-number);display:grid;place-items:center;width:30px;height:30px;border:1px solid #fff7e7;border-radius:50%;background:var(--red);color:#fff7e7;font:700 11px var(--mono);box-shadow:0 0 0 3px #20211f55}
+ #work .source-hotspot:hover::before,#work .source-hotspot:focus-visible::before{background:#fff7e7;color:var(--red)}
+}
+@media(min-width:761px) and (max-width:1050px) and (min-height:501px){
+ #work #hero-title{font-size:clamp(32px,4.7vw,54px)}
+}
+@media(min-width:761px){
+ .stage[data-context=case] .gap-spread{grid-template-columns:minmax(0,var(--case-left,1fr)) var(--gap,76px) minmax(0,var(--case-right,1fr))}
+ .stage[data-context=case] .gap-spread[data-kind=urmart]{--case-left:1.18fr;--case-right:.82fr}
+ .stage[data-context=case] .gap-spread[data-kind=space]{--case-left:1.16fr;--case-right:.84fr}
+ .stage[data-context=case] .gap-spread[data-kind=physical]{--case-left:.90fr;--case-right:1.10fr}
+ .stage[data-context=case] .gap-spread[data-kind=research]{--case-left:.82fr;--case-right:1.18fr}
+}
+.gap-spread[data-kind=research] .evidence-nodes:not([data-overlay=true]) button{border-left:0;border-bottom:2px solid #cbbfae;background:#2a2b27}
+.gap-spread[data-kind=research] .evidence-nodes:not([data-overlay=true]) button[aria-pressed=true]{background:var(--red);border-color:#f2a28f}
+.gap-spread[data-kind=space] .evidence-nodes:not([data-overlay=true]) button{border-radius:0;box-shadow:inset 0 -3px #cbbfae38}
+.gap-spread[data-kind=physical] .evidence-nodes button[data-evidence-node="2"]{border-style:double;border-width:4px}
+.gap-spread[data-kind=urmart] .spread-metric strong{font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.gap-spread[data-kind=urmart] .spread-metric i{height:clamp(5px,1vw,13px)}
+.gap-handle:focus-visible{outline:2px solid #fff7e7;outline-offset:-4px}
+.workspace button:not(:disabled):active{box-shadow:inset 0 0 0 2px currentColor}
+.workspace :is(a[href],button,input,summary):focus-visible,.rail :is(a[href],button):focus-visible{outline:2px solid #d64b36;outline-offset:3px}
+#work :is(a[href],button,summary):focus-visible,.gap-spread :is(a[href],button):focus-visible{outline-color:#f7b09a;outline-offset:-2px}
+.principle-trace{margin:20px 0 12px;border-block:1px solid var(--rule);color:var(--ink);min-width:0}
+#work .principle-trace{color:var(--paper);border-color:#71695e}
+.principle-trace>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font:700 11px/1.3 var(--mono);cursor:pointer;list-style:none}
+.principle-trace>summary::-webkit-details-marker{display:none}
+.principle-trace>summary:after{content:'+';font:23px var(--serif);color:var(--red)}
+#work .principle-trace>summary:after{color:#f2a28f}
+.principle-trace[open]>summary:after{content:'−'}
+.principle-trace>summary:hover{color:var(--red)}
+#work .principle-trace>summary:hover{color:#f2a28f}
+.principle-trace .principle-choices{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 14px}
+.principle-choices button{background:transparent;color:inherit;border:1px solid currentColor;font:700 11px/1.25 var(--mono);padding:8px 12px;min-height:44px;max-width:100%}
+.principle-choices button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.principle-choices button:hover{outline:2px solid var(--red);outline-offset:-2px}
+.principle-trace .principle-origin{font:400 clamp(20px,2.5vw,36px)/1.15 var(--serif);letter-spacing:-.02em;max-width:40ch;margin:0 0 10px}
+.principle-trace .principle-caveat{font:11px/1.4 var(--mono);color:var(--muted);margin:0 0 14px}
+#work .principle-trace .principle-caveat{color:#c8c0b2}
+.principle-destinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-bottom:14px}
+.principle-destinations a{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-top:1px solid var(--rule);border-left:3px solid var(--red);text-decoration:none;min-height:70px;color:inherit}
+#work .principle-destinations a{border-top-color:#71695e;border-left-color:#f2a28f}
+.principle-destinations a strong{font:700 14px/1.25 var(--sans)}
+.principle-destinations a small{font:12px/1.4 var(--sans)}
+.principle-destinations a:hover,.principle-destinations a:focus-visible{background:var(--light);color:var(--ink)}
+#work .principle-destinations a:hover,#work .principle-destinations a:focus-visible{background:#2f302a;color:var(--paper)}
+#duck-constraints[data-alternative=true]>div:first-child{box-shadow:inset 0 0 0 2px var(--red)}
+#duck-constraints[data-alternative=true]>div:not(:first-child){border-color:var(--rule)}
+#district-status{overflow-wrap:anywhere}
+#stamps{position:relative;display:block;min-height:220px;cursor:crosshair;isolation:isolate;background-color:#e9e2d5;background-image:linear-gradient(90deg,transparent calc(100% - 1px),#b4aa982d 0),linear-gradient(transparent calc(100% - 1px),#b4aa982d 0);background-size:25% 50%}
+#stamps span{position:absolute;left:var(--stamp-x);top:var(--stamp-y);width:min(65px,22%);height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r));animation:stamp-imprint .24s ease-out both;background:#a72c1d08;box-shadow:inset 0 0 0 1px #a72c1d40}
+#stamps em{position:absolute;left:10px;bottom:6px;font-size:12px;pointer-events:none}
+#stamps::after{content:'';display:none;position:absolute;left:var(--slot-x,12.5%);top:var(--slot-y,25%);width:min(68px,23%);aspect-ratio:1;border:1px dashed var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#stamps:focus-visible::after,#stamps[data-preview=true]::after{display:block}
+#stamps[data-occupied=true]::after{border-style:solid;border-color:var(--ink)}
+@keyframes stamp-imprint{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.22);opacity:.45}100%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}}
+.stamp-instruction{font:12px/1.4 var(--sans);color:var(--muted);margin:4px 0}
+@media(max-width:760px){
+ #work{padding:10px 12px}
+ #work #hero-title{font-size:clamp(34px,11.4vw,68px);line-height:.91;letter-spacing:-.065em}
+ #work .index-header{padding-bottom:6px}
+ #work .gap-pane .gap-visual{height:clamp(119px,19svh,180px)}
+ #work .gap-label,#work .gap-action{padding-inline:7px}
+ #work .constellation.gap-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #work .case-choice{border-bottom:1px solid #71695e}
+ #work .case-choice:nth-child(even){border-right:0}
+ #work .case-choice:last-child{border-bottom:0}
+ #work .case-choice .connection[data-id]{min-height:55px}
+ .principle-destinations{grid-template-columns:1fr}
+ .principle-trace .principle-origin{font-size:22px}
+}
+@media(max-width:360px){#work #hero-title{font-size:32px}#work .gap-pane .gap-visual{height:110px}}
+@media(prefers-reduced-motion:reduce){#stamps span{animation:none}}
+
 `;
 const style=document.createElement('style');style.textContent=css;document.head.append(style);
 const glyph=document.querySelector('.brand-glyph');glyph.textContent='間';const icon=document.querySelector('link[rel=icon]');icon.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#20211f"/><text x="16" y="24" text-anchor="middle" font-size="24" fill="#f4efe5">間</text></svg>');
@@ -132,7 +242,7 @@ const content={lair:{image:'kiosk-v4b.jpg',alt:'Original L’AiR V4 B landscape 
 const decisions={lair:[['Link the guide to the route.','讓導覽與路線連動。'],['Feza linked exhibit lists to map routes and designed the kiosk-to-mobile hand-off. The images are separate records, not the same deployed draft.','Feza 將展品清單與地圖路線連動，並設計導覽機到手機的接續。兩張圖為不同證據，並非同一部署版本。'],'#study'],urmart:[['Bring content into the store.','讓內容進入商城。'],['The blog was moved into the main store so articles could lead directly to products. Up to 2.5× reported conversion; full funnel data is unavailable.','將部落格移入商城，使文章直接導向商品。履歷記載轉換率最高 2.5 倍；未取得完整漏斗數據。'],'#case-urmart'],space:[['Make the hand-off visible.','讓交接清楚可見。'],['Feza designed venue and curator flows for floor plans, scene templates and exhibitor uploads. Exact role permissions are not documented.','Feza 設計場館與策展者的平面圖、場景模板及參展商上傳流程。實際權限未有詳細資料。'],'#case-space'],physical:[['Design for more than the player.','設計不只服務玩家。'],['The documented VR project connects onboarding and controller task panels with a synchronized spectator display.','VR 案例包含操作引導、控制器任務面板及同步觀眾畫面。'],'#case-physical'],research:[['Turn observation into evidence.','將觀察轉成證據。'],['Sessions, transcript cleaning, coding and synthesis supported asynchronous delivery in shared documents and Miro. No participant data is shown.','透過測試、逐字稿整理、編碼與綜整，使用共享文件及 Miro 非同步交付。不展示參與者資料。'],'#case-research']};
 
 seam.innerHTML='<button type="button" class="gap-handle" aria-expanded="false" aria-controls="gap-decision"><b aria-hidden="true">間</b><span></span></button><div id="gap-decision" class="decision-note" tabindex="0" role="region" aria-label="Design decision" hidden><small></small><strong></strong><p></p><div class="trace-options" role="group"></div><a></a></div>';
-const handle=seam.querySelector('.gap-handle'),note=seam.querySelector('.decision-note'),openByCase=new Map([['lair',innerWidth<=760?0:1]]);let id='',fraction=0,target=0,drag=null,ignoreClick=false,raf=0,renderedKey='';
+const handle=seam.querySelector('.gap-handle'),note=seam.querySelector('.decision-note'),openByCase=new Map([['lair',innerWidth<=760?0:1]]);let id='',fraction=0,target=0,velocity=0,drag=null,ignoreClick=false,raf=0,renderedKey='',lastRenderRoute='';
 // The spread is one actual mounted instrument. Case pages adopt it instead of cloning its state.
 const homeAnchor=document.createComment('evidence spread home');stage.before(homeAnchor);
 const archive=document.createElement('details'),archiveTitle=document.createElement('summary');archive.className='source-archive';archive.append(archiveTitle);lairControls.before(archive);archive.append(lairControls,lairFigure);
@@ -168,13 +278,18 @@ let noteMeasureKey="",noteMeasureHeight=244;function portraitNoteHeight(){const 
 function geometry(){const mobile=innerWidth<=760;return {min:mobile?44:76,max:mobile?portraitNoteHeight():Math.min(430,Math.max(270,spread.clientWidth*.37)),mobile}}
 function updateNoteScrollHint(){const overflow=innerWidth<=760&&!note.hidden&&note.scrollHeight>note.clientHeight+3;const more=overflow&&note.scrollTop+note.clientHeight<note.scrollHeight-3;note.querySelector('small').dataset.scrollHint=more?tr('SCROLL ↓','向下捲動 ↓'):'';note.setAttribute('aria-label',overflow?tr('Design decision; scroll for details','設計決策；捲動查看更多'):tr('Design decision','設計決策'))}note.addEventListener('scroll',updateNoteScrollHint,{passive:true});
 function paint(){const g=geometry();const gap=(g.min+(g.max-g.min)*fraction)+'px';spread.style.setProperty('--gap',gap);if(activeRoute==='work')$('work').style.setProperty('--composition-gap',gap);const expanded=fraction>=.55;handle.setAttribute('aria-expanded',String(expanded));handle.querySelector('span').textContent=expanded?tr('CLOSE DECISION','關閉決策'):tr('PULL TO REVEAL','拉開決策');hint.textContent=g.mobile?(expanded?'↑':'↓'):'';archiveTitle.textContent=tr('SOURCE ARCHIVE / FULL SIZE & CAPTIONS','原始證據檔案 / 完整圖像與圖說');note.hidden=!expanded;updateNoteScrollHint();note.style.opacity=String(Math.min(1,Math.max(0,(fraction-.55)/.25)));drawMarks()}
-function animate(to){if(!to&&note.contains(document.activeElement))handle.focus({preventScroll:true});cancelAnimationFrame(raf);const from=fraction,start=performance.now();target=to;openByCase.set(id,to);if(reduce.matches){fraction=target;paint();return}function tick(now){const t=Math.min(1,(now-start)/320);fraction=from+(target-from)*(1-Math.pow(1-t,3));paint();if(t<1)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
+function stopMotion(){if(raf)cancelAnimationFrame(raf);raf=0}
+function animate(to){if(!to&&note.contains(document.activeElement))handle.focus({preventScroll:true});stopMotion();target=to;openByCase.set(id,to);if(reduce.matches){fraction=target;velocity=0;paint();return}
+ // Critically damped analytic integration. Reversals keep live position and velocity.
+ let previousTime=performance.now();const k=22;
+ function tick(now){raf=0;const dt=Math.max(.001,Math.min(.064,(now-previousTime)/1000));previousTime=now;const x=fraction-target,v=velocity,b=v+k*x,e=Math.exp(-k*dt);const next=target+(x+b*dt)*e;velocity=(v-k*b*dt)*e;fraction=Math.max(0,Math.min(1,next));if(next!==fraction)velocity=0;if(Math.abs(fraction-target)<.002&&Math.abs(velocity)<.035){fraction=target;velocity=0;paint();return}paint();raf=requestAnimationFrame(tick)}
+ if(Math.abs(fraction-target)<.002&&Math.abs(velocity)<.035){fraction=target;velocity=0;paint();return}raf=requestAnimationFrame(tick)}
 function releaseDrag(){if(!drag)return;const old=drag;drag=null;seam.dataset.dragging='false';if(handle.hasPointerCapture(old.pointer))handle.releasePointerCapture(old.pointer)}
 function selectTrace(key){traceSelection.set(id,key);if(id==='urmart'){if(key===3){metricChoice=1;renderMetrics(commerce)}else{commerceStep=key;metricChoice=0;renderMetrics(commerce);renderCommercePath()}window.refreshEvidence()}else if(id in flowState){flowState[id]=key;renderFlow($('case-'+id),id);window.refreshEvidence()}render();if(!target)animate(1)}
 function renderOptions(){const options=id==='lair'?traceKeys:traceNamesOther[id].map((_,i)=>i);const current=id==='lair'?selectedTrace():traceSelection.get(id);const key=id+'|'+lang;if(traceOptions.dataset.key!==key){traceOptions.dataset.key=key;traceOptions.replaceChildren();for(const k of options){const b=document.createElement('button');b.type='button';b.dataset.trace=k;b.textContent=pair(id==='lair'?traceNames[k]:traceNamesOther[id][k]);b.addEventListener('click',()=>selectTrace(k));traceOptions.append(b)}}for(const b of traceOptions.children)b.setAttribute('aria-pressed',String(String(current)===b.dataset.trace));traceOptions.setAttribute('aria-label',tr('Trace a documented design decision','追蹤已記錄的設計決策'))}
 const introParagraph=document.querySelector('#work .index-intro p'),introOrigin=document.createComment('intro paragraph origin');introParagraph.before(introOrigin);function placeIntro(){if(innerWidth<=760){if(introParagraph.parentElement!==atelier){directory.before(introParagraph);introParagraph.classList.add('mobile-introduction')}}else if(introParagraph.parentElement!==introOrigin.parentElement){introOrigin.after(introParagraph);introParagraph.classList.remove('mobile-introduction')}}
 function mount(){placeIntro();const inCase=activeRoute.startsWith('case-');stage.dataset.context=inCase?'case':'index';if(inCase){const chapter=$(activeRoute);if(stage.parentElement!==chapter)chapter.querySelector('.case-head').after(stage);stage.setAttribute('aria-labelledby',activeRoute+'-title');const h=chapter.querySelector('h3');h.id=activeRoute+'-title'}else{if(stage.parentElement!==atelier)homeAnchor.after(stage);stage.setAttribute('aria-labelledby','stage-title')}}
-function render(){mount();const next=stage.dataset.case||'lair',d=content[next];for(const b of directory.querySelectorAll('.case-preview')){const c=cases.find(c=>c.id===b.dataset.case);b.textContent=tr('PREVIEW','預覽');b.setAttribute('aria-label',tr('Preview ','預覽 ')+c.title);b.setAttribute('aria-pressed',String(c.id===next))}directory.setAttribute('aria-label',tr('Select or read a case','預覽或閱讀作品'));if(next!==id){cancelAnimationFrame(raf);releaseDrag();id=next;target=fraction=openByCase.get(id)||0}const trace=selectedTrace(),key=next+'|'+lang+'|'+trace+'|'+traceSelection.get(next);if(renderedKey!==key){renderedKey=key;left.querySelector('.gap-label span').textContent=pair(d.a);right.querySelector('.gap-label span').textContent=pair(d.b);sourceImg.hidden=!d.image;sourceText.hidden=!!d.image;if(d.image)showImage(sourceImg,d.image,d.alt);else sourceText.textContent=pair(d.left);art.hidden=id!=='lair';alternateImg.hidden=true;rightText.hidden=id==='lair';rightText.replaceChildren();if(d.text){rightText.append(document.createTextNode(pair(d.text)));const small=document.createElement('small');small.textContent=pair(d.detail);rightText.append(small)}const a=left.querySelector('a'),b=right.querySelector('a');if(id==='lair'&&trace==='field')left.querySelector('.gap-label span').textContent=tr('V4 B / 3 DESIGN DECISIONS','V4 B / 3 項設計決策');a.href=d.href||'#case-'+id;b.href='#case-'+id;const verbs={lair:[['INSPECT THE DRAFT','檢視設計稿'],['READ THE FIELD RECORD','閱讀現場紀錄']],urmart:[['EXPLORE THE ARTICLE','檢視文章'],['INSPECT THE OUTCOME','檢視成果']],space:[['INSPECT FLOOR PLAN','檢視平面圖'],['INSPECT EXHIBITOR FLOW','檢視參展商流程']],physical:[['INSPECT INPUT','檢視輸入'],['INSPECT SPECTATOR DISPLAY','檢視觀眾畫面']],research:[['INSPECT SESSION','檢視測試'],['INSPECT SYNTHESIS','檢視綜整']]};a.querySelector('span').textContent=pair(verbs[id][0]);b.querySelector('span').textContent=pair(verbs[id][1]);const dec=decisions[id];note.querySelector('small').textContent=tr('WHAT FEZA CHANGED','FEZA 的設計決策');note.querySelector('strong').textContent=pair(dec[0]);note.querySelector('p').textContent=pair(dec[1]);const action=note.querySelector('a');action.href=dec[2];action.textContent=tr('FOLLOW THE EVIDENCE ↗','追蹤設計證據 ↗');if(id==='lair'&&tracePairs[trace]){const pairKey=tracePairs[trace];const [f1,f2]=[...pairKey].map(k=>frames[k]);showImage(sourceImg,f1.src,pair(f1.alt));showImage(alternateImg,f2.src,pair(f2.alt));art.hidden=true;rightText.hidden=true;left.querySelector('.gap-label span').textContent=f1.label;right.querySelector('.gap-label span').textContent=f2.label;a.href=b.href='#study';a.querySelector('span').textContent=b.querySelector('span').textContent=tr('OPEN COMPARISON','開啟比較');note.querySelector('strong').textContent=pair(traceTitles[trace]);note.querySelector('p').textContent=pair(noteText[trace]);}else if(traceSelection.has(id)&&id!=='lair'){const i=traceSelection.get(id);note.querySelector('strong').textContent=pair(traceNamesOther[id][i]);if(id in flowCopy)note.querySelector('p').textContent=pair(flowCopy[id][i]);if(id==='urmart')note.querySelector('p').textContent=i>=2?pair(metricCopy[i===3?1:0]):i===0?tr('The blog was moved into the main store.','部落格移入電商本站。'):tr('Editorial content could lead directly to products within the store.','文章可直接導向站內商品。');if(id==='urmart'&&i===3){rightText.firstChild.textContent='1% → 3%';rightText.querySelector('small').textContent=tr('Reported review submission rate','履歷記載評論提交率')}}}renderOptions();renderNodes();paint();syncViewer()}
+function render(){if(activeRoute!==lastRenderRoute){if(drag){releaseDrag();animate(target)}lastRenderRoute=activeRoute}mount();const next=stage.dataset.case||'lair',d=content[next];for(const b of directory.querySelectorAll('.case-preview')){const c=cases.find(c=>c.id===b.dataset.case);b.textContent=c.id===next?tr('ON VIEW','展示中'):tr('PREVIEW','預覽');b.setAttribute('aria-label',tr('Preview ','預覽 ')+c.title);b.setAttribute('aria-pressed',String(c.id===next))}directory.setAttribute('aria-label',tr('Select or read a case','預覽或閱讀作品'));if(next!==id){stopMotion();releaseDrag();velocity=0;id=next;target=fraction=openByCase.get(id)||0}const trace=selectedTrace(),key=next+'|'+lang+'|'+trace+'|'+traceSelection.get(next);if(renderedKey!==key){renderedKey=key;left.querySelector('.gap-label span').textContent=pair(d.a);right.querySelector('.gap-label span').textContent=pair(d.b);sourceImg.hidden=!d.image;sourceText.hidden=!!d.image;if(d.image)showImage(sourceImg,d.image,d.alt);else sourceText.textContent=pair(d.left);art.hidden=id!=='lair';alternateImg.hidden=true;rightText.hidden=id==='lair';rightText.replaceChildren();if(d.text){rightText.append(document.createTextNode(pair(d.text)));const small=document.createElement('small');small.textContent=pair(d.detail);rightText.append(small)}const a=left.querySelector('a'),b=right.querySelector('a');if(id==='lair'&&trace==='field')left.querySelector('.gap-label span').textContent=tr('V4 B / 3 DESIGN DECISIONS','V4 B / 3 項設計決策');a.href=d.href||'#case-'+id;b.href='#case-'+id;const verbs={lair:[['INSPECT THE DRAFT','檢視設計稿'],['READ THE FIELD RECORD','閱讀現場紀錄']],urmart:[['EXPLORE THE ARTICLE','檢視文章'],['INSPECT THE OUTCOME','檢視成果']],space:[['INSPECT FLOOR PLAN','檢視平面圖'],['INSPECT EXHIBITOR FLOW','檢視參展商流程']],physical:[['INSPECT INPUT','檢視輸入'],['INSPECT SPECTATOR DISPLAY','檢視觀眾畫面']],research:[['INSPECT SESSION','檢視測試'],['INSPECT SYNTHESIS','檢視綜整']]};a.querySelector('span').textContent=pair(verbs[id][0]);b.querySelector('span').textContent=pair(verbs[id][1]);const dec=decisions[id];note.querySelector('small').textContent=tr('WHAT FEZA CHANGED','FEZA 的設計決策');note.querySelector('strong').textContent=pair(dec[0]);note.querySelector('p').textContent=pair(dec[1]);const action=note.querySelector('a');action.href=dec[2];action.textContent=tr('FOLLOW THE EVIDENCE ↗','追蹤設計證據 ↗');if(id==='lair'&&tracePairs[trace]){const pairKey=tracePairs[trace];const [f1,f2]=[...pairKey].map(k=>frames[k]);showImage(sourceImg,f1.src,pair(f1.alt));showImage(alternateImg,f2.src,pair(f2.alt));art.hidden=true;rightText.hidden=true;left.querySelector('.gap-label span').textContent=f1.label;right.querySelector('.gap-label span').textContent=f2.label;a.href=b.href='#study';a.querySelector('span').textContent=b.querySelector('span').textContent=tr('OPEN COMPARISON','開啟比較');note.querySelector('strong').textContent=pair(traceTitles[trace]);note.querySelector('p').textContent=pair(noteText[trace]);}else if(traceSelection.has(id)&&id!=='lair'){const i=traceSelection.get(id);note.querySelector('strong').textContent=pair(traceNamesOther[id][i]);if(id in flowCopy)note.querySelector('p').textContent=pair(flowCopy[id][i]);if(id==='urmart')note.querySelector('p').textContent=i>=2?pair(metricCopy[i===3?1:0]):i===0?tr('The blog was moved into the main store.','部落格移入電商本站。'):tr('Editorial content could lead directly to products within the store.','文章可直接導向站內商品。');if(id==='urmart'&&i===3){rightText.firstChild.textContent='1% → 3%';rightText.querySelector('small').textContent=tr('Reported review submission rate','履歷記載評論提交率')}}}renderOptions();renderNodes();paint();syncViewer();renderPrinciples()}
 // A source viewer is an explicit detail view of the selected evidence, not a
 // different screenshot. Fit, pan and pinch share one measured image transform.
 const zoomButtons=[left,right].map((pane,i)=>{const b=document.createElement('button');b.type='button';b.className='evidence-enlarge';b.hidden=true;b.addEventListener('click',()=>openViewer(i));pane.querySelector('.gap-visual').append(b);return b});
@@ -201,6 +316,65 @@ function prepareEvidence(side){if(id==='lair'){if(tracePairs[selectedTrace()]){c
 function noteSelection(key){view='pair';document.querySelector('button[data-note="'+key+'"]').click()}
 function follow(e,side){const destination=prepareEvidence(side),a=e.currentTarget;if(activeRoute===a.hash.slice(1)&&destination){e.preventDefault();e.stopPropagation();destination.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});const control=destination.querySelector('button[aria-pressed=true],button,a');if(control)control.focus({preventScroll:true})}}
 left.querySelector('a').addEventListener('click',e=>follow(e,0));right.querySelector('a').addEventListener('click',e=>follow(e,1));note.querySelector('a').addEventListener('click',e=>follow(e,2));
-handle.addEventListener('click',e=>{if(ignoreClick&&e.detail!==0){ignoreClick=false;return}ignoreClick=false;animate(target?0:1)});handle.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;ignoreClick=false;cancelAnimationFrame(raf);const g=geometry(),axis=g.mobile?'clientY':'clientX';drag={pointer:e.pointerId,axis,start:e[axis],fraction,span:g.max-g.min,multiplier:g.mobile?1:2,moved:false};handle.setPointerCapture(e.pointerId);seam.dataset.dragging='true'});handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;const delta=e[drag.axis]-drag.start;if(Math.abs(delta)>5)drag.moved=true;if(drag.moved){fraction=Math.max(0,Math.min(1,drag.fraction+delta*drag.multiplier/drag.span));paint()}});function finish(e,cancel){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;releaseDrag();if(cancel){animate(target);return}if(d.moved){ignoreClick=true;animate(fraction>.5?1:0)}}handle.addEventListener('pointerup',e=>finish(e,false));handle.addEventListener('pointercancel',e=>finish(e,true));handle.addEventListener('lostpointercapture',e=>finish(e,true));
-addEventListener('resize',()=>{placeIntro();if(drag){releaseDrag();animate(target)}else paint();syncViewer()});reduce.addEventListener('change',()=>{cancelAnimationFrame(raf);fraction=target;paint()});document.addEventListener('click',e=>{const control=e.target.closest('.flow button,.metric-button,.context-path button');if(!control||!activeRoute.startsWith('case-'))return;const key=activeRoute.slice(5);if(key in flowState)traceSelection.set(key,flowState[key]);else if(key==='urmart')traceSelection.set(key,control.matches('.metric-button')?(metricChoice?3:2):commerceStep);render()});const previous=window.updateWorkPreview;window.updateWorkPreview=()=>{previous();render()};render();
+handle.addEventListener('click',e=>{if(ignoreClick&&e.detail!==0){ignoreClick=false;return}ignoreClick=false;animate(target?0:1)});handle.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;ignoreClick=false;stopMotion();const g=geometry(),axis=g.mobile?'clientY':'clientX',l=left.getBoundingClientRect().width,r=right.getBoundingClientRect().width,now=performance.now();drag={pointer:e.pointerId,axis,start:e[axis],fraction,span:g.max-g.min,multiplier:g.mobile?1:(l+r)/Math.max(1,r),moved:false,lastFraction:fraction,lastTime:now,startedAt:now};handle.setPointerCapture(e.pointerId);seam.dataset.dragging='true'});handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;const delta=e[drag.axis]-drag.start;if(Math.abs(delta)>5)drag.moved=true;if(drag.moved){const next=Math.max(0,Math.min(1,drag.fraction+delta*drag.multiplier/drag.span)),now=performance.now(),dt=Math.max(.008,(now-drag.lastTime)/1000);velocity=Math.max(-5,Math.min(5,(next-drag.lastFraction)/dt));drag.lastFraction=next;drag.lastTime=now;fraction=next;paint()}});function finish(e,cancel){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;if(performance.now()-d.lastTime>140)velocity=0;releaseDrag();if(cancel){animate(target);return}if(d.moved){ignoreClick=true;animate(fraction>.5?1:0)}}handle.addEventListener('pointerup',e=>finish(e,false));handle.addEventListener('pointercancel',e=>finish(e,true));handle.addEventListener('lostpointercapture',e=>finish(e,true));
+addEventListener('resize',()=>{placeIntro();if(drag){releaseDrag();animate(target)}else paint();syncViewer()});reduce.addEventListener('change',()=>{stopMotion();velocity=0;fraction=target;paint()});document.addEventListener('click',e=>{const control=e.target.closest('.flow button,.metric-button,.context-path button');if(!control||!activeRoute.startsWith('case-'))return;const key=activeRoute.slice(5);if(key in flowState)traceSelection.set(key,flowState[key]);else if(key==='urmart')traceSelection.set(key,control.matches('.metric-button')?(metricChoice?3:2):commerceStep);render()});
+// The index is a trace through documented design choices, not a progress meter.
+// Each destination opens its actual corresponding state where a source exists.
+const principles=[
+ {key:'handoff',title:['Connect digital and physical','連接數位與實體'],entries:[
+ ['case-lair','field',['L’AiR AI Guide','L’AiR AI Guide'],['Kiosk-to-mobile hand-off and real public deployment.','導覽機與手機接續及實際公共場域部署。']],
+ ['case-space',0,['L’AiR SPACE','L’AiR SPACE'],['Floor plans establish the spatial context for venue workflows.','平面圖建立場館流程的空間脈絡。']],
+ ['case-physical',2,['Physical Interactions','實體互動'],['A synchronized spectator display connects the VR experience to its surroundings.','同步的旁觀者螢幕將 VR 體驗連接至周圍場域。']]]},
+ {key:'constraints',title:['Design within constraints','在限制內設計'],entries:[
+ ['case-lair','map',['L’AiR AI Guide','L’AiR AI Guide'],['The original drafts document a change in map priority.','原始設計稿記錄地圖優先順序的變更。']],
+ ['study','map',['Decision Lab','決策實驗室'],['Compare the actual map layout decision in original iterations.','比較原始迭代中實際的地圖版面決策。']],
+ ['docduck',null,['DocDuck','DocDuck'],['The illustrative alternative changes only the district, preserving day and time.','示意替代方案只變更行政區，保留日期與時段。']]]},
+ {key:'evidence',title:['Make decisions visible','讓決策可見'],entries:[
+ ['case-lair','guide',['L’AiR AI Guide','L’AiR AI Guide'],['Trace the guide relocation across two documented drafts.','透過兩份原始設計稿追蹤數位人位置變更。']],
+ ['study','guide',['Decision Lab','決策實驗室'],['Inspect the marked comparison at source level.','在原始設計稿檢視有標記的比較。']],
+ ['case-research',2,['Research in Practice','研究實踐'],['Documented synthesis and asynchronous delivery make research available to collaborators.','綜整與非同步交付讓研究可供協作者使用。']]]},
+ {key:'outcomes',title:['Connect work to outcomes','連接設計與成果'],entries:[
+ ['case-research',1,['Research in Practice','研究實踐'],['Transcript cleaning and coding are documented steps toward synthesis.','逐字稿清洗與編碼是已記錄的綜整步驟。']],
+ ['case-urmart',2,['UrMart','UrMart'],['The blog redesign has reported conversion results, with no complete funnel data.','部落格改版有記載的轉換成果，但沒有完整漏斗資料。']]]},
+ {key:'feedback',title:['Design meaningful feedback','設計有意義的回饋'],entries:[
+ ['case-physical',1,['Physical Interactions','實體互動'],['Documented controller task panels and onboarding communicate what to do.','已記錄的手把任務面板與引導傳達操作方式。']],
+ ['quit',null,['I Quit!','我不幹了！'],['The illustrative ink mark acknowledges an action and can be undone.','示意印記回應操作，並可復原。']],
+ ['docduck',null,['DocDuck','DocDuck'],['The sample no-result state explains the alternative and retains other constraints.','示意無結果狀態解釋替代方案並保留其他條件。']]]}
+];
+const ribbon=document.createElement('details');ribbon.className='principle-trace';ribbon.innerHTML='<summary></summary><div class="principle-choices" role="group"></div><p class="principle-origin"></p><p class="principle-caveat"></p><div class="principle-destinations"></div>';
+let activePrinciple='',principleRenderKey='';
+const principleChoices=ribbon.querySelector('.principle-choices'),principleLinks=ribbon.querySelector('.principle-destinations');
+function principleContext(){return activeRoute==='work'?'case-'+id:activeRoute}
+function preparePrinciple(entry){const [route,trace]=entry;if(route==='study'){cancelReset();noteSelection(trace);return}if(!route.startsWith('case-'))return;const key=route.slice(5);if(trace===null)return;traceSelection.set(key,trace);openByCase.set(key,1);if(key in flowState){flowState[key]=trace;renderFlow($('case-'+key),key)}else if(key==='urmart'){if(trace===3)metricChoice=1;else{metricChoice=0;commerceStep=trace}renderMetrics(commerce);renderCommercePath()}window.refreshEvidence()}
+function renderPrinciples(){const context=principleContext(),available=principles.filter(p=>p.entries.some(e=>e[0]===context));if(!available.length){ribbon.hidden=true;return}ribbon.hidden=false;const destination=activeRoute==='work'?directory.parentElement:activeRoute.startsWith('case-')?$(activeRoute):$(activeRoute);if(ribbon.parentElement!==destination){if(activeRoute==='work')directory.after(ribbon);else if(activeRoute.startsWith('case-'))stage.after(ribbon);else destination.append(ribbon)}
+ const selected=available.find(p=>p.key===activePrinciple)||available[0];const source=selected.entries.find(e=>e[0]===context),key=context+'|'+lang+'|'+selected.key;
+ ribbon.querySelector('summary').textContent=tr('FOLLOW A DESIGN PRINCIPLE','沿著設計原則探索')+' / '+pair(selected.title);
+ if(principleRenderKey===key)return;principleRenderKey=key;
+ principleChoices.setAttribute('aria-label',tr('Choose a design principle','選擇設計原則'));principleChoices.replaceChildren();
+ for(const p of available){const b=document.createElement('button');b.type='button';b.dataset.principle=p.key;b.setAttribute('aria-pressed',String(p.key===selected.key));b.textContent=pair(p.title);b.addEventListener('click',()=>{activePrinciple=p.key;renderPrinciples();principleChoices.querySelector('[data-principle="'+p.key+'"]').focus({preventScroll:true})});principleChoices.append(b)}
+ ribbon.querySelector('.principle-origin').textContent=pair(source[3]);ribbon.querySelector('.principle-caveat').textContent=tr('Editorial connection between separate works. Follow the documented evidence, not a claim of causality.','不同作品之間的編輯性關聯。追蹤已記錄的證據，不代表作品之間存在因果關係。');
+ principleLinks.replaceChildren();for(const entry of selected.entries.filter(e=>e[0]!==context)){const a=document.createElement('a');a.href='#'+entry[0];a.dataset.principleTarget=entry[0];const title=document.createElement('strong'),small=document.createElement('small');title.textContent=pair(entry[2])+' ↗';small.textContent=pair(entry[3]);a.append(title,small);a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;activePrinciple=selected.key;preparePrinciple(entry)});principleLinks.append(a)}
+}
+ribbon.addEventListener('toggle',()=>{if(ribbon.open){const p=principleChoices.querySelector('[aria-pressed=true]');if(p)activePrinciple=p.dataset.principle}});
+// The stamp sheet is an illustrative, reversible placement surface. Slots preserve
+// position on resize and keep each imprint readable, rather than overlapping them.
+const stampSheet=$('stamps'),stampSlots=[];let stampSlot=0;
+const stampHelp=document.createElement('p');stampHelp.className='stamp-instruction';stampHelp.id='stamp-placement-help';stampSheet.before(stampHelp);stampSheet.tabIndex=0;stampSheet.setAttribute('role','group');stampSheet.setAttribute('aria-describedby',stampHelp.id);
+const priorRenderStamps=renderStamps,priorRenderSearch=renderSearch;
+function slotXY(slot){return [(slot%4+.5)*25,(Math.floor(slot/4)+.5)*50]}
+function stampPreview(){const [x,y]=slotXY(stampSlot);stampSheet.style.setProperty('--slot-x',x+'%');stampSheet.style.setProperty('--slot-y',y+'%');stampSheet.dataset.occupied=String(stampSlots.includes(stampSlot));stampSheet.setAttribute('aria-label',tr('Stamp card; position ','印章卡；位置 ')+(stampSlot+1)+' / 8');stampHelp.textContent=tr('Choose a position on the sheet, or use arrow keys and Enter. Each mark can be undone.','點選卡片位置蓋章，或使用方向鍵和 Enter。每個印記都可復原。')}
+renderStamps=function(msg){priorRenderStamps(msg);[...stampSheet.querySelectorAll('span')].forEach((e,i)=>{const [x,y]=slotXY(stampSlots[i]??i);e.dataset.slot=String(stampSlots[i]??i);e.style.setProperty('--stamp-x',x+'%');e.style.setProperty('--stamp-y',y+'%')});stampPreview()};
+renderSearch=function(){priorRenderSearch();if(alternative&&search==='empty')$('district-status').textContent=tr('ZHONGSHAN → DATONG / ONLY CHANGE','中山區 → 大同區 / 唯一變更')};
+function slotAt(e){const r=stampSheet.getBoundingClientRect();return Math.max(0,Math.min(3,Math.floor((e.clientX-r.x)/Math.max(1,r.width)*4)))+4*Math.max(0,Math.min(1,Math.floor((e.clientY-r.y)/Math.max(1,r.height)*2)))}
+function placeStamp(){if(stampSlots.includes(stampSlot)){renderStamps(tr('POSITION ALREADY MARKED. CHOOSE AN EMPTY POSITION.','此位置已有印記。請選擇空白位置。'));return}$('stamp-add').click()}
+$('stamp-add').addEventListener('click',()=>{if(stamps>=8)return;if(stampSlots.includes(stampSlot))stampSlot=Array.from({length:8},(_,i)=>i).find(i=>!stampSlots.includes(i));stampSlots.push(stampSlot)},true);
+$('stamp-undo').addEventListener('click',()=>{if(stamps>0)stampSlot=stampSlots.pop()??0},true);
+$('stamp-clear').addEventListener('click',()=>{stampSlots.length=0;stampSlot=0},true);
+stampSheet.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){stampSlot=slotAt(e);stampSheet.dataset.preview='true';stampPreview()}});
+stampSheet.addEventListener('pointerleave',()=>{stampSheet.dataset.preview='false'});
+stampSheet.addEventListener('click',e=>{stampSlot=slotAt(e);stampSheet.focus({preventScroll:true});stampPreview();placeStamp()});
+stampSheet.addEventListener('keydown',e=>{const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key];if(step!==undefined){e.preventDefault();stampSlot=(stampSlot+step+8)%8;stampPreview()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();placeStamp()}});
+renderStamps();renderSearch();
+
+const previous=window.updateWorkPreview;window.updateWorkPreview=()=>{previous();render()};render();
 })();
