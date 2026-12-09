@@ -693,6 +693,45 @@ with sync_playwright() as p:
     touch_page.locator('#gap-decision a').tap()
     expect(touch_page.locator('#comparison')).to_have_attribute('data-note','map')
     touch_page.close()
+    # The close reading is a second scale of the same original evidence, not a new story.
+    for width,height in [(1440,900),(390,844),(320,700)]:
+        page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce",has_touch=width<=760,is_mobile=width<=760)
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        load(page)
+        route(page,'study')
+        if page.locator('#comparison').get_attribute('data-note')!='guide': page.locator('button[data-note="guide"]').click()
+        details=page.locator('.close-reading')
+        summary=details.locator('summary')
+        expect(summary).to_be_visible()
+        expect(details).to_have_js_property('open',False)
+        if width<=760: summary.tap()
+        else: summary.focus(); page.keyboard.press('Enter')
+        expect(details).to_have_js_property('open',True)
+        for decision in ['guide','map','floor']:
+            if page.locator('#comparison').get_attribute('data-note')!=decision: page.locator(f'button[data-note="{decision}"]').click()
+            expect(details).to_have_js_property('open',True)
+            expect(page.locator('.close-reading-pair svg')).to_have_count(2)
+            page.wait_for_function("[...document.querySelectorAll('#compare-old,#compare-new')].every(i=>i.complete&&i.naturalWidth)")
+            data=page.locator('.close-reading-pair svg').evaluate_all("""els=>els.map((s,i)=>{const src=document.getElementById(i?'compare-new':'compare-old'),im=s.querySelector('image');return {view:s.getAttribute('viewBox').split(' ').map(Number),mark:['x','y','width','height'].map(k=>+s.querySelector('rect').getAttribute(k)),scale:s.getScreenCTM().a,source:im.getAttribute('href')===src.getAttribute('src'),dimensions:[+im.getAttribute('width'),+im.getAttribute('height'),src.naturalWidth,src.naturalHeight]}})""")
+            assert data[0]['view'][2:]==data[1]['view'][2:] and abs(data[0]['scale']-data[1]['scale'])<.001,data
+            for d in data:
+                x,y,w,h=d['view'];a,c,e,f=d['mark']
+                assert d['source'] and d['dimensions'][:2]==d['dimensions'][2:],d
+                assert x<=a+.01 and y<=c+.01 and x+w>=a+e-.01 and y+h>=c+f-.01,d
+            no_overflow(page)
+        summary.scroll_into_view_if_needed()
+        page.screenshot(path=f"artifacts/close-reading-{width}.png",full_page=True)
+        page.locator('#lang').click()
+        expect(summary).to_contain_text('樓層選擇')
+        expect(details).to_have_js_property('open',True)
+        page.locator('#view-toggle').click()
+        expect(details).to_be_hidden()
+        page.locator('#view-toggle').click()
+        expect(summary).to_be_visible()
+        expect(details).to_have_js_property('open',False)
+        assert not errors,errors
+        page.close()
     browser.close()
 server.shutdown()
 print("The Space Between browser audit passed.")

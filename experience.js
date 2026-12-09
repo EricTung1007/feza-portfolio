@@ -663,6 +663,9 @@ body .rail .brand-glyph{background:#c8ad92!important;color:#fffdf9!important;bor
 /* A traversed branch becomes a return path; it is never rendered twice. */
 .principle-trace .principle-destinations a.thread-previous{border-left:2px solid var(--red);padding-inline-start:10px}
 .principle-trace .principle-destinations a.thread-previous strong{color:var(--red)}
+/* Close reading: equal source-pixel scale, not an invented reconstruction. */
+.close-reading[hidden]{display:none!important}.close-reading{margin:14px 0 18px;border-block:1px solid var(--rule);color:var(--ink)}
+.close-reading>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:600 13px/1.4 var(--sans);padding:8px 2px;list-style:none}.close-reading>summary::-webkit-details-marker{display:none}.close-reading>summary b{font:400 22px/1 var(--sans);color:var(--red)}.close-reading>summary:is(:hover,:focus-visible){background:var(--light);color:var(--red)}.close-reading-content{padding:10px 0 16px}.close-reading-caption{font:12px/1.45 var(--sans);color:var(--muted);margin:0 0 12px}.close-reading-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:960px;margin:auto}.close-reading-pair figure{min-width:0;margin:0;display:grid;align-content:start;gap:6px}.close-reading-pair figcaption{font:600 11px/1.4 var(--mono);color:var(--muted)}.close-reading-pair svg{display:block;width:100%;height:auto;aspect-ratio:var(--crop-ratio);max-height:440px;background:#e8ded2;overflow:hidden;border:1px solid var(--rule)}.close-reading-pair[data-wide=false]{max-width:660px}.close-reading-pair svg image{pointer-events:none}.close-reading::details-content{overflow:clip;content-visibility:hidden;block-size:0;transition:block-size .28s ease-out,content-visibility .28s allow-discrete;interpolate-size:allow-keywords}.close-reading[open]::details-content{content-visibility:visible;block-size:auto}@media(max-width:760px){.close-reading-pair[data-wide=true]{grid-template-columns:1fr}.close-reading-pair{gap:10px}.close-reading-pair svg{max-height:320px}}@media(prefers-reduced-motion:reduce){.close-reading::details-content{transition:none}}
 /* V14: a portfolio index, not a comparison workstation. Each entry is a single link. */
 #work{max-width:1440px;padding:clamp(24px,4vw,54px) clamp(20px,5.5vw,80px) 56px;background:#faf8f5}
 #work .reading-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.6fr);align-items:end;gap:18px 40px;padding:0 0 28px;margin:0 0 24px;border-bottom:1px solid var(--rule)}
@@ -930,18 +933,18 @@ function syncThreadPrevious(context,selected){
  journey.hidden=!valid;journey.textContent=valid?[...threadTrail.map(x=>pair(x.source[2])),pair(previous.destination[2])].join('  /  '):'';
  // Returning is a property of the journey, not of the currently chosen topic.
  // Reuse the related destination when it exists; add a return only if absent.
- for(const link of principleLinks.querySelectorAll('a[data-return-only]'))link.remove();
+ let retainedReturn=principleLinks.querySelector('a[data-return-only]');
  let backLink=null;
- for(const link of principleLinks.querySelectorAll('a')){
+ for(const link of principleLinks.querySelectorAll('a:not([data-return-only])')){
   const entry=selected.entries.find(e=>e[0]===link.dataset.principleTarget),back=valid&&entry?.[0]===previous.source[0];
   link.classList.toggle('thread-previous',back);
   if(entry){const shown=back?previous.source:entry;link.querySelector('strong').textContent=(back?tr('Return to ','返回 '):'')+pair(shown[2])+(back?' ↖':' ↗');link.querySelector('small').textContent=pair(shown[3])}
   if(back)backLink=link;
  }
  if(valid&&!backLink){
-  const a=document.createElement('a'),title=document.createElement('strong'),small=document.createElement('small');a.href='#'+previous.source[0];a.className='thread-previous';a.dataset.returnOnly='true';a.dataset.principleTarget=previous.source[0];a.dataset.featherTarget=previous.source[0];title.textContent=tr('Return to ','返回 ')+pair(previous.source[2])+' ↖';small.textContent=pair(previous.source[3]);a.append(title,small);
-  a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;followThread(selected,previous.destination,previous.source,true)});principleLinks.prepend(a);
- }
+  const a=retainedReturn||document.createElement('a');if(!retainedReturn){a.innerHTML='<strong></strong><small></small>';principleLinks.prepend(a)}a.href='#'+previous.source[0];a.className='thread-previous';a.dataset.returnOnly='true';a.dataset.principleTarget=previous.source[0];a.dataset.featherTarget=previous.source[0];a.querySelector('strong').textContent=tr('Return to ','返回 ')+pair(previous.source[2])+' ↖';a.querySelector('small').textContent=pair(previous.source[3]);
+  a.onclick=e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;followThread(selected,previous.destination,previous.source,true)};
+ }else if(retainedReturn)retainedReturn.remove();
  // A journey with a return path remains usable even when its current topic has no active match.
  if(valid)atlasBranches.hidden=false;queueAtlas();
 }
@@ -994,5 +997,28 @@ document.addEventListener('click',e=>{
  else if(activeRoute==='quit'&&(e.target.closest('#stamps')||b?.matches('#stamp-add,#stamp-undo,#stamp-clear,[data-mood]'))){activePrinciple='feedback';renderPrinciples()}
 });
 stampSheet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){activePrinciple='feedback';renderPrinciples()}});
+// Matched source-pixel close reading: the same decision, not a reconstruction.
+const closeReading=document.createElement('details');closeReading.className='close-reading';closeReading.hidden=true;
+closeReading.innerHTML='<summary><span></span><b aria-hidden="true">+</b></summary><div class="close-reading-content"><p class="close-reading-caption"></p><div class="close-reading-pair"></div></div>';
+$('study').querySelector('.compare-controls').after(closeReading);
+const closeSummary=closeReading.querySelector('summary'),closePair=closeReading.querySelector('.close-reading-pair');
+const closeFigures=[0,1].map(()=>{const fig=document.createElement('figure'),label=document.createElement('figcaption'),svg=svgNode('svg',{role:'img'}),image=svgNode('image',{}),mark=svgNode('rect',{fill:'none',stroke:'#eb705c','stroke-width':2,'vector-effect':'non-scaling-stroke',rx:2});svg.append(image,mark);fig.append(label,svg);closePair.append(fig);return {label,svg,image,mark}});
+let closeKey='';
+function renderCloseReading(){
+ const selected=$('comparison').dataset.note,keys=version.split(''),areas=selected&&coords[selected],available=view==='pair'&&!!areas&&keys.every(k=>areas[k]);
+ if(!available){if(closeReading.contains(document.activeElement))$('view-toggle').focus({preventScroll:true});closeReading.open=false;closeReading.hidden=true;closeKey='';return}
+ closeReading.hidden=false;closeSummary.querySelector('span').textContent=tr('Compare details: ','比較細節：')+pair({guide:['AI guide','數位人'],map:['Map & exhibits','地圖與展品'],floor:['Floor selection','樓層選擇']}[selected]);
+ closeReading.querySelector('.close-reading-caption').textContent=tr('Original drafts · matched scale · outlines mark the selected decision.','原始設計稿 · 相同比例 · 外框標示選取的設計決策。');
+ // These dimensions are the original JPEGs; the browser regression checks them.
+ const sizes={'1':[1280,720],a:[1280,717],b:[1280,720]};
+ const rects=keys.map(k=>{const [x,y,w,h]=areas[k],[iw,ih]=sizes[k];return {x:x*iw,y:y*ih,w:w*iw,h:h*ih,iw,ih}});
+ const cropW=Math.min(...rects.map(r=>r.iw),Math.ceil(Math.max(...rects.map(r=>r.w))*1.13)),cropH=Math.min(...rects.map(r=>r.ih),Math.ceil(Math.max(...rects.map(r=>r.h))*1.13));
+ const key=version+'|'+selected+'|'+lang+'|'+cropW+'|'+cropH;if(key===closeKey)return;closeKey=key;closePair.dataset.wide=String(cropW/cropH>1.2);closePair.style.setProperty('--crop-ratio',cropW+' / '+cropH);
+ for(let i=0;i<2;i++){const r=rects[i],f=closeFigures[i],x=Math.max(0,Math.min(r.iw-cropW,r.x+(r.w-cropW)/2)),y=Math.max(0,Math.min(r.ih-cropH,r.y+(r.h-cropH)/2));f.svg.setAttribute('viewBox',[x,y,cropW,cropH].join(' '));f.svg.setAttribute('aria-label',frames[keys[i]].name+' · '+pair(traceTitles[selected]));f.label.textContent=frames[keys[i]].label;f.image.setAttribute('href',frames[keys[i]].src);f.image.setAttribute('width',r.iw);f.image.setAttribute('height',r.ih);for(const [k,v] of Object.entries({x:r.x,y:r.y,width:r.w,height:r.h}))f.mark.setAttribute(k,v)}
+}
+const priorProof=renderProof;renderProof=function(...args){priorProof(...args);renderCloseReading()};
+for(const im of [$('compare-old'),$('compare-new')])im.addEventListener('load',renderCloseReading);
+closeReading.addEventListener('toggle',()=>{closeSummary.querySelector('b').textContent=closeReading.open?'−':'+';if(closeReading.open)renderCloseReading()});renderCloseReading();
+
 const previous=window.updateWorkPreview;window.updateWorkPreview=()=>{previous();render()};render();
 })();
