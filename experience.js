@@ -826,8 +826,10 @@ function refreshFeatherPreview(){const context=principleContext();if(previewCont
  for(const link of document.querySelectorAll('[data-feather-target],[data-principle-target]'))link.dataset.relatedPreview=String(isRelated(link.hash.slice(1)));
  const committed=principles.find(x=>x.key===activePrinciple&&x.entries.some(e=>e[0]===context));const previewText=p?(destination?pair(p.entries.find(e=>e[0]===destination)?.[3]||p.title):pair(p.title)+' / '+p.entries.filter(e=>e[0]!==context).map(e=>pair(e[2])).join(' · ')):committed?pair(committed.entries.find(e=>e[0]===context)[3]):tr('Choose a principle or inspect a marked decision to connect evidence.','選擇設計原則或檢視標記，連接相關證據。');if(atlasPreview.textContent!==previewText)atlasPreview.textContent=previewText;queueAtlas();
 }
-document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const control=previewControl(e.target);if(control&&control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
-document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!previewPointer||previewPointer.contains(e.relatedTarget))return;previewPointer=null;refreshFeatherPreview()});
+// Only physical pointer movement may take over from keyboard focus. Layout-induced pointerover events must not change the preview.
+let previewMouseX,previewMouseY;
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.clientX===previewMouseX&&e.clientY===previewMouseY)return;previewMouseX=e.clientX;previewMouseY=e.clientY;const control=previewControl(e.target);if(control!==previewPointer){previewPointer=control;refreshFeatherPreview()}});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||e.relatedTarget!==null)return;previewMouseX=previewMouseY=undefined;if(previewPointer){previewPointer=null;refreshFeatherPreview()}});
 document.addEventListener('focusin',e=>{previewPointer=null;previewFocus=previewControl(e.target);refreshFeatherPreview()});
 document.addEventListener('focusout',e=>{if(previewFocus&&!previewFocus.contains(e.relatedTarget)){previewFocus=null;refreshFeatherPreview()}});
 // Explicit user actions in independent workspaces feed the same navigation state.
