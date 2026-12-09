@@ -997,6 +997,8 @@ document.addEventListener('click',e=>{
  else if(activeRoute==='quit'&&(e.target.closest('#stamps')||b?.matches('#stamp-add,#stamp-undo,#stamp-clear,[data-mood]'))){activePrinciple='feedback';renderPrinciples()}
 });
 stampSheet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){activePrinciple='feedback';renderPrinciples()}});
+// The field photograph is the single entry into the actual field-record state.
+$('field-evidence').addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;traceSelection.set('lair','field');openByCase.set('lair',1);lairMode=0;window.refreshEvidence()});
 // Matched source-pixel close reading: the same decision, not a reconstruction.
 const closeReading=document.createElement('details');closeReading.className='close-reading';closeReading.hidden=true;
 closeReading.innerHTML='<summary><span></span><b aria-hidden="true">+</b></summary><div class="close-reading-content"><p class="close-reading-caption"></p><div class="close-reading-pair"></div></div>';
