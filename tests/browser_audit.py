@@ -703,6 +703,9 @@ with sync_playwright() as p:
         page.on("pageerror",lambda e:errors.append(str(e)))
         load(page)
         route(page,'study')
+        assert page.locator('#study .proof').evaluate("e=>e.firstElementChild.classList.contains(innerWidth<=1150?'margin-note':'proof-left')")
+        if width<=1150:
+            assert page.locator('.note-list').bounding_box()['y'] < page.locator('#comparison').bounding_box()['y']
         if page.locator('#comparison').get_attribute('data-note')!='guide': page.locator('button[data-note="guide"]').click()
         details=page.locator('.close-reading')
         summary=details.locator('summary')
